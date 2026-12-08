@@ -1,0 +1,20 @@
+# Union of `ssh -Q sig` over the measured images, one name per line.
+# Copied from .research/ground/<image>/ssh-Q-sig.txt on 2026-12-08. Images:
+#   almalinux-10 alpine-3.18 alpine-edge alpine-latest amazonlinux-2
+#   amazonlinux-2023 debian-11-archive-mirror debian-12 debian-13
+#   debian-testing fedora-latest macos-host opensuse-tumbleweed-latest
+#   rockylinux-8 rockylinux-9 rockylinux-rockylinux-10 ubuntu-20.04
+#   ubuntu-22.04 ubuntu-24.04 ubuntu-25.10 ubuntu-26.04 ubuntu-26.10
+ecdsa-sha2-nistp256
+ecdsa-sha2-nistp384
+ecdsa-sha2-nistp521
+rsa-sha2-256
+rsa-sha2-512
+sk-ecdsa-sha2-nistp256@openssh.com
+sk-ssh-ed25519@openssh.com
+ssh-dss
+ssh-ed25519
+ssh-mldsa44-ed25519
+ssh-mldsa44-ed25519@openssh.com
+ssh-rsa
+webauthn-sk-ecdsa-sha2-nistp256@openssh.com

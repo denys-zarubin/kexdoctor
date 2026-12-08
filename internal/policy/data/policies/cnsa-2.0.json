@@ -1,0 +1,109 @@
+{
+  "id": "cnsa-2.0",
+  "title": "CNSA 2.0 target state",
+  "updated": "2026-12-06",
+  "description": "Shows the distance to the Commercial National Security Algorithm Suite 2.0: ML-KEM-1024, ML-DSA-87, AES-256, SHA-384 or SHA-512, with LMS and XMSS for firmware and software signing. Everything classical is flagged.",
+  "stance": "CNSA 2.0 is the target for U.S. National Security Systems. Most released software cannot meet it yet: stock OpenSSH has no ML-KEM-1024 key exchange and no public certificate authority issues ML-DSA certificates. Use this policy to see what is missing and to plan purchases, not as a list of things you can fix this week.",
+  "extends": "nsa-2026-12",
+  "params": {
+    "tls_target_group": "MLKEM1024",
+    "tls_min_version": "TLS 1.3"
+  },
+  "rules": [
+    {
+      "id": "cnsa2-kex-mlkem-1024-pure",
+      "usage": ["key-exchange", "encryption"],
+      "match": { "hybrid": false, "pq_family": ["ML-KEM"], "pq_param": ["1024"] },
+      "status": "good",
+      "reason": "ML-KEM-1024, the key establishment algorithm of CNSA 2.0.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-kex-mlkem-1024-hybrid",
+      "usage": ["key-exchange", "encryption"],
+      "match": { "hybrid": true, "pq_family": ["ML-KEM"], "pq_param": ["1024"] },
+      "status": "acceptable",
+      "reason": "Hybrid that contains ML-KEM-1024. The December 2026 advisory allows a hybrid where one is needed; CNSA 2.0 itself specifies ML-KEM-1024 alone.",
+      "sources": ["nsa-csa-2026-12-tls", "nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-kex-pq-other",
+      "usage": ["key-exchange", "encryption"],
+      "match": { "post_quantum": true },
+      "status": "phase-out",
+      "reason": "Post-quantum key agreement with a parameter set or algorithm other than ML-KEM-1024. It protects recorded traffic, but it is not the CNSA 2.0 algorithm.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-kex-classical",
+      "usage": ["key-exchange", "encryption"],
+      "match": { "post_quantum": false, "class": ["key-agreement", "encryption"], "known": true },
+      "status": "replace",
+      "reason": "Classical key establishment. CNSA 2.0 specifies ML-KEM-1024; the classical CNSA 1.0 algorithms are an interim only.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-sig-mldsa-87",
+      "usage": ["authentication", "signing"],
+      "match": { "hybrid": false, "pq_family": ["ML-DSA"], "pq_param": ["87"] },
+      "status": "good",
+      "reason": "ML-DSA-87, the signature algorithm of CNSA 2.0.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-sig-stateful-hash",
+      "usage": ["signing"],
+      "match": { "pq_family": ["LMS", "XMSS"] },
+      "status": "good",
+      "reason": "LMS or XMSS, allowed by CNSA 2.0 for signing firmware and software.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-sig-mldsa-87-composite",
+      "usage": ["authentication", "signing"],
+      "match": { "hybrid": true, "pq_family": ["ML-DSA"], "pq_param": ["87"] },
+      "status": "acceptable",
+      "reason": "Composite signature that contains ML-DSA-87. CNSA 2.0 specifies ML-DSA-87 alone.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-sig-pq-other",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": true },
+      "status": "phase-out",
+      "reason": "Post-quantum signature with a parameter set or algorithm other than ML-DSA-87.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-sig-classical-interim",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": false, "classical_family": ["ECDSA"], "classical_param": ["P-384"] },
+      "status": "phase-out",
+      "reason": "ECDSA P-384 is a CNSA 1.0 algorithm: an interim on the way to ML-DSA-87.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-sig-rsa-interim",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": false, "family": ["RSA"], "bits_min": 3072 },
+      "status": "phase-out",
+      "reason": "RSA of 3072 bits or more is a CNSA 1.0 algorithm: an interim on the way to ML-DSA-87.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-sig-classical-other",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": false, "class": ["signature"], "known": true },
+      "status": "replace",
+      "reason": "Classical signature algorithm that is in neither CNSA 2.0 nor CNSA 1.0.",
+      "sources": ["nsa-csa-2026-12", "nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "cnsa2-tls-1.2",
+      "match": { "class": ["protocol"], "name": ["TLS 1.2"] },
+      "status": "phase-out",
+      "reason": "TLS 1.2 cannot negotiate ML-KEM. The advisory allows it only where TLS 1.3 is not possible, with CNSA 1.0 algorithms.",
+      "sources": ["nsa-csa-2026-12-tls"]
+    }
+  ]
+}

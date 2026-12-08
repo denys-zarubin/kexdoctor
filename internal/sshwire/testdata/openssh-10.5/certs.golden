@@ -1,0 +1,210 @@
+=== host_ecdsa_521_by_rsa-cert.pub
+        Type: ecdsa-sha2-nistp521-cert-v01@openssh.com host certificate
+        Public key: ECDSA-CERT SHA256:+Q3jUvPKNUy2rF8Y1Yiu3lkychFwKHJAusytd4q9pbM
+        Signing CA: RSA SHA256:BwxOe/zdXPDjJt/o1GevoPDSClSfK10H3O1M7DEjOOQ (using rsa-sha2-512)
+        Key ID: "kexdoctor-test-host"
+        Serial: 7
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                host.example.com
+        Critical Options: (none)
+        Extensions: (none)
+=== host_ecdsa_by_ed25519-cert.pub
+        Type: ecdsa-sha2-nistp256-cert-v01@openssh.com host certificate
+        Public key: ECDSA-CERT SHA256:dbwLACRJ789OI5DrOYJWuwPHz1xVK+wHRj56uhRfeAU
+        Signing CA: ED25519 SHA256:DKrkw+FXq/6sGFlDd4ebj/wsCJqn4tNJtlyYazvhfjQ (using ssh-ed25519)
+        Key ID: "kexdoctor-test-host"
+        Serial: 6
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                host.example.com
+                10.0.0.1
+        Critical Options: (none)
+        Extensions: (none)
+=== host_mldsa_by_ed25519-cert.pub
+        Type: ssh-mldsa44-ed25519-cert-v01@openssh.com host certificate
+        Public key: MLDSA44-ED25519-CERT SHA256:CUIY7AjQQcSS4DfIpXi+TPxZ7T6uq37G4iU5Yw87zuo
+        Signing CA: ED25519 SHA256:DKrkw+FXq/6sGFlDd4ebj/wsCJqn4tNJtlyYazvhfjQ (using ssh-ed25519)
+        Key ID: "kexdoctor-test-host"
+        Serial: 13
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                host.example.com
+        Critical Options: (none)
+        Extensions: (none)
+=== user_ed25519_by_ecdsa-cert.pub
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+        Signing CA: ECDSA SHA256:2a8gorYCOx94f/B+y+MTExsRujy1Oc8PPhkfacHWohg (using ecdsa-sha2-nistp384)
+        Key ID: "kexdoctor-test-user"
+        Serial: 4
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                alice
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+=== user_ed25519_by_ed25519-cert.pub
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+        Signing CA: ED25519 SHA256:DKrkw+FXq/6sGFlDd4ebj/wsCJqn4tNJtlyYazvhfjQ (using ssh-ed25519)
+        Key ID: "kexdoctor-test-user"
+        Serial: 42
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                alice
+                bob
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+=== user_ed25519_by_mldsa-cert.pub
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+        Signing CA: MLDSA44-ED25519 SHA256:3gfFuuElLeDa1gyB8pGqBvVsmNDrfXbGYMfD2NBcYHY (using ssh-mldsa44-ed25519@openssh.com)
+        Key ID: "kexdoctor-test-user"
+        Serial: 11
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                alice
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+=== user_ed25519_by_rsa_sha1-cert.pub
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+        Signing CA: RSA SHA256:BwxOe/zdXPDjJt/o1GevoPDSClSfK10H3O1M7DEjOOQ (using ssh-rsa)
+        Key ID: "kexdoctor-test-user"
+        Serial: 3
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                alice
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+=== user_ed25519_by_rsa_sha256-cert.pub
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+        Signing CA: RSA SHA256:BwxOe/zdXPDjJt/o1GevoPDSClSfK10H3O1M7DEjOOQ (using rsa-sha2-256)
+        Key ID: "kexdoctor-test-user"
+        Serial: 2
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                alice
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+=== user_ed25519_by_rsa_sha512-cert.pub
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+        Signing CA: RSA SHA256:BwxOe/zdXPDjJt/o1GevoPDSClSfK10H3O1M7DEjOOQ (using rsa-sha2-512)
+        Key ID: "kexdoctor-test-user"
+        Serial: 1
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                alice
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+=== user_ed25519_forever-cert.pub
+        Type: ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-CERT SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+        Signing CA: ED25519 SHA256:DKrkw+FXq/6sGFlDd4ebj/wsCJqn4tNJtlyYazvhfjQ (using ssh-ed25519)
+        Key ID: "kexdoctor test, no expiry"
+        Serial: 0
+        Valid: forever
+        Principals: (none)
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+=== user_mldsa_by_mldsa-cert.pub
+        Type: ssh-mldsa44-ed25519-cert-v01@openssh.com user certificate
+        Public key: MLDSA44-ED25519-CERT SHA256:CUIY7AjQQcSS4DfIpXi+TPxZ7T6uq37G4iU5Yw87zuo
+        Signing CA: MLDSA44-ED25519 SHA256:3gfFuuElLeDa1gyB8pGqBvVsmNDrfXbGYMfD2NBcYHY (using ssh-mldsa44-ed25519@openssh.com)
+        Key ID: "kexdoctor-test-user"
+        Serial: 12
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                alice
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+=== user_rsa_by_ed25519-cert.pub
+        Type: ssh-rsa-cert-v01@openssh.com user certificate
+        Public key: RSA-CERT SHA256:ZHaUEgOO6JpMwgdZzaQnRYkU0fFFdkGxJufliKLK1Vs
+        Signing CA: ED25519 SHA256:DKrkw+FXq/6sGFlDd4ebj/wsCJqn4tNJtlyYazvhfjQ (using ssh-ed25519)
+        Key ID: "kexdoctor-test-user"
+        Serial: 5
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                alice
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+=== user_sk_ecdsa_by_ed25519-cert.pub
+        Type: sk-ecdsa-sha2-nistp256-cert-v01@openssh.com user certificate
+        Public key: ECDSA-SK-CERT SHA256:oegZ5X69humBs/y6NL9K1T5TfVCkwysSFpD/axubvxw
+        Signing CA: ED25519 SHA256:DKrkw+FXq/6sGFlDd4ebj/wsCJqn4tNJtlyYazvhfjQ (using ssh-ed25519)
+        Key ID: "kexdoctor-test-user"
+        Serial: 10
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                alice
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc
+=== user_sk_ed25519_by_ed25519-cert.pub
+        Type: sk-ssh-ed25519-cert-v01@openssh.com user certificate
+        Public key: ED25519-SK-CERT SHA256:Y74pE9l97Si9CNR+WXQzUWEO2l9og8F/+hpb3tMqR5w
+        Signing CA: ED25519 SHA256:DKrkw+FXq/6sGFlDd4ebj/wsCJqn4tNJtlyYazvhfjQ (using ssh-ed25519)
+        Key ID: "kexdoctor-test-user"
+        Serial: 9
+        Valid: from 2026-01-01T00:00:00 to 2027-01-01T00:00:00
+        Principals: 
+                alice
+        Critical Options: (none)
+        Extensions: 
+                permit-X11-forwarding
+                permit-agent-forwarding
+                permit-port-forwarding
+                permit-pty
+                permit-user-rc

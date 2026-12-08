@@ -1,0 +1,5 @@
+wg0	cHJpdmF0ZS1rZXktZml4dHVyZS1ub3QtYS1zZWNyZXQ=	aWZhY2Utc2VsZi1wdWJsaWMta2V5LWZpeHR1cmUtMDA=	51820	off
+wg0	YWxwaGEtcGVlci1wdWJsaWMta2V5LWZpeHR1cmUtMDE=	cHJlc2hhcmVkLWtleS1maXh0dXJlLWxpdmUtbm9zZWM=	203.0.113.5:51820	0.0.0.0/0,::/0	1796472000	1024	2048	25
+wg0	YnJhdm8tcGVlci1wdWJsaWMta2V5LWZpeHR1cmUtMDI=	(none)	[2001:db8::1]:51820	10.20.0.0/16,10.21.0.0/16,10.22.0.0/16	0	0	0	off
+wg7	cHJpdmF0ZS1rZXktZml4dHVyZS10d28tbm8tc2VjcnQ=	aWZhY2Utc2VsZi1wdWJsaWMta2V5LWZpeHR1cmUtMDA=	51827	0xca6c
+wg7	Zm94dHItcGVlci1wdWJsaWMta2V5LWZpeHR1cmUtMDY=	(none)	(none)	(none)	0	0	0	off

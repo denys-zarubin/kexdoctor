@@ -1,0 +1,4 @@
+curl 7.76.1 (aarch64-redhat-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 nghttp2/1.43.0
+Release-Date: 2021-04-14
+Protocols: file ftp ftps http https 
+Features: alt-svc AsynchDNS GSS-API HTTP2 HTTPS-proxy IPv6 Kerberos Largefile libz NTLM SPNEGO SSL UnixSockets

@@ -1,0 +1,31 @@
+kexdoctor explain: What one rule checks, and its sources with quotes.
+
+Usage:
+  kexdoctor explain RULE-ID [--from FILE]
+
+Prints what the rule looks for, which kinds of assets it reads, and every
+published source its findings cite, with the quoted passage and the link, so
+that you can check the reasoning yourself.
+
+A rule ID is the last item of a finding in the report, for example
+SSH-KEX-001. Whether a rule produces a finding depends on the policy:
+'kexdoctor policies ID' shows how each policy classifies algorithms.
+
+Flags:
+      --from FILE         Also list the findings of this rule in FILE, a
+                          report in JSON format. "-" reads standard input.
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor explain SSH-KEX-001
+      Describe one rule.
+  kexdoctor explain SSH-KEX-001 --from scan.json
+      Also show where a saved report has findings of it.

@@ -1,0 +1,15 @@
+Device type: YubiKey 5C NFC
+Serial number: 12345678
+Firmware version: 5.7.1
+Form factor: Keychain (USB-C)
+Enabled USB interfaces: OTP, FIDO, CCID
+NFC transport is enabled
+
+Applications	USB     	NFC     
+Yubico OTP  	Enabled 	Enabled
+FIDO U2F    	Enabled 	Enabled
+FIDO2       	Enabled 	Enabled
+OATH        	Enabled 	Enabled
+PIV         	Enabled 	Disabled
+OpenPGP     	Enabled 	Enabled
+YubiHSM Auth	Disabled	Disabled

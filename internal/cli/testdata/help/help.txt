@@ -1,0 +1,7 @@
+kexdoctor help: List the commands, or the flags and examples of one.
+
+Usage:
+  kexdoctor help [command]
+
+Flags:
+  -h, --help              Show this text.

@@ -1,0 +1,42 @@
+# This is the sshd server system-wide configuration file of the fixture.
+#
+# Options set in the included configuration files generally override those
+# that follow.
+Include /etc/ssh/sshd_config.d/*.conf
+
+#Port 22
+Port 22
+Port 2222
+ListenAddress 0.0.0.0
+ListenAddress ::
+
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+
+# Ciphers and keying
+KexAlgorithms -diffie-hellman-group14-sha1
+PasswordAuthentication yes
+PermitRootLogin yes
+MaxAuthTries 6
+
+AcceptEnv LANG LC_*
+AllowUsers alice bob
+AllowUsers deploy@10.0.0.*
+Subsystem	sftp	/usr/lib/openssh/sftp-server
+Subsystem	sftp	internal-sftp
+
+Match User deploy Address 10.0.0.0/8
+    PasswordAuthentication no
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    ForceCommand /usr/local/bin/deploy "$SSH_ORIGINAL_COMMAND"  # keeps quotes
+    Include match.d/deploy.conf
+    X11Forwarding no
+
+Match Group "sftp only"
+    ChrootDirectory /srv/sftp/%u
+    ForceCommand internal-sftp
+    PasswordAuthentication yes
+    PasswordAuthentication no
+
+Match all
+Banner /etc/issue.net

@@ -1,0 +1,93 @@
+kexdoctor scan: Scan this machine. No network connections without targets.
+
+Usage:
+  kexdoctor [scan] [flags]
+
+Looks at the cryptography this machine uses: SSH configuration and keys,
+certificates, Git and OpenPGP signing, WireGuard and other tools that are
+installed. The report lists what the selected policy wants changed, in the
+order to do it, with the published source for each item.
+
+Everything is read from files and from read-only commands such as 'ssh -G'. No
+network connection is opened unless you name targets with --ssh,
+--ssh-from-config or --tls, and then only to those targets. Nothing on the
+machine is changed.
+
+'kexdoctor scanners' says what each scanner reads.
+
+What to look at:
+      --path PATH         Also look at this file or directory: source code,
+                          configuration files and certificates. Repeat for
+                          several.
+      --ssh HOST          Also probe this SSH server: host, host:port or
+                          user@host. One connection, no login attempt. Repeat
+                          for several.
+      --ssh-from-config   Also probe every concrete Host of ~/.ssh/config.
+      --tls HOST          Also probe this TLS server: host, host:port, a
+                          STARTTLS URL such as smtp://mail.example.com, or
+                          host:port@servername. Repeat for several.
+      --only NAMES        Run these scanners only, separated by commas.
+                          'kexdoctor scanners' lists them.
+      --skip NAMES        Leave these scanners out, separated by commas.
+      --no-system         Stay in the home directory: do not read /etc/ssh and
+                          other system locations.
+      --timeout DURATION  Limit for each network connection and each program
+                          that is run. Default: 10s.
+      --concurrency N     Probe at most N servers at a time. Default: 8.
+
+Policy and filters:
+      --policy ID         Policy to judge by: baseline, cnsa-2.0, kex-only or
+                          nsa-2026-12. Default: baseline, or KEXDOCTOR_POLICY
+                          from the environment. 'kexdoctor policies' describes
+                          them.
+      --fail-on SEVERITY  Exit with status 2 when a finding of this severity
+                          or higher remains: info, low, medium, high or
+                          critical. Default: findings never change the exit
+                          status.
+      --min-severity SEVERITY
+                          Leave out findings below this severity.
+      --ignore RULE-ID    Leave out the findings of a rule. Repeat for several
+                          rules, or separate them with commas.
+      --baseline FILE     Leave out findings that are already in FILE, an
+                          earlier report in JSON format. The number left out
+                          is printed on standard error.
+
+Output:
+      --format F          Report format: text, json, markdown, html, sarif or
+                          cbom. Default: text.
+  -o, --output FILE       Write the report to FILE instead of standard output.
+                          The file replaces an existing one in a single step
+                          and is readable by you only (mode 0600), because a
+                          report describes your systems. "-" is standard
+                          output.
+  -v, --verbose           Add the inventory of everything found and what each
+                          scanner did.
+      --redact            Make the report easier to share: home directory
+                          paths become ~, the hostname is dropped,
+                          fingerprints and public keys are shortened.
+  -q, --quiet             No progress line and no notes on standard error.
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+      --include-hostname  Put this machine's hostname in the report. It is
+                          left out by default.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor
+      Scan this machine under the default policy.
+  kexdoctor --policy nsa-2026-12 --verbose
+      Use another policy and include the full inventory.
+  kexdoctor --ssh server.example.internal --tls example.com:443
+      Also probe one SSH server and one TLS server.
+  kexdoctor --path ./deploy --only code,certs
+      Look only at the files of one directory.
+  kexdoctor --format json -o scan.json
+      Save the report for 'kexdoctor report'.
+  kexdoctor --baseline scan.json --fail-on high
+      In a scheduled job: fail on new findings of high severity.

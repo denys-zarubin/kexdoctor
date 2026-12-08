@@ -1,0 +1,26 @@
+ssh-V	0	/usr/bin/ssh	ssh -V
+sshd-V	0	/usr/sbin/sshd	/usr/sbin/sshd -V
+openssl-version	0	/opt/homebrew/bin/openssl	openssl version
+openssl-list-kem	0	/opt/homebrew/bin/openssl	openssl list -kem-algorithms
+openssl-list-sig	0	/opt/homebrew/bin/openssl	openssl list -signature-algorithms
+openssl-list-groups	0	/opt/homebrew/bin/openssl	openssl list -tls-groups
+gnutls-cli	0	/opt/homebrew/bin/gnutls-cli	gnutls-cli --version
+curl-V	0	/usr/bin/curl	curl -V
+git-version	0	/opt/homebrew/bin/git	git --version
+age-version	0	/opt/homebrew/bin/age	age --version
+tailscale-version	0	/opt/homebrew/bin/tailscale	tailscale version
+httpd-v	0	/usr/sbin/httpd	httpd -v
+caddy-version	0	/opt/homebrew/bin/caddy	caddy version
+node-version	0	/opt/homebrew/bin/node	node --version
+node-openssl	0	/opt/homebrew/bin/node	node -p process.versions.openssl
+python-version	0	/opt/homebrew/bin/python3	python3 --version
+python-ssl	0	/opt/homebrew/bin/python3	python3 -c import ssl;print(ssl.OPENSSL_VERSION)
+java-version	0	/usr/bin/java	java -version
+go-version	0	/opt/homebrew/bin/go	go version
+sw_vers	0	/usr/bin/sw_vers	sw_vers
+uname-sr	0	/usr/bin/uname	uname -sr
+ssh-Q-kex	0	/usr/bin/ssh	ssh -Q kex
+ssh-Q-key	0	/usr/bin/ssh	ssh -Q key
+ssh-Q-sig	0	/usr/bin/ssh	ssh -Q sig
+ssh-Q-cipher	0	/usr/bin/ssh	ssh -Q cipher
+ssh-Q-mac	0	/usr/bin/ssh	ssh -Q mac

@@ -1,0 +1,10 @@
+  { 1.2.840.113549.1.1.1, 2.5.8.1.1, RSA, rsaEncryption } @ default
+  { 1.2.840.10040.4.1, 1.2.840.10040.4.3, 1.3.14.3.2.12, 1.3.14.3.2.13, 1.3.14.3.2.27, DSA, DSA-old, DSA-SHA, DSA-SHA1, DSA-SHA1-old, dsaEncryption, dsaEncryption-old, dsaWithSHA, dsaWithSHA1, dsaWithSHA1-old } @ default
+  { 1.3.101.112, ED25519 } @ default
+  { 1.3.101.113, ED448 } @ default
+  { 1.2.156.10197.1.301, SM2 } @ default
+  ECDSA @ default
+  HMAC @ default
+  SIPHASH @ default
+  POLY1305 @ default
+  CMAC @ default

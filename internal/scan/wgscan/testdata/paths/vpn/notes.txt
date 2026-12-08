@@ -1,0 +1,4 @@
+[Interface]
+PrivateKey = cHJpdmF0ZS1rZXktZml4dHVyZS1ob21lLW5vc2VjcnQ=
+[Peer]
+PublicKey = Z29sZi0tcGVlci1wdWJsaWMta2V5LWZpeHR1cmUtMDc=

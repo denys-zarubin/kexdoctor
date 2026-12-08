@@ -1,0 +1,14 @@
+connecting to 'unix:///run/strongswan/charon.vici' failed: No such file or directory
+strongSwan 6.1.0 swanctl (--version/-V)
+show version information
+usage:
+  swanctl --version [--raw|--pretty]
+options:
+  --help            (-h)  show usage information
+  --daemon          (-d)  query daemon version
+  --raw             (-r)  dump raw response message
+  --pretty          (-P)  dump raw response message in pretty print
+  --debug           (-v)  set debug level, default: 1
+  --options         (-+)  read command line options from file
+  --uri             (-u)  service URI to connect to
+error: connecting to 'default' URI failed: No such file or directory

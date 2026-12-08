@@ -1,0 +1,3 @@
+ecdsa.pub	384 SHA256:DB2uDLyh0oG+vJ4ydjEl3AkB35nW6jNJ+LaDviTpMQ4 kexdoctor-test-fixture (ECDSA)
+ed25519.pub	256 SHA256:GjGnDv9CBS8AHtiNgRRZ6OECh7G4pRuo9mz6hBy15qU kexdoctor-test-fixture (ED25519)
+rsa.pub	2048 SHA256:8WNlj3bc/XUjw9J8cNsi7yzqK6crkJXDmq8L3sKiH48 kexdoctor-test-fixture (RSA)

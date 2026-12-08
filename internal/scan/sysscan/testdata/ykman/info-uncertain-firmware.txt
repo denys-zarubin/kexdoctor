@@ -1,0 +1,7 @@
+Device type: YubiKey 4
+Firmware version: Uncertain, re-run with only one YubiKey connected
+Enabled USB interfaces: OTP, FIDO, CCID
+
+Applications
+Yubico OTP	Enabled
+FIDO U2F  	Enabled

@@ -1,0 +1,21 @@
+Device type: YubiKey 5 Nano FIPS
+Serial number: 87654321
+Firmware version: 5.4.3
+Form factor: Nano (USB-A)
+Enabled USB interfaces: OTP, FIDO, CCID
+Configured capabilities are protected by a lock code.
+
+Applications
+Yubico OTP  	Enabled      	
+FIDO U2F    	Enabled      	
+FIDO2       	Disabled     	
+OATH        	Enabled      	
+PIV         	Enabled      	
+OpenPGP     	Enabled      	
+YubiHSM Auth	Not available	
+
+FIPS approved applications
+FIDO2:  False
+OATH:   True
+PIV:    True
+OpenPGP: False

@@ -1,0 +1,4 @@
+ec_p256_with_params.pem.pub	256 SHA256:wihYYwLzwKoF9kJuu9QSb3bA6blT82oBhT3D5TGJO5k no comment (ECDSA)
+ec_p384_sec1.pem.pub	384 SHA256:Tgtn1VXcU7OUNGb/crMGVaRlhXmLGvNirss2P31ip6s no comment (ECDSA)
+ec_p521_sec1.pem.pub	521 SHA256:VIJ3K+RYl3pI41t+ndkU+eDM0tiCduHmyUHTeuOC/eE no comment (ECDSA)
+rsa_2048_pkcs1.pem.pub	2048 SHA256:i7/bSB8i3v/61rwtQq0YGbtVKyPbDBiujui4/Iu6T7U no comment (RSA)

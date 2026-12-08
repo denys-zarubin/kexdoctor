@@ -1,0 +1,8 @@
+ecdsa_v2.ppk	putty-ppk-2	no	-	-	0	ecdsa.pub	-	0
+ecdsa_v3.ppk	putty-ppk-3	no	-	-	0	ecdsa.pub	-	0
+ed25519_v2.ppk	putty-ppk-2	no	-	-	0	ed25519.pub	-	0
+ed25519_v3.ppk	putty-ppk-3	no	-	-	0	ed25519.pub	-	0
+ed25519_v3_enc.ppk	putty-ppk-3	yes	aes256-cbc	argon2id	5	ed25519.pub	-	0
+rsa_v2.ppk	putty-ppk-2	no	-	-	0	rsa.pub	-	0
+rsa_v2_enc.ppk	putty-ppk-2	yes	aes256-cbc	ppk2-sha1	1	rsa.pub	-	0
+rsa_v3.ppk	putty-ppk-3	no	-	-	0	rsa.pub	-	0

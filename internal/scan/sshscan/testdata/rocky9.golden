@@ -1,0 +1,151 @@
+skipped: 
+partial: 
+network: false
+assets: 5
+
+[ssh-client-config] ssh client defaults
+  id: ssh-client-config:5ebb64bfe2b4
+  usage: key-exchange
+  scanner: ssh
+  location: path="/etc/ssh/ssh_config" line=0 host="" detail="default"
+  algorithm: ssh-kex effective curve25519-sha256 bits=0
+  algorithm: ssh-kex effective curve25519-sha256@libssh.org bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp256 bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp384 bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp521 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group-exchange-sha256 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group14-sha256 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group16-sha512 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group18-sha512 bits=0
+  algorithm: ssh-cipher effective aes256-gcm@openssh.com bits=0
+  algorithm: ssh-cipher effective chacha20-poly1305@openssh.com bits=0
+  algorithm: ssh-cipher effective aes256-ctr bits=0
+  algorithm: ssh-cipher effective aes128-gcm@openssh.com bits=0
+  algorithm: ssh-cipher effective aes128-ctr bits=0
+  algorithm: ssh-mac effective hmac-sha2-256-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha1-etm@openssh.com bits=0
+  algorithm: ssh-mac effective umac-128-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-512-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-256 bits=0
+  algorithm: ssh-mac effective hmac-sha1 bits=0
+  algorithm: ssh-mac effective umac-128@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-512 bits=0
+  attr casignaturealgorithms = ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,ssh-ed25519,sk-ssh-ed25519@openssh.com,rsa-sha2-256,rsa-sha2-512
+  attr casignaturealgorithms_directive = ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,ssh-ed25519,sk-ssh-ed25519@openssh.com,rsa-sha2-256,rsa-sha2-512
+  attr casignaturealgorithms_source = /etc/crypto-policies/back-ends/openssh.config:6
+  attr casignaturealgorithms_source_scope = system
+  attr ciphers_directive = aes256-gcm@openssh.com,chacha20-poly1305@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr
+  attr ciphers_source = /etc/crypto-policies/back-ends/openssh.config:1
+  attr ciphers_source_scope = system
+  attr config_files = /etc/ssh/ssh_config,/etc/ssh/ssh_config.d/50-redhat.conf,/etc/crypto-policies/back-ends/openssh.config
+  attr configured_names = ciphers||aes256-gcm@openssh.com|/etc/crypto-policies/back-ends/openssh.config:1;ciphers||chacha20-poly1305@openssh.com|/etc/crypto-policies/back-ends/openssh.config:1;ciphers||aes256-ctr|/etc/crypto-policies/back-ends/openssh.config:1;ciphers||aes128-gcm@openssh.com|/etc/crypto-policies/back-ends/openssh.config:1;ciphers||aes128-ctr|/etc/crypto-policies/back-ends/openssh.config:1;macs||hmac-sha2-256-etm@openssh.com|/etc/crypto-policies/back-ends/openssh.config:2;macs||hmac-sha1-etm@openssh.com|/etc/crypto-policies/back-ends/openssh.config:2;macs||umac-128-etm@openssh.com|/etc/crypto-policies/back-ends/openssh.config:2;macs||hmac-sha2-512-etm@openssh.com|/etc/crypto-policies/back-ends/openssh.config:2;macs||hmac-sha2-256|/etc/crypto-policies/back-ends/openssh.config:2;macs||hmac-sha1|/etc/crypto-policies/back-ends/openssh.config:2;macs||umac-128@openssh.com|/etc/crypto-policies/back-ends/openssh.config:2;macs||hmac-sha2-512|/etc/crypto-policies/back-ends/openssh.config:2;kexalgorithms||curve25519-sha256|/etc/crypto-policies/back-ends/openssh.config:4;kexalgorithms||curve25519-sha256@libssh.org|/etc/crypto-policies/back-ends/openssh.config:4;kexalgorithms||ecdh-sha2-nistp256|/etc/crypto-policies/back-ends/openssh.config:4;kexalgorithms||ecdh-sha2-nistp384|/etc/crypto-policies/back-ends/openssh.config:4;kexalgorithms||ecdh-sha2-nistp521|/etc/crypto-policies/back-ends/openssh.config:4;kexalgorithms||diffie-hellman-group-exchange-sha256|/etc/crypto-policies/back-ends/openssh.config:4;kexalgorithms||diffie-hellman-group14-sha256|/etc/crypto-policies/back-ends/openssh.config:4;kexalgorithms||diffie-hellman-group16-sha512|/etc/crypto-policies/back-ends/openssh.config:4;kexalgorithms||diffie-hellman-group18-sha512|/etc/crypto-policies/back-ends/openssh.config:4;pubkeyacceptedalgorithms||ecdsa-sha2-nistp256|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||ecdsa-sha2-nistp256-cert-v01@openssh.com|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||sk-ecdsa-sha2-nistp256@openssh.com|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||sk-ecdsa-sha2-nistp256-cert-v01@openssh.com|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||ecdsa-sha2-nistp384|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||ecdsa-sha2-nistp384-cert-v01@openssh.com|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||ecdsa-sha2-nistp521|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||ecdsa-sha2-nistp521-cert-v01@openssh.com|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||ssh-ed25519|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||ssh-ed25519-cert-v01@openssh.com|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||sk-ssh-ed25519@openssh.com|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||sk-ssh-ed25519-cert-v01@openssh.com|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||rsa-sha2-256|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||rsa-sha2-256-cert-v01@openssh.com|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||rsa-sha2-512|/etc/crypto-policies/back-ends/openssh.config:5;pubkeyacceptedalgorithms||rsa-sha2-512-cert-v01@openssh.com|/etc/crypto-policies/back-ends/openssh.config:5;casignaturealgorithms||ecdsa-sha2-nistp256|/etc/crypto-policies/back-ends/openssh.config:6;casignaturealgorithms||sk-ecdsa-sha2-nistp256@openssh.com|/etc/crypto-policies/back-ends/openssh.config:6;casignaturealgorithms||ecdsa-sha2-nistp384|/etc/crypto-policies/back-ends/openssh.config:6;casignaturealgorithms||ecdsa-sha2-nistp521|/etc/crypto-policies/back-ends/openssh.config:6;casignaturealgorithms||ssh-ed25519|/etc/crypto-policies/back-ends/openssh.config:6;casignaturealgorithms||sk-ssh-ed25519@openssh.com|/etc/crypto-policies/back-ends/openssh.config:6;casignaturealgorithms||rsa-sha2-256|/etc/crypto-policies/back-ends/openssh.config:6;casignaturealgorithms||rsa-sha2-512|/etc/crypto-policies/back-ends/openssh.config:6
+  attr default_kexalgorithms = sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
+  attr default_scope = true
+  attr host_pattern = *
+  attr hostkeyalgorithms = ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+  attr identity_files = ~/.ssh/id_rsa,~/.ssh/id_ecdsa,~/.ssh/id_ecdsa_sk,~/.ssh/id_ed25519,~/.ssh/id_ed25519_sk,~/.ssh/id_xmss,~/.ssh/id_dsa
+  attr kexalgorithms_directive = curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+  attr kexalgorithms_source = /etc/crypto-policies/back-ends/openssh.config:4
+  attr kexalgorithms_source_check = consistent
+  attr kexalgorithms_source_scope = system
+  attr macs_directive = hmac-sha2-256-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha1,umac-128@openssh.com,hmac-sha2-512
+  attr macs_source = /etc/crypto-policies/back-ends/openssh.config:2
+  attr macs_source_scope = system
+  attr port = 22
+  attr pubkeyacceptedalgorithms = ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,ssh-ed25519,ssh-ed25519-cert-v01@openssh.com,sk-ssh-ed25519@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,rsa-sha2-256,rsa-sha2-256-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
+  attr pubkeyacceptedalgorithms_directive = ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,ssh-ed25519,ssh-ed25519-cert-v01@openssh.com,sk-ssh-ed25519@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,rsa-sha2-256,rsa-sha2-256-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
+  attr pubkeyacceptedalgorithms_source = /etc/crypto-policies/back-ends/openssh.config:5
+  attr pubkeyacceptedalgorithms_source_scope = system
+  attr requiredrsasize = 2048
+  attr scope = default
+  attr source = ssh -G
+  attr ssh_path = /fake/bin/ssh
+  attr updatehostkeys = true
+
+[ssh-server-config] sshd on this machine
+  id: ssh-server-config:af1c53ff9ac7
+  usage: key-exchange
+  scanner: ssh
+  location: path="/etc/ssh/sshd_config" line=0 host="" detail="sshd"
+  algorithm: ssh-kex effective curve25519-sha256 bits=0
+  algorithm: ssh-kex effective curve25519-sha256@libssh.org bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp256 bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp384 bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp521 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group-exchange-sha256 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group14-sha256 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group16-sha512 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group18-sha512 bits=0
+  algorithm: ssh-cipher effective aes256-gcm@openssh.com bits=0
+  algorithm: ssh-cipher effective chacha20-poly1305@openssh.com bits=0
+  algorithm: ssh-cipher effective aes256-ctr bits=0
+  algorithm: ssh-cipher effective aes128-gcm@openssh.com bits=0
+  algorithm: ssh-cipher effective aes128-ctr bits=0
+  algorithm: ssh-mac effective hmac-sha2-256-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha1-etm@openssh.com bits=0
+  algorithm: ssh-mac effective umac-128-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-512-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-256 bits=0
+  algorithm: ssh-mac effective hmac-sha1 bits=0
+  algorithm: ssh-mac effective umac-128@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-512 bits=0
+  attr casignaturealgorithms = ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,ssh-ed25519,sk-ssh-ed25519@openssh.com,rsa-sha2-256,rsa-sha2-512
+  attr casignaturealgorithms_directive = ecdsa-sha2-nistp256,sk-ecdsa-sha2-nistp256@openssh.com,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,ssh-ed25519,sk-ssh-ed25519@openssh.com,rsa-sha2-256,rsa-sha2-512
+  attr casignaturealgorithms_source = /etc/crypto-policies/back-ends/opensshserver.config:7
+  attr ciphers_directive = aes256-gcm@openssh.com,chacha20-poly1305@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr
+  attr ciphers_source = /etc/crypto-policies/back-ends/opensshserver.config:1
+  attr config_files = /etc/ssh/sshd_config,/etc/ssh/sshd_config.d/50-redhat.conf,/etc/crypto-policies/back-ends/opensshserver.config
+  attr crypto_policy = DEFAULT
+  attr hostkey_paths = /etc/ssh/ssh_host_rsa_key,/etc/ssh/ssh_host_ecdsa_key,/etc/ssh/ssh_host_ed25519_key
+  attr hostkeyalgorithms = ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,ssh-ed25519,ssh-ed25519-cert-v01@openssh.com,sk-ssh-ed25519@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,rsa-sha2-256,rsa-sha2-256-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
+  attr hostkeyalgorithms_directive = ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,ssh-ed25519,ssh-ed25519-cert-v01@openssh.com,sk-ssh-ed25519@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,rsa-sha2-256,rsa-sha2-256-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
+  attr hostkeyalgorithms_source = /etc/crypto-policies/back-ends/opensshserver.config:5
+  attr kexalgorithms_directive = curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+  attr kexalgorithms_source = /etc/crypto-policies/back-ends/opensshserver.config:4
+  attr listening = false
+  attr macs_directive = hmac-sha2-256-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha1,umac-128@openssh.com,hmac-sha2-512
+  attr macs_source = /etc/crypto-policies/back-ends/opensshserver.config:2
+  attr persourcepenalties = crash:90 authfail:5 noauth:1 grace-exceeded:10 refuseconnection:10 max:600 min:15 max-sources4:65536 max-sources6:65536 overflow:permissive overflow6:permissive
+  attr port = 22
+  attr pubkeyacceptedalgorithms = ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,ssh-ed25519,ssh-ed25519-cert-v01@openssh.com,sk-ssh-ed25519@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,rsa-sha2-256,rsa-sha2-256-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
+  attr pubkeyacceptedalgorithms_directive = ecdsa-sha2-nistp256,ecdsa-sha2-nistp256-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,ssh-ed25519,ssh-ed25519-cert-v01@openssh.com,sk-ssh-ed25519@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,rsa-sha2-256,rsa-sha2-256-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
+  attr pubkeyacceptedalgorithms_source = /etc/crypto-policies/back-ends/opensshserver.config:6
+  attr requiredrsasize = 2048
+  attr source = sshd -G
+  attr sshd_path = /fake/bin/sshd
+
+[ssh-host-key] /etc/ssh/ssh_host_rsa_key.pub
+  id: ssh-host-key:a7e837a70125
+  usage: authentication
+  scanner: ssh
+  location: path="/etc/ssh/ssh_host_rsa_key.pub" line=0 host="" detail="sshd host key"
+  algorithm: ssh-key key ssh-rsa bits=3072
+  attr configured = true
+  attr fingerprint = SHA256:2IRZD/wzrxrkPOOmY8g3+jNZxigtvrT7thNZl3S6Uqk
+  attr key_type = ssh-rsa
+  attr listening = false
+  attr path = /etc/ssh/ssh_host_rsa_key.pub
+
+[ssh-host-key] /etc/ssh/ssh_host_ecdsa_key.pub
+  id: ssh-host-key:92079ab71af5
+  usage: authentication
+  scanner: ssh
+  location: path="/etc/ssh/ssh_host_ecdsa_key.pub" line=0 host="" detail="sshd host key"
+  algorithm: ssh-key key ecdsa-sha2-nistp256 bits=256
+  attr configured = true
+  attr fingerprint = SHA256:dbwLACRJ789OI5DrOYJWuwPHz1xVK+wHRj56uhRfeAU
+  attr key_type = ecdsa-sha2-nistp256
+  attr listening = false
+  attr path = /etc/ssh/ssh_host_ecdsa_key.pub
+
+[ssh-host-key] /etc/ssh/ssh_host_ed25519_key.pub
+  id: ssh-host-key:e613cdd86276
+  usage: authentication
+  scanner: ssh
+  location: path="/etc/ssh/ssh_host_ed25519_key.pub" line=0 host="" detail="sshd host key"
+  algorithm: ssh-key key ssh-ed25519 bits=256
+  attr configured = true
+  attr fingerprint = SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+  attr key_type = ssh-ed25519
+  attr listening = false
+  attr path = /etc/ssh/ssh_host_ed25519_key.pub

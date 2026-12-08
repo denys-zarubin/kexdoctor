@@ -1,0 +1,25 @@
+kexdoctor mcp: Serve read-only tools to an AI coding agent (MCP, stdio).
+
+Usage:
+  kexdoctor mcp
+
+Speaks the Model Context Protocol on standard input and output, so that an
+agent can run kexdoctor's checks as tools. An MCP client starts this command
+itself. Configure the client with the command 'kexdoctor mcp'.
+
+Tools: scan_local, scan_code, probe_ssh, probe_tls, evaluate_report,
+explain_rule, list_rules, list_policies, list_sources. Every tool is
+read-only: none changes a file or a setting. probe_ssh and probe_tls connect
+to the servers named in the call and to nothing else. scan_local never opens a
+connection.
+
+kexdoctor itself sends nothing anywhere. What a tool returns goes to the
+agent, and from there to the model provider the agent uses. A scan result
+names your hosts, key fingerprints and file paths.
+
+Flags:
+  -h, --help              Show this text.
+
+Examples:
+  kexdoctor mcp
+      Serve until standard input ends.

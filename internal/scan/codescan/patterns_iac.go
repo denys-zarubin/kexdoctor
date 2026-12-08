@@ -1,0 +1,192 @@
+package codescan
+
+import "github.com/denys-zarubin/kexdoctor/internal/model"
+
+// iacPatterns reads infrastructure definitions: Terraform (hashicorp/tls,
+// AWS, Google, Azure and Vault providers), cert-manager Certificates, Ansible
+// community.crypto tasks and cfssl requests. Argument names, values and
+// defaults were checked against each provider's or module's documentation in
+// December 2026.
+//
+// Inline scripts in GitHub Actions and GitLab CI files are command lines and
+// are read by the shell rows.
+func iacPatterns() []Pattern {
+	tf := langs(langTerraform)
+	yaml := langs(langYAML)
+	ec := curves(rawECDSA)
+	return []Pattern{
+		{
+			ID:          "terraform-tls-private-key",
+			Description: "Terraform tls_private_key algorithm; rsa_bits or ecdsa_curve is reported when set (the provider defaults are RSA 2048 and P-224)",
+			Languages:   tf,
+			Block:       `\bresource\s+"tls_private_key"`,
+			Regexp:      `\balgorithm\s*=\s*"(?P<alg>RSA|ECDSA|ED25519)"`,
+			Param:       `\b(?:rsa_bits|ecdsa_curve)\s*=\s*"?(\w{1,8})"?`,
+			ParamBelow:  6,
+			ParamAbove:  6,
+			Scheme:      model.SchemeGeneric,
+			Values: merge(prefixed("ecdsa/", ec), map[string]string{
+				"rsa": rawRSA, "ecdsa": rawECDSAP224, "ed25519": rawEd25519,
+			}),
+			Usage:      model.UsageAuthentication,
+			Confidence: ConfidenceHigh,
+			Category:   CategoryIaC,
+		},
+		{
+			ID:          "terraform-rsa-bits",
+			Description: "Terraform rsa_bits argument sets the size of a generated RSA key",
+			Languages:   tf,
+			Regexp:      `\brsa_bits\s*=\s*(?P<param>\d{3,5})\b`,
+			Scheme:      model.SchemeGeneric,
+			Raw:         rawRSA,
+			Usage:       model.UsageAuthentication,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "terraform-ecdsa-curve",
+			Description: "Terraform ecdsa_curve argument selects the curve of a generated ECDSA key",
+			Languages:   tf,
+			Regexp:      `\becdsa_curve\s*=\s*"(?P<alg>P224|P256|P384|P521)"`,
+			Scheme:      model.SchemeGeneric,
+			Values:      ec,
+			Usage:       model.UsageAuthentication,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "terraform-aws-key-algorithm",
+			Description: "Terraform AWS key_algorithm of an ACM certificate or private CA, such as RSA_2048 or EC_prime256v1",
+			Languages:   tf,
+			Regexp:      `\bkey_algorithm\s*=\s*"(?P<alg>RSA|EC)_(?P<param>\w{1,12})"`,
+			Scheme:      model.SchemeGeneric,
+			Values:      merge(prefixed("ec/", ec), map[string]string{"rsa": rawRSA, "ec": rawECDSA}),
+			Usage:       model.UsageAuthentication,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "aws-elb-ssl-policy",
+			Description: "AWS load balancer TLS security policy name; the name stands for a fixed set of protocol versions, cipher suites and key exchange groups and is reported as written",
+			Languages:   langs(langTerraform, langYAML, langJSON),
+			Regexp:      `(?i:\bssl[-_]?(?:negotiation[-_]?)?policy)["']?\s*[:=]\s*["']?(?P<alg>ELBSecurityPolicy-[\w.-]{1,64})`,
+			Scheme:      model.SchemeGeneric,
+			Usage:       model.UsageKeyExchange,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "terraform-min-tls-version",
+			Description: "Terraform min_tls_version or minimum_tls_version of a cloud resource, such as google_compute_ssl_policy",
+			Languages:   tf,
+			Regexp:      `\bmin(?:imum)?_tls_version\s*=\s*"(?:TLS)?_?1[._]?(?P<alg>[0-3])"`,
+			Scheme:      model.SchemeTLSVersion,
+			Values:      map[string]string{"0": tls10, "1": tls11, "2": tls12, "3": tls13},
+			Usage:       model.UsageKeyExchange,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "terraform-azurerm-key-type",
+			Description: "Terraform azurerm Key Vault key_type; curve or key_size is reported when set (the API default curve is P-256)",
+			Languages:   tf,
+			Regexp:      `\bkey_type\s*=\s*"(?P<alg>EC-HSM|EC|RSA-HSM|RSA)"`,
+			Param:       `\b(?:curve|key_size)\s*=\s*"?([\w-]{1,8})"?`,
+			ParamBelow:  6,
+			ParamAbove:  6,
+			Scheme:      model.SchemeGeneric,
+			Values: merge(prefixed("ec/", ec), prefixed("ec-hsm/", ec), map[string]string{
+				"ec": rawECDSAP256, "ec-hsm": rawECDSAP256, "rsa": rawRSA, "rsa-hsm": rawRSA,
+			}),
+			Usage:      model.UsageSigning,
+			Confidence: ConfidenceMedium,
+			Category:   CategoryIaC,
+		},
+		{
+			ID:          "vault-pki-key-type",
+			Description: "HashiCorp Vault PKI role key_type; key_bits is reported when set (Vault defaults to 2048 for rsa and 256 for ec)",
+			Languages:   langs(langTerraform, langShell, langDockerfile, langMakefile, langYAML),
+			Regexp:      `\bkey_type\s*=\s*"?(?P<alg>rsa|ec|ed25519)\b`,
+			Param:       `\bkey_bits\s*=\s*"?(\d{3,5})\b`,
+			ParamBelow:  6,
+			ParamAbove:  6,
+			Scheme:      model.SchemeGeneric,
+			Values: merge(prefixed("ec/", sizes(rawECDSA)), map[string]string{
+				"rsa": rawRSA, "ec": rawECDSAP256, "ed25519": rawEd25519,
+			}),
+			Usage:      model.UsageAuthentication,
+			Confidence: ConfidenceMedium,
+			Category:   CategoryIaC,
+		},
+		{
+			ID:          "k8s-cert-manager-private-key",
+			Description: "cert-manager Certificate spec.privateKey.algorithm; size is reported when set (cert-manager defaults to RSA 2048, ECDSA 256 and ML-DSA-44)",
+			Languages:   yaml,
+			Block:       `\bprivateKey["']?\s*:`,
+			Regexp:      `\balgorithm["']?\s*:\s*["']?(?P<alg>RSA|ECDSA|Ed25519|MLDSA)\b`,
+			Param:       `\bsize["']?\s*:\s*(\d{2,5})\b`,
+			ParamBelow:  4,
+			ParamAbove:  4,
+			Scheme:      model.SchemeGeneric,
+			Values: merge(prefixed("ecdsa/", sizes(rawECDSA)), map[string]string{
+				"rsa": rawRSA, "ecdsa": rawECDSAP256, "ed25519": rawEd25519,
+				"mldsa": rawMLDSA44, "mldsa/44": rawMLDSA44, "mldsa/65": rawMLDSA65, "mldsa/87": rawMLDSA87,
+			}),
+			Usage:      model.UsageAuthentication,
+			Confidence: ConfidenceHigh,
+			Category:   CategoryIaC,
+		},
+		{
+			ID:          "ansible-openssh-keypair",
+			Description: "Ansible community.crypto.openssh_keypair type; size selects the RSA size or the ECDSA curve (the module default for ECDSA is 256)",
+			Languages:   yaml,
+			Block:       `\bopenssh_keypair\s*:`,
+			Regexp:      `\btype\s*[:=]\s*["']?(?P<alg>rsa|dsa|ecdsa|ed25519|mldsa44-ed25519)\b`,
+			Param:       `\bsize\s*[:=]\s*["']?(\d{3,5})\b`,
+			ParamBelow:  4,
+			ParamAbove:  4,
+			Scheme:      model.SchemeSSHKey,
+			Values: map[string]string{
+				"rsa": sshRSA, "dsa": sshDSA, "ed25519": sshEd25519, "mldsa44-ed25519": sshMLDSA44Ed25519,
+				"ecdsa": sshECDSA256, "ecdsa/256": sshECDSA256, "ecdsa/384": sshECDSA384, "ecdsa/521": sshECDSA521,
+			},
+			Usage:      model.UsageAuthentication,
+			Confidence: ConfidenceHigh,
+			Category:   CategoryIaC,
+		},
+		{
+			ID:          "ansible-openssl-privatekey",
+			Description: "Ansible community.crypto.openssl_privatekey type; size or curve is reported when set",
+			Languages:   yaml,
+			Block:       `\bopenssl_privatekey(?:_pipe)?\s*:`,
+			Regexp:      `\btype\s*[:=]\s*["']?(?P<alg>RSA|DSA|ECC|Ed25519|Ed448|ML-DSA-44|ML-DSA-65|ML-DSA-87)\b`,
+			Param:       `\b(?:size|curve)\s*[:=]\s*["']?([\w-]{1,24})\b`,
+			ParamBelow:  4,
+			ParamAbove:  4,
+			Scheme:      model.SchemeGeneric,
+			Values: merge(prefixed("ecc/", ec), map[string]string{
+				"rsa": rawRSA, "dsa": rawDSA, "ecc": rawECDSA, "ed25519": rawEd25519, "ed448": rawEd448,
+				"ml-dsa-44": rawMLDSA44, "ml-dsa-65": rawMLDSA65, "ml-dsa-87": rawMLDSA87,
+			}),
+			Usage:      model.UsageAuthentication,
+			Confidence: ConfidenceHigh,
+			Category:   CategoryIaC,
+		},
+		{
+			ID:          "cfssl-key-algo",
+			Description: "cfssl request \"key\" object: \"algo\" with its \"size\" (an RSA size or an ECDSA curve size)",
+			Languages:   langs(langJSON),
+			Regexp:      `"algo"\s*:\s*"(?P<alg>rsa|ecdsa|ed25519)"`,
+			Param:       `"size"\s*:\s*(\d{3,5})\b`,
+			ParamBelow:  2,
+			ParamAbove:  2,
+			Scheme:      model.SchemeGeneric,
+			Values: merge(prefixed("ecdsa/", sizes(rawECDSA)), map[string]string{
+				"rsa": rawRSA, "ecdsa": rawECDSA, "ed25519": rawEd25519,
+			}),
+			Usage:      model.UsageAuthentication,
+			Confidence: ConfidenceHigh,
+			Category:   CategoryConfig,
+		},
+	}
+}

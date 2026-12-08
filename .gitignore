@@ -1,0 +1,11 @@
+.research/
+.DS_Store
+/dist/
+/bin/
+
+# Test fixtures are always tracked, whatever a global ignore file says.
+!**/testdata/**
+
+# The website and its hosting config live outside this repository.
+/site/
+/deploy/

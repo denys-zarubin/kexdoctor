@@ -1,0 +1,17 @@
+Findings per wave under each policy, for the 4 assets in scan.json (scanned
+2026-12-06).
+
+  POLICY       NOW  NEXT  PLAN  WATCH  TOTAL
+  baseline       1     2     0      0      3
+  cnsa-2.0       1     2     0      0      3
+  kex-only       1     0     0      0      1
+  nsa-2026-12    1     2     0      0      3
+
+  now    can be recorded today and decrypted later, or is below long-standing
+         minimums
+  next   login and signing keys and certificates to replace on a schedule
+  plan   needs an upgrade, a purchase or a vendor release
+  watch  nothing to do yet
+
+Read one in full: kexdoctor report --from scan.json --policy ID
+'kexdoctor policies' describes them.

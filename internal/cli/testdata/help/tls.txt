@@ -1,0 +1,73 @@
+kexdoctor tls: Probe TLS servers: key exchange, versions, certificates.
+
+Usage:
+  kexdoctor tls [flags] host[:port]...
+
+Makes a handful of short connections to each server and records which key
+exchange groups and protocol versions it accepts and the certificate chain it
+presents. It sends no application data and never authenticates.
+
+A target is host or host:port (the port defaults to 443). A URL scheme selects
+the port: https://, smtps://, imaps://, pop3s:// and ldaps:// for TLS from the
+first byte, smtp://, imap://, pop3:// and postgres:// for STARTTLS. Add
+@servername to ask for another name than the host, for example
+192.0.2.10:443@www.example.com.
+
+This is one scanner of a wider tool. For a full TLS configuration review of
+one server, testssl.sh and sslyze look at much more.
+
+What to look at:
+      --timeout DURATION  Limit for each network connection and each program
+                          that is run. Default: 10s.
+      --concurrency N     Probe at most N servers at a time. Default: 8.
+
+Policy and filters:
+      --policy ID         Policy to judge by: baseline, cnsa-2.0, kex-only or
+                          nsa-2026-12. Default: baseline, or KEXDOCTOR_POLICY
+                          from the environment. 'kexdoctor policies' describes
+                          them.
+      --fail-on SEVERITY  Exit with status 2 when a finding of this severity
+                          or higher remains: info, low, medium, high or
+                          critical. Default: findings never change the exit
+                          status.
+      --min-severity SEVERITY
+                          Leave out findings below this severity.
+      --ignore RULE-ID    Leave out the findings of a rule. Repeat for several
+                          rules, or separate them with commas.
+      --baseline FILE     Leave out findings that are already in FILE, an
+                          earlier report in JSON format. The number left out
+                          is printed on standard error.
+
+Output:
+      --format F          Report format: text, json, markdown, html, sarif or
+                          cbom. Default: text.
+  -o, --output FILE       Write the report to FILE instead of standard output.
+                          The file replaces an existing one in a single step
+                          and is readable by you only (mode 0600), because a
+                          report describes your systems. "-" is standard
+                          output.
+  -v, --verbose           Add the inventory of everything found and what each
+                          scanner did.
+      --redact            Make the report easier to share: home directory
+                          paths become ~, the hostname is dropped,
+                          fingerprints and public keys are shortened.
+  -q, --quiet             No progress line and no notes on standard error.
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+      --include-hostname  Put this machine's hostname in the report. It is
+                          left out by default.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor tls example.com
+      Probe port 443.
+  kexdoctor tls example.com:8443 smtp://mail.example.com:587
+      Two servers, one of them with STARTTLS.
+  kexdoctor tls 192.0.2.10:443@www.example.com --format json
+      A server by address with a server name, as JSON.

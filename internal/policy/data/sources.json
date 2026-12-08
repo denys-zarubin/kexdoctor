@@ -1,0 +1,289 @@
+{
+  "sources": [
+    {
+      "id": "nsa-csa-2026-12",
+      "title": "Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956, version 1.0)",
+      "publisher": "U.S. National Security Agency",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "Record which algorithms each system uses for key establishment, signatures, and certificates, particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)."
+    },
+    {
+      "id": "nsa-csa-2026-12-tls",
+      "title": "Immediate Actions to Push Toward Post-Quantum, action 2: Move TLS services to TLS 1.3 with approved crypto profiles",
+      "publisher": "U.S. National Security Agency",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "Enabling PQC settings where available; otherwise configure to the strongest approved classical options. [...] If needing a hybrid key exchange, configure according to IETF RFC 10024 specifications. [...] Removing all weaker elliptic-curve and deprecated DH options (e.g., IKE groups 22-24) from cipher suite and key exchange preferences."
+    },
+    {
+      "id": "nsa-csa-2026-12-roots",
+      "title": "Immediate Actions to Push Toward Post-Quantum, action 3: Stand up PQC Certificate Authorities and roots of trust",
+      "publisher": "U.S. National Security Agency",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "Verify the use of RSA 3K or P-384 as the base size for roots when updating infrastructure. [Footnote 3:] 2K may be required for legacy support in certain instances."
+    },
+    {
+      "id": "nsa-csa-2026-12-cnsa",
+      "title": "Immediate Actions to Push Toward Post-Quantum, appendix: CNSA 2.0 and CNSA 1.0 algorithms",
+      "publisher": "U.S. National Security Agency",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "[Table I, CNSA 2.0:] ML-KEM-1024 for all classification levels. ML-DSA-87 for all classification levels. Use SHA-384 or SHA-512 for all classification levels. [Table II, CNSA 1.0:] Use Curve P-384 for all classification levels. Minimum 3072-bit modulus for all classification levels."
+    },
+    {
+      "id": "nsa-press-2026-12",
+      "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "U.S. National Security Agency",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "Adversaries are already collecting encrypted information to decrypt once the capabilities become available."
+    },
+    {
+      "id": "us-joint-2026-12",
+      "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
+      "publisher": "Office of the National Cyber Director, NSA and CISA",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography."
+    },
+    {
+      "id": "nist-statement-2026-12",
+      "title": "NIST Statement on Implications of Recent Research on Cryptographic Security",
+      "publisher": "U.S. National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+      "published": "2026-12-03",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment."
+    },
+    {
+      "id": "nist-sp-800-131a",
+      "title": "SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+      "publisher": "U.S. National Institute of Standards and Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+      "published": "2019-03-21",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "The use of SHA-1 for digital signature generation is disallowed (except where specifically allowed in NIST protocol-specific guidance) [...] len(n) < 2048 Disallowed"
+    },
+    {
+      "id": "labs-joint-2026-12",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "publisher": "Anthropic and OpenAI",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "published": "2026-12-05",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public."
+    },
+    {
+      "id": "chrome-2026-12",
+      "title": "Keeping HTTPS Connections Safe in Chrome",
+      "publisher": "Google",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "published": "2026-12-03",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1). Websites whose certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome."
+    },
+    {
+      "id": "chrome-2026-12-operators",
+      "title": "Keeping HTTPS Connections Safe in Chrome (advice to website operators)",
+      "publisher": "Google",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "published": "2026-12-03",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "We strongly encourage website operators to migrate their own server's keys away from ECDSA P-256, and to adopt hybrid ML-KEM key agreement (X25519MLKEM768) to ensure your website's traffic is secure from emerging attacks."
+    },
+    {
+      "id": "chrome-ccadb-2026-12",
+      "title": "Chrome will soon block certificate chains that include P-256 CA keys (CCADB public list)",
+      "publisher": "Chrome Root Program, Google",
+      "url": "https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o",
+      "published": "2026-12-04",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "starting at 00:00:00 UTC on March 15, 2027, Chrome plans to block TLS server authentication certificates that chain to a root in the Chrome Root Store if any CA certificate in the chain has an ECDSA P-256 (secp256r1) key. [...] Subscriber keys are not affected at this time. A leaf certificate with a P-256 key will continue to work as long as no CA certificate in its chain uses P-256."
+    },
+    {
+      "id": "microsoft-trp-2026-12",
+      "title": "Microsoft to Remove Trust in ECDSA P-256 Root Certificates",
+      "publisher": "Microsoft Trusted Root Program",
+      "url": "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md",
+      "published": "2026-12-04",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "Microsoft will remove trust in ECDSA P-256 root certificates in the Microsoft Trusted Root Program. [...] Windows: February 23, 2027. Microsoft Edge: March 15, 2027."
+    },
+    {
+      "id": "rfc-8996",
+      "title": "RFC 8996: Deprecating TLS 1.0 and TLS 1.1",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc8996.txt",
+      "published": "2021-03",
+      "accessed": "2026-12-06",
+      "class": "official"
+    },
+    {
+      "id": "openssh-7.6",
+      "title": "OpenSSH 7.6 release notes",
+      "publisher": "OpenSSH project",
+      "url": "https://www.openssh.org/txt/release-7.6",
+      "published": "2017-10-03",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "ssh(1)/sshd(8): remove support for the arcfour, blowfish and CAST ciphers."
+    },
+    {
+      "id": "mozilla-2026-12",
+      "title": "Mozilla is accelerating its post-quantum transition",
+      "publisher": "Mozilla",
+      "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+      "published": "2026-12-03",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "Where support for X25519MLKEM768 cannot be deployed, we recommend enabling the use of P-384 for key exchange in TLS."
+    },
+    {
+      "id": "letsencrypt-2026-12",
+      "title": "Cryptographic Algorithm Plans and Recommendations",
+      "publisher": "Let's Encrypt (ISRG)",
+      "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms",
+      "published": "2026-12-03",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "We recommend that all ACME clients requesting ECDSA certificates default to requesting 384 bit certificates. [...] We recommend that all ACME clients requesting RSA certificates default to requesting 3072 bit certificates."
+    },
+    {
+      "id": "rfc-10024",
+      "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc10024.txt",
+      "published": "2026-08",
+      "accessed": "2026-12-06",
+      "class": "official"
+    },
+    {
+      "id": "openssh-pq",
+      "title": "OpenSSH: Post-Quantum Cryptography",
+      "publisher": "OpenSSH project",
+      "url": "https://www.openssh.org/pq.html",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "OpenSSH supports a number of cryptographic key agreement algorithms considered to be safe against attacks from quantum computers. We recommend that all SSH connections use these algorithms."
+    },
+    {
+      "id": "openssh-pq-signatures",
+      "title": "OpenSSH: Post-Quantum Cryptography (FAQ on signature algorithms)",
+      "publisher": "OpenSSH project",
+      "url": "https://www.openssh.org/pq.html",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "However, there is no risk to existing traffic in this situation (i.e. there is no analogous \"store now, decrypt later\"). The only urgency for signature algorithms is ensuring that all classical signature keys are retired in advance of cryptographically-relevant computers becoming a reality."
+    },
+    {
+      "id": "openssh-8.8",
+      "title": "OpenSSH 8.8 release notes",
+      "publisher": "OpenSSH project",
+      "url": "https://www.openssh.org/txt/release-8.8",
+      "published": "2021-09-26",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "This release disables RSA signatures using the SHA-1 hash algorithm by default."
+    },
+    {
+      "id": "openssh-10.0",
+      "title": "OpenSSH 10.0 release notes",
+      "publisher": "OpenSSH project",
+      "url": "https://www.openssh.org/txt/release-10.0",
+      "published": "2025-04-09",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "This release removes support for the weak DSA signature algorithm, completing the deprecation process that began in 2015 (when DSA was disabled by default) and repeatedly warned over the last 12 months."
+    },
+    {
+      "id": "openssh-10.6",
+      "title": "OpenSSH 10.6 release notes",
+      "publisher": "OpenSSH project",
+      "url": "https://www.openssh.org/txt/release-10.6",
+      "published": "2026-10-06",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm."
+    },
+    {
+      "id": "openssh-master-keygen",
+      "title": "openssh-portable commit 5b63da24: switch default key type generated to ECDSA NISTP384 (development branch, not yet in a release)",
+      "publisher": "OpenSSH project",
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "published": "2026-12-05",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "upstream: switch default key type generated to ECDSA NISTP384"
+    },
+    {
+      "id": "openssh-master-sigorder",
+      "title": "openssh-portable commit 310181f8: default signature algorithm preference order (development branch, not yet in a release)",
+      "publisher": "OpenSSH project",
+      "url": "https://github.com/openssh/openssh-portable/commit/310181f85313f5c12ce7feb506fba3bd6d4880ee",
+      "published": "2026-12-05",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "upstream: actually change the default signature algorithm preference order to prefer ML-DSA 44/ed25519 hybrid followed by ECDSA NISTP384"
+    },
+    {
+      "id": "wireguard-2026-12",
+      "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth (WireGuard mailing list)",
+      "publisher": "Jason A. Donenfeld, WireGuard project",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "WireGuard has a 256-bit pre-shared key option. If you have the ability to use this, and you're worried about the implications of the various advances being made, you might consider using it."
+    },
+    {
+      "id": "wireguard-limitations",
+      "title": "WireGuard: Known Limitations",
+      "publisher": "WireGuard project",
+      "url": "https://www.wireguard.com/known-limitations/",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "WireGuard is not, by default, post-quantum secure. However, the pre-shared key parameter can be used to add a layer of post-quantum secrecy."
+    },
+    {
+      "id": "valsorda-2026-12",
+      "title": "What to Make of the NSA Advisory",
+      "publisher": "Filippo Valsorda",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "expert",
+      "quote": "drop 256-bit ECC key exchange ASAP (concretely, by moving to ML-KEM hybrids); prepare to require ML-DSA or RSA 3072/P-384 for auth"
+    },
+    {
+      "id": "latacora-2026-12",
+      "title": "The post-quantum right answers for December 2026",
+      "publisher": "Latacora",
+      "url": "https://www.latacora.com/blog/post-quantum-right-answers-december-2026/",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "expert",
+      "quote": "At a minimum, enable the X25519MLKEM768 key-exchange group for TLS 1.3 and verify that a compatible client negotiates it."
+    }
+  ]
+}

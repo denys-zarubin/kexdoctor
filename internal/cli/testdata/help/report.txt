@@ -1,0 +1,71 @@
+kexdoctor report: Re-read a saved JSON report: other format, other policy.
+
+Usage:
+  kexdoctor report --from FILE [--policy ID|all] [--format F] [flags]
+
+Reads a report that 'kexdoctor --format json -o FILE' saved and prints it
+again. No machine is touched and no connection is opened: everything comes
+from the file.
+
+Without --policy the findings are printed as they were saved. With --policy
+the inventory in the file is judged again by that policy, so one scan can be
+read under several. The rules of this version are used, which may differ from
+the version that made the file.
+
+With '--policy all' the result is one table: the number of findings per wave
+under every policy. It is printed as text, or as JSON with --format json.
+
+What to look at:
+      --from FILE         The saved report, in JSON format. Required. "-"
+                          reads standard input.
+
+Policy and filters:
+      --policy ID         Judge the saved inventory by this policy instead of
+                          the one it was scanned under: baseline, cnsa-2.0,
+                          kex-only or nsa-2026-12. "all" prints one table that
+                          compares them.
+      --fail-on SEVERITY  Exit with status 2 when a finding of this severity
+                          or higher remains: info, low, medium, high or
+                          critical. Default: findings never change the exit
+                          status.
+      --min-severity SEVERITY
+                          Leave out findings below this severity.
+      --ignore RULE-ID    Leave out the findings of a rule. Repeat for several
+                          rules, or separate them with commas.
+      --baseline FILE     Leave out findings that are already in FILE, an
+                          earlier report in JSON format. The number left out
+                          is printed on standard error.
+
+Output:
+      --format F          Report format: text, json, markdown, html, sarif or
+                          cbom. Default: text.
+  -o, --output FILE       Write the report to FILE instead of standard output.
+                          The file replaces an existing one in a single step
+                          and is readable by you only (mode 0600), because a
+                          report describes your systems. "-" is standard
+                          output.
+  -v, --verbose           Add the inventory of everything found and what each
+                          scanner did.
+      --redact            Make the report easier to share: home directory
+                          paths become ~, the hostname is dropped,
+                          fingerprints and public keys are shortened.
+  -q, --quiet             No progress line and no notes on standard error.
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor report --from scan.json --format html -o scan.html
+      Turn a saved report into an HTML page.
+  kexdoctor report --from scan.json --policy nsa-2026-12
+      Judge the same inventory by another policy.
+  kexdoctor report --from scan.json --policy all
+      Compare the policies in one table.
+  kexdoctor report --from scan.json --min-severity high
+      Show only findings of high severity and above.

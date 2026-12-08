@@ -1,0 +1,62 @@
+{
+  "Version": "1.106.4-t0123456789",
+  "TUN": true,
+  "BackendState": "Running",
+  "HaveNodeKey": true,
+  "AuthURL": "",
+  "TailscaleIPs": ["100.64.0.1"],
+  "Self": {
+    "ID": "nSELFexample",
+    "PublicKey": "nodekey:CANARYSELF00000000000000000000000000000000000000000000000000000",
+    "HostName": "self-host",
+    "DNSName": "self-host.example.ts.net.",
+    "OS": "macOS",
+    "UserID": 1001,
+    "TailscaleIPs": ["100.64.0.1"],
+    "Online": true
+  },
+  "MagicDNSSuffix": "example.ts.net",
+  "CurrentTailnet": {"Name": "canary-tailnet@example.com", "MagicDNSSuffix": "example.ts.net", "MagicDNSEnabled": true},
+  "Peer": {
+    "nodekey:CANARYPEER30000000000000000000000000000000000000000000000000000": {
+      "ID": "nPEER3example",
+      "PublicKey": "nodekey:CANARYPEER30000000000000000000000000000000000000000000000000000",
+      "HostName": "peer-3",
+      "DNSName": "peer-3.example.ts.net.",
+      "OS": "windows",
+      "UserID": 1001,
+      "TailscaleIPs": ["100.64.0.4"],
+      "Online": false,
+      "Active": false
+    },
+    "nodekey:CANARYPEER10000000000000000000000000000000000000000000000000000": {
+      "ID": "nPEER1example",
+      "PublicKey": "nodekey:CANARYPEER10000000000000000000000000000000000000000000000000000",
+      "HostName": "peer-1",
+      "DNSName": "peer-1.example.ts.net.",
+      "OS": "linux",
+      "UserID": 1001,
+      "TailscaleIPs": ["100.64.0.2"],
+      "CurAddr": "192.0.2.10:41641",
+      "Online": true,
+      "Active": true,
+      "Protocol": "wg-v1-ts-pqh-v1"
+    },
+    "nodekey:CANARYPEER20000000000000000000000000000000000000000000000000000": {
+      "ID": "nPEER2example",
+      "PublicKey": "nodekey:CANARYPEER20000000000000000000000000000000000000000000000000000",
+      "HostName": "peer-2",
+      "DNSName": "peer-2.example.ts.net.",
+      "OS": "iOS",
+      "UserID": 1002,
+      "TailscaleIPs": ["100.64.0.3"],
+      "Relay": "fra",
+      "Online": true,
+      "Active": true,
+      "Protocol": "wg-v1"
+    }
+  },
+  "User": {
+    "1001": {"ID": 1001, "LoginName": "canary-user@example.com", "DisplayName": "Canary User"}
+  }
+}

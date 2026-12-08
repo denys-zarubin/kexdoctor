@@ -1,0 +1,9 @@
+{
+  "Version": "1.104.2-t0123456789",
+  "TUN": false,
+  "BackendState": "NoState",
+  "HaveNodeKey": false,
+  "Self": {"HostName": "self-host", "OS": "macOS"},
+  "Peer": null,
+  "User": null
+}

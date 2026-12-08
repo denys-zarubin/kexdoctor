@@ -1,0 +1,15 @@
+Device type: Security Key NFC
+Firmware version: 5.4.3
+Form factor: Keychain (USB-A)
+Enabled USB interfaces: FIDO
+NFC transport is disabled
+PIN complexity is enforced
+
+Applications	USB          	NFC          
+Yubico OTP  	Not available	Not available
+FIDO U2F    	Enabled      	Enabled
+FIDO2       	Enabled      	Enabled
+OATH        	Not available	Not available
+PIV         	Not available	Not available
+OpenPGP     	Not available	Not available
+YubiHSM Auth	Not available	Not available

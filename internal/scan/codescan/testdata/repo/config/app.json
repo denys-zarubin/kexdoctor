@@ -1,0 +1,4 @@
+{
+  "issuer": "https://id.example.org",
+  "jwt": { "alg": "ES256" }
+}

@@ -1,0 +1,7 @@
+ca_dsa.pub	1024 SHA256:6hgEWl7UA4X6O6lDsvuXbp8wc4ipCF07IkZiL2+wD4c kexdoctor-test-fixture-ca (DSA)
+ca_ed25519.pub	256 SHA256:kn45PfLYbQV35g3HZ145zY0lMu7Sww9HlqNXth/uzPs kexdoctor-test-fixture-ca (ED25519)
+id_dsa.pub	1024 SHA256:Ybb99j/HkX8eeZyYhErK6o0rUBM4piVIkUfrosqucIc kexdoctor-test-fixture (DSA)
+id_dsa_pem.pub	1024 SHA256:UKKmnIJum9/uMbYGGPv9M2UC5CjbAOXWd0izj/xBp+A kexdoctor-test-fixture (DSA)
+id_dsa_pem_enc.pub	1024 SHA256:OuRXXfSFWwgwUtF3e4xXOALXJ5cL2jQNSVX1e9LAKk0 kexdoctor-test-fixture (DSA)
+user_dsa_by_ed25519-cert.pub	1024 SHA256:Ybb99j/HkX8eeZyYhErK6o0rUBM4piVIkUfrosqucIc kexdoctor-test-fixture (DSA-CERT)
+user_ed25519_by_dsa-cert.pub	256 SHA256:kn45PfLYbQV35g3HZ145zY0lMu7Sww9HlqNXth/uzPs kexdoctor-test-fixture-ca (ED25519-CERT)

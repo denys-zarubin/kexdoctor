@@ -1,0 +1,135 @@
+{
+  "id": "nsa-2026-12",
+  "title": "NSA advisory of December 2026, with CNSA 1.0 as the interim",
+  "updated": "2026-12-06",
+  "description": "The NSA advisory \"Immediate Actions to Push Toward Post-Quantum\" read literally: post-quantum where available, otherwise only the CNSA 1.0 algorithms (P-384, RSA and Diffie-Hellman of 3072 bits or more, AES-256, SHA-384).",
+  "stance": "The advisory is written for U.S. National Security Systems, the Department of War and the Defense Industrial Base. Nobody else is bound by it. This policy applies its inventory list as written: every elliptic curve other than P-384 and P-521, all EdDSA, DSA and small Diffie-Hellman groups are flagged, and so are AES-128 and SHA-256 where the software lets you choose. Expect many findings on ordinary systems.",
+  "extends": "baseline",
+  "params": {
+    "tls_target_group": "SecP384r1MLKEM1024",
+    "rsa_new_key_bits": "3072",
+    "flag_symmetric": "true"
+  },
+  "rules": [
+    {
+      "id": "nsa-kex-mlkem-1024",
+      "usage": ["key-exchange", "encryption"],
+      "match": { "pq_family": ["ML-KEM"], "pq_param": ["1024"] },
+      "status": "good",
+      "reason": "ML-KEM-1024, the key establishment algorithm of CNSA 2.0.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "nsa-kex-mlkem-hybrid",
+      "usage": ["key-exchange", "encryption"],
+      "match": { "hybrid": true, "pq_family": ["ML-KEM"] },
+      "status": "acceptable",
+      "reason": "ML-KEM hybrid. The advisory allows a hybrid key exchange configured according to RFC 10024 where one is needed; CNSA 2.0 itself specifies ML-KEM-1024.",
+      "sources": ["nsa-csa-2026-12-tls", "rfc-10024"]
+    },
+    {
+      "id": "nsa-kex-pq-other",
+      "usage": ["key-exchange", "encryption"],
+      "match": { "post_quantum": true },
+      "status": "acceptable",
+      "reason": "Post-quantum key agreement that is not ML-KEM-1024. It protects recorded traffic; CNSA 2.0 specifies ML-KEM-1024.",
+      "sources": ["nsa-csa-2026-12-cnsa", "openssh-pq"]
+    },
+    {
+      "id": "nsa-kex-curve-approved",
+      "usage": ["key-exchange", "encryption"],
+      "match": { "post_quantum": false, "classical_family": ["ECDH", "ECDSA"], "classical_param": ["P-384", "P-521"] },
+      "status": "phase-out",
+      "reason": "Classical ECDH on P-384 or P-521: the strongest approved classical option under the advisory, for use until post-quantum key establishment is enabled.",
+      "sources": ["nsa-csa-2026-12-tls", "nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "nsa-kex-curve-other",
+      "usage": ["key-exchange", "encryption"],
+      "match": { "post_quantum": false, "classical_family": ["ECDH", "ECDSA", "EdDSA"] },
+      "status": "replace",
+      "reason": "Elliptic-curve key agreement on a curve other than P-384 or P-521. The advisory asks for these to be removed from key exchange preferences.",
+      "sources": ["nsa-csa-2026-12", "nsa-csa-2026-12-tls"]
+    },
+    {
+      "id": "nsa-sig-mldsa-87",
+      "usage": ["authentication", "signing"],
+      "match": { "pq_family": ["ML-DSA"], "pq_param": ["87"] },
+      "status": "good",
+      "reason": "ML-DSA-87, the signature algorithm of CNSA 2.0.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "nsa-sig-stateful-hash",
+      "usage": ["signing"],
+      "match": { "pq_family": ["LMS", "XMSS"] },
+      "status": "good",
+      "reason": "LMS or XMSS, allowed by CNSA 2.0 for signing firmware and software.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "nsa-sig-pq-other",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": true },
+      "status": "acceptable",
+      "reason": "Post-quantum or composite signature that is not ML-DSA-87. CNSA 2.0 specifies ML-DSA-87.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "nsa-sig-eddsa",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": false, "family": ["EdDSA"] },
+      "status": "replace",
+      "reason": "EdDSA (Ed25519, Ed448). The advisory names EdDSA among algorithms not approved in CNSA 1.0 or CNSA 2.0.",
+      "sources": ["nsa-csa-2026-12"]
+    },
+    {
+      "id": "nsa-sig-curve-approved",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": false, "classical_family": ["ECDSA"], "classical_param": ["P-384", "P-521"] },
+      "status": "acceptable",
+      "reason": "ECDSA on P-384 or P-521: accepted by the advisory as the interim choice. The CNSA 1.0 table in its appendix lists P-384 only.",
+      "sources": ["nsa-csa-2026-12", "nsa-csa-2026-12-roots", "nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "nsa-sig-curve-other",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": false, "classical_family": ["ECDSA", "ECDH"] },
+      "status": "replace",
+      "reason": "Elliptic-curve key on a curve other than P-384 or P-521. The advisory lists these among algorithms not approved in CNSA 1.0 or CNSA 2.0.",
+      "sources": ["nsa-csa-2026-12"]
+    },
+    {
+      "id": "nsa-sig-rsa-2048",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": false, "family": ["RSA"], "bits_min": 2048, "bits_max": 3071 },
+      "status": "phase-out",
+      "reason": "RSA below 3072 bits. CNSA 1.0 sets a 3072-bit minimum; the advisory tolerates 2048 bits only where \"required for legacy support in certain instances\".",
+      "sources": ["nsa-csa-2026-12-roots", "nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "nsa-aes-128",
+      "usage": ["symmetric"],
+      "match": { "family": ["AES"], "symmetric_bits_max": 255 },
+      "status": "phase-out",
+      "reason": "AES with a key shorter than 256 bits. CNSA 1.0 and CNSA 2.0 specify 256-bit keys.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "nsa-cipher-other",
+      "usage": ["symmetric"],
+      "match": { "class": ["cipher"], "family": ["ChaCha20", "Camellia"] },
+      "status": "phase-out",
+      "reason": "Cipher that is not in the CNSA suites, which specify AES with 256-bit keys.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    },
+    {
+      "id": "nsa-hash-256",
+      "usage": ["symmetric"],
+      "match": { "class": ["mac", "hash"], "hash": ["SHA-256", "SHA-1"] },
+      "status": "phase-out",
+      "reason": "Hash shorter than SHA-384. CNSA 1.0 specifies SHA-384 and CNSA 2.0 specifies SHA-384 or SHA-512.",
+      "sources": ["nsa-csa-2026-12-cnsa"]
+    }
+  ]
+}

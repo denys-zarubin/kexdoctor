@@ -1,0 +1,66 @@
+kexdoctor analyze: Scan what that script printed on another machine.
+
+Usage:
+  kexdoctor analyze [flags] BUNDLE...
+
+Reads bundles, the text the collector script prints, and scans each as if it
+were this machine. Use it for machines you cannot or do not want to reach with
+'kexdoctor remote': run the script there by whatever means you have, bring its
+output here, and analyze it. No connection is opened.
+
+A bundle is treated as untrusted input. Its files are unpacked into a private
+temporary directory that is removed afterwards, and nothing from it is
+executed. "-" reads a bundle from standard input. Each bundle gets its own
+report.
+
+Policy and filters:
+      --policy ID         Policy to judge by: baseline, cnsa-2.0, kex-only or
+                          nsa-2026-12. Default: baseline, or KEXDOCTOR_POLICY
+                          from the environment. 'kexdoctor policies' describes
+                          them.
+      --fail-on SEVERITY  Exit with status 2 when a finding of this severity
+                          or higher remains: info, low, medium, high or
+                          critical. Default: findings never change the exit
+                          status.
+      --min-severity SEVERITY
+                          Leave out findings below this severity.
+      --ignore RULE-ID    Leave out the findings of a rule. Repeat for several
+                          rules, or separate them with commas.
+      --baseline FILE     Leave out findings that are already in FILE, an
+                          earlier report in JSON format. The number left out
+                          is printed on standard error.
+
+Output:
+      --format F          Report format: text, json, markdown, html, sarif or
+                          cbom. Default: text.
+  -o, --output FILE       Write the report to FILE instead of standard output.
+                          The file replaces an existing one in a single step
+                          and is readable by you only (mode 0600), because a
+                          report describes your systems. "-" is standard
+                          output.
+  -v, --verbose           Add the inventory of everything found and what each
+                          scanner did.
+      --redact            Make the report easier to share: home directory
+                          paths become ~, the hostname is dropped,
+                          fingerprints and public keys are shortened.
+  -q, --quiet             No progress line and no notes on standard error.
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+      --output-dir DIR    Write one report per machine into DIR, named after
+                          the machine, each readable by you only (mode 0600).
+                          Needed for several machines in any format but text.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor analyze server.kxd
+      Scan one bundle.
+  kexdoctor analyze a.kxd b.kxd --format html --output-dir reports
+      Two bundles, one HTML report each.
+  kexdoctor analyze server.kxd --policy nsa-2026-12 --fail-on high
+      Another policy, and exit status 2 on findings of high severity.

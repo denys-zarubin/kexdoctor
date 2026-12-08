@@ -1,0 +1,258 @@
+[
+  {
+    "device": "YubiKey 5",
+    "vendor": "Yubico",
+    "firmware_updatable": "no",
+    "interfaces": [
+      {
+        "interface": "PIV",
+        "key_types": [
+          {
+            "type": "RSA-1024"
+          },
+          {
+            "type": "RSA-2048"
+          },
+          {
+            "type": "ECDSA-P256"
+          },
+          {
+            "type": "ECDSA-P384"
+          },
+          {
+            "type": "RSA-3072",
+            "firmware_since": "5.7",
+            "note": "The vendor table marks 5.7.4 and 5.8.x and has no column for 5.7.0 to 5.7.3; its prose says 5.7.x and later. Confirm with ykman piv info."
+          },
+          {
+            "type": "RSA-4096",
+            "firmware_since": "5.7",
+            "note": "As RSA-3072."
+          },
+          {
+            "type": "Ed25519",
+            "firmware_since": "5.7",
+            "note": "As RSA-3072."
+          },
+          {
+            "type": "X25519",
+            "firmware_since": "5.7",
+            "note": "As RSA-3072."
+          }
+        ],
+        "source": {
+          "title": "YubiKey 5 technical manual: PIV",
+          "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-piv.html",
+          "class": "official"
+        }
+      },
+      {
+        "interface": "FIDO2",
+        "key_types": [
+          {
+            "type": "ECDSA-P256"
+          },
+          {
+            "type": "Ed25519",
+            "firmware_since": "5.2"
+          },
+          {
+            "type": "ECDSA-P384",
+            "firmware_since": "5.6",
+            "note": "Released OpenSSH (10.6p2 and older) cannot create FIDO P-384 keys; support is in git only."
+          }
+        ],
+        "source": {
+          "title": "YubiKey 5 technical manual: FIDO",
+          "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-fido.html",
+          "class": "official"
+        }
+      },
+      {
+        "interface": "OpenPGP",
+        "key_types": [
+          {
+            "type": "RSA-1024",
+            "firmware_until": "5.3.1",
+            "note": "Removed in firmware 5.3.2 and later."
+          },
+          {
+            "type": "RSA-2048"
+          },
+          {
+            "type": "RSA-3072"
+          },
+          {
+            "type": "RSA-4096"
+          },
+          {
+            "type": "ECDSA-P256",
+            "firmware_since": "5.2.3"
+          },
+          {
+            "type": "ECDSA-P384",
+            "firmware_since": "5.2.3"
+          },
+          {
+            "type": "ECDSA-P521",
+            "firmware_since": "5.2.3"
+          },
+          {
+            "type": "secp256k1",
+            "firmware_since": "5.2.3"
+          },
+          {
+            "type": "brainpoolP256r1",
+            "firmware_since": "5.2.3"
+          },
+          {
+            "type": "brainpoolP384r1",
+            "firmware_since": "5.2.3"
+          },
+          {
+            "type": "brainpoolP512r1",
+            "firmware_since": "5.2.3"
+          },
+          {
+            "type": "Ed25519",
+            "firmware_since": "5.2.3",
+            "note": "Sign and authenticate only."
+          },
+          {
+            "type": "X25519",
+            "firmware_since": "5.2.3",
+            "note": "Decipher only."
+          }
+        ],
+        "source": {
+          "title": "YubiKey 5 technical manual: OpenPGP",
+          "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-openpgp.html",
+          "class": "official",
+          "quote": "RSA-1024 (removed in firmware 5.3.2 and later)"
+        }
+      }
+    ],
+    "notes": [
+      "No YubiKey 5 firmware holds ML-DSA or ML-KEM keys. Yubico's post-quantum key is a separate device in a public beta since 2026-11-03, described by the vendor as not for production use.",
+      "The firmware is fixed at manufacture, so a missing key type means a different key or a different interface, for example a P-384 key in a PIV slot instead of a FIDO2 credential.",
+      "The YubiKey FIPS series stays on firmware 5.7.4 while 5.8 is in certification."
+    ],
+    "source": {
+      "title": "YubiKey 5 technical manual: firmware overview",
+      "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html",
+      "class": "official",
+      "quote": "Once programmed, YubiKeys cannot be updated to another version."
+    }
+  },
+  {
+    "device": "Apple Secure Enclave",
+    "vendor": "Apple",
+    "interfaces": [
+      {
+        "interface": "CryptoKit",
+        "key_types": [
+          {
+            "type": "ECDSA-P256"
+          },
+          {
+            "type": "ECDH-P256"
+          },
+          {
+            "type": "ML-DSA-65"
+          },
+          {
+            "type": "ML-DSA-87"
+          },
+          {
+            "type": "ML-KEM-768"
+          },
+          {
+            "type": "ML-KEM-1024"
+          }
+        ],
+        "source": {
+          "title": "Apple developer documentation: CryptoKit SecureEnclave",
+          "url": "https://developer.apple.com/documentation/cryptokit/secureenclave",
+          "class": "official"
+        }
+      }
+    ],
+    "notes": [
+      "P-384, P-521 and Curve25519 keys exist in CryptoKit only outside the enclave.",
+      "Which operating system versions added the ML-DSA and ML-KEM enclave types was not recorded."
+    ],
+    "source": {
+      "title": "Apple developer documentation: CryptoKit SecureEnclave",
+      "url": "https://developer.apple.com/documentation/cryptokit/secureenclave",
+      "class": "official"
+    }
+  },
+  {
+    "device": "Android StrongBox",
+    "vendor": "Google",
+    "interfaces": [
+      {
+        "interface": "Keystore",
+        "key_types": [
+          {
+            "type": "RSA-2048"
+          },
+          {
+            "type": "ECDSA-P256"
+          },
+          {
+            "type": "ECDH-P256"
+          }
+        ],
+        "source": {
+          "title": "Android developers: Android Keystore system",
+          "url": "https://developer.android.com/privacy-and-security/keystore",
+          "class": "official",
+          "quote": "A subset of algorithms and key sizes are supported"
+        }
+      }
+    ],
+    "notes": [
+      "A practitioner report says Android 17 adds ML-DSA to Keystore in the TEE, not in StrongBox; no primary source was read for that."
+    ],
+    "source": {
+      "title": "Android developers: Android Keystore system",
+      "url": "https://developer.android.com/privacy-and-security/keystore",
+      "class": "official"
+    }
+  },
+  {
+    "device": "TPM 2.0",
+    "vendor": "Trusted Computing Group",
+    "interfaces": [
+      {
+        "interface": "TPM",
+        "key_types": [
+          {
+            "type": "ML-KEM",
+            "note": "In the TPM 2.0 library specification v185 (published 2026-03-22); no shipping TPM with it was confirmed."
+          },
+          {
+            "type": "ML-DSA",
+            "note": "As ML-KEM."
+          }
+        ],
+        "source": {
+          "title": "Trusted Computing Group: TPM 2.0 v185 announcement",
+          "url": "https://trustedcomputinggroup.org/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks/",
+          "published": "2026-03-22",
+          "class": "official"
+        }
+      }
+    ],
+    "notes": [
+      "Classical key types depend on the chip and are not tabulated here. A practitioner note says most TPMs older than a couple of years support only RSA 2048 and P-256."
+    ],
+    "source": {
+      "title": "Trusted Computing Group: TPM 2.0 v185 announcement",
+      "url": "https://trustedcomputinggroup.org/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks/",
+      "published": "2026-03-22",
+      "class": "official"
+    }
+  }
+]

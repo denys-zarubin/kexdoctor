@@ -1,0 +1,5 @@
+ca_dsa	openssh-key-v1	no	-	-	0	ca_dsa.pub	-	0
+ca_ed25519	openssh-key-v1	no	-	-	0	ca_ed25519.pub	-	0
+id_dsa	openssh-key-v1	no	-	-	0	id_dsa.pub	-	0
+id_dsa_pem	pem-dsa	no	-	-	0	id_dsa_pem.pub	-	0
+id_dsa_pem_enc	pem-dsa	yes	aes-128-cbc	evp-bytestokey-md5	1	-	-	0

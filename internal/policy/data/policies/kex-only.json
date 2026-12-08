@@ -1,0 +1,340 @@
+{
+  "id": "kex-only",
+  "title": "Key exchange only",
+  "updated": "2026-12-06",
+  "description": "Flags what can be recorded today and decrypted later (key exchange and public-key encryption), plus algorithms that were retired years ago. Login and signing keys are left alone.",
+  "stance": "For people who want the one change every source agrees on and nothing else. OpenSSH, Chrome, Mozilla and the NSA advisory all ask for post-quantum key exchange now. This policy does not act on the open question of whether 256-bit elliptic curves are weaker than believed: keys that only prove identity are reported in the inventory and not flagged.",
+  "params": {
+    "tls_min_version": "TLS 1.2",
+    "tls_target_version": "TLS 1.3",
+    "tls_target_group": "X25519MLKEM768",
+    "ssh_target_kex": "mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com",
+    "flag_p256_ca_chain": "true",
+    "p256_ca_distrust_date": "2027-03-15",
+    "flag_signature_keys": "false"
+  },
+  "rules": [
+    {
+      "id": "legacy-dsa",
+      "floor": true,
+      "match": {
+        "family": [
+          "DSA"
+        ]
+      },
+      "status": "legacy",
+      "reason": "DSA. OpenSSH removed it in release 10.0 after disabling it by default in 2015, and the NSA advisory lists it first among algorithms to find and replace.",
+      "sources": [
+        "openssh-10.0",
+        "nsa-csa-2026-12"
+      ]
+    },
+    {
+      "id": "legacy-sha1-signature",
+      "floor": true,
+      "usage": [
+        "authentication",
+        "signing"
+      ],
+      "match": {
+        "class": [
+          "signature"
+        ],
+        "hash": [
+          "SHA-1"
+        ]
+      },
+      "status": "legacy",
+      "reason": "Signature made with SHA-1. NIST disallowed SHA-1 for creating signatures in 2019, and OpenSSH has refused RSA/SHA-1 signatures by default since release 8.8.",
+      "sources": [
+        "nist-sp-800-131a",
+        "openssh-8.8"
+      ]
+    },
+    {
+      "id": "legacy-md5-signature",
+      "floor": true,
+      "usage": [
+        "authentication",
+        "signing"
+      ],
+      "match": {
+        "class": [
+          "signature"
+        ],
+        "hash": [
+          "MD5"
+        ]
+      },
+      "status": "legacy",
+      "reason": "Signature made with MD5, which is not among the hash functions NIST approves for digital signatures.",
+      "sources": [
+        "nist-sp-800-131a"
+      ]
+    },
+    {
+      "id": "legacy-rsa-small",
+      "floor": true,
+      "match": {
+        "family": [
+          "RSA"
+        ],
+        "bits_max": 2047
+      },
+      "status": "legacy",
+      "reason": "RSA key shorter than 2048 bits. NIST has disallowed these sizes since 2019.",
+      "sources": [
+        "nist-sp-800-131a"
+      ]
+    },
+    {
+      "id": "legacy-dh-small",
+      "floor": true,
+      "match": {
+        "family": [
+          "FFDH",
+          "ElGamal"
+        ],
+        "bits_max": 2047
+      },
+      "status": "legacy",
+      "reason": "Finite-field Diffie-Hellman group shorter than 2048 bits. NIST disallows it, and the NSA advisory asks for deprecated Diffie-Hellman groups to be removed.",
+      "sources": [
+        "nist-sp-800-131a",
+        "nsa-csa-2026-12-tls"
+      ]
+    },
+    {
+      "id": "legacy-cipher",
+      "floor": true,
+      "usage": [
+        "symmetric"
+      ],
+      "match": {
+        "family": [
+          "3DES",
+          "RC4",
+          "Blowfish",
+          "CAST"
+        ]
+      },
+      "status": "legacy",
+      "reason": "Retired cipher. OpenSSH removed arcfour, blowfish and CAST in release 7.6, and NIST disallowed three-key Triple DES for encryption after 2023.",
+      "sources": [
+        "openssh-7.6",
+        "nist-sp-800-131a"
+      ]
+    },
+    {
+      "id": "legacy-tls-version",
+      "floor": true,
+      "match": {
+        "class": [
+          "protocol"
+        ],
+        "name": [
+          "TLS 1.0",
+          "TLS 1.1",
+          "SSL 3.0",
+          "SSL 2.0"
+        ]
+      },
+      "status": "legacy",
+      "reason": "TLS 1.0 and 1.1 were formally deprecated by the IETF in 2021. The NSA advisory asks for TLS 1.3, or TLS 1.2 where 1.3 is not possible.",
+      "sources": [
+        "rfc-8996",
+        "nsa-csa-2026-12-tls"
+      ]
+    },
+    {
+      "id": "draft-pq",
+      "floor": true,
+      "match": {
+        "draft": true
+      },
+      "status": "phase-out",
+      "reason": "Pre-standard post-quantum identifier. The standardized ML-KEM hybrids of RFC 10024 replace the Kyber draft groups, and software is dropping the draft code points.",
+      "sources": [
+        "rfc-10024"
+      ]
+    },
+    {
+      "id": "kex-post-quantum",
+      "usage": [
+        "key-exchange",
+        "encryption"
+      ],
+      "match": {
+        "post_quantum": true
+      },
+      "status": "good",
+      "reason": "Post-quantum or hybrid key agreement. Traffic recorded today stays protected if elliptic-curve or RSA key exchange is broken later.",
+      "sources": [
+        "openssh-pq",
+        "chrome-2026-12-operators",
+        "latacora-2026-12"
+      ]
+    },
+    {
+      "id": "kex-classical-curve-256",
+      "usage": [
+        "key-exchange",
+        "encryption"
+      ],
+      "match": {
+        "post_quantum": false,
+        "curve_bits_max": 383
+      },
+      "status": "replace",
+      "reason": "Classical key agreement on an elliptic curve smaller than P-384. It does not protect recorded traffic against later decryption, and the NSA advisory asks for weaker elliptic-curve options to be removed from key exchange preferences. No official source has said that the curve is broken.",
+      "sources": [
+        "openssh-pq",
+        "nsa-csa-2026-12-tls",
+        "mozilla-2026-12"
+      ]
+    },
+    {
+      "id": "kex-classical-curve-384",
+      "usage": [
+        "key-exchange",
+        "encryption"
+      ],
+      "match": {
+        "post_quantum": false,
+        "curve_bits_min": 384
+      },
+      "status": "phase-out",
+      "reason": "Classical key agreement on P-384 or a larger curve. It is the fallback Mozilla and the NSA advisory name for systems that cannot do a hybrid yet, but it does not protect recorded traffic against a future quantum computer.",
+      "sources": [
+        "mozilla-2026-12",
+        "nsa-csa-2026-12-tls",
+        "openssh-pq"
+      ]
+    },
+    {
+      "id": "kex-classical-ffdh-3072",
+      "usage": [
+        "key-exchange",
+        "encryption"
+      ],
+      "match": {
+        "post_quantum": false,
+        "family": [
+          "FFDH",
+          "RSA",
+          "ElGamal"
+        ],
+        "bits_min": 3072
+      },
+      "status": "phase-out",
+      "reason": "Classical key establishment of 3072 bits or more. It meets the interim CNSA 1.0 minimum in the NSA advisory, but it does not protect recorded traffic against a future quantum computer.",
+      "sources": [
+        "nsa-csa-2026-12-cnsa",
+        "openssh-pq"
+      ]
+    },
+    {
+      "id": "kex-classical-other",
+      "usage": [
+        "key-exchange",
+        "encryption"
+      ],
+      "match": {
+        "post_quantum": false,
+        "class": [
+          "key-agreement",
+          "encryption"
+        ],
+        "known": true
+      },
+      "status": "replace",
+      "reason": "Classical key establishment below the interim sizes in the NSA advisory (P-384, or 3072 bits for RSA and Diffie-Hellman). It does not protect recorded traffic against later decryption.",
+      "sources": [
+        "nsa-csa-2026-12-cnsa",
+        "openssh-pq"
+      ]
+    },
+    {
+      "id": "sig-post-quantum",
+      "usage": [
+        "authentication",
+        "signing"
+      ],
+      "match": {
+        "post_quantum": true
+      },
+      "status": "good",
+      "reason": "Post-quantum or composite signature algorithm.",
+      "sources": [
+        "openssh-10.6",
+        "labs-joint-2026-12"
+      ]
+    },
+    {
+      "id": "sig-classical",
+      "usage": [
+        "authentication",
+        "signing"
+      ],
+      "match": {
+        "post_quantum": false,
+        "class": [
+          "signature"
+        ],
+        "known": true
+      },
+      "status": "acceptable",
+      "reason": "Classical signature key. A signature cannot be recorded now and broken later, so this policy leaves authentication and signing keys alone.",
+      "sources": [
+        "openssh-pq-signatures"
+      ]
+    },
+    {
+      "id": "tls-1.3",
+      "match": {
+        "class": [
+          "protocol"
+        ],
+        "name": [
+          "TLS 1.3"
+        ]
+      },
+      "status": "good",
+      "reason": "TLS 1.3 is the version the NSA advisory asks for, and the only one that can negotiate the hybrid ML-KEM groups.",
+      "sources": [
+        "nsa-csa-2026-12-tls",
+        "rfc-10024"
+      ]
+    },
+    {
+      "id": "tls-1.2",
+      "match": {
+        "class": [
+          "protocol"
+        ],
+        "name": [
+          "TLS 1.2"
+        ]
+      },
+      "status": "acceptable",
+      "reason": "TLS 1.2 is still allowed where TLS 1.3 is not possible, but it cannot negotiate post-quantum key exchange.",
+      "sources": [
+        "nsa-csa-2026-12-tls"
+      ]
+    },
+    {
+      "id": "symmetric",
+      "usage": [
+        "symmetric"
+      ],
+      "match": {
+        "known": true
+      },
+      "status": "acceptable",
+      "reason": "Symmetric ciphers, MACs and hashes are not what the December 2026 guidance is about. AES and SHA-2 stay in both CNSA suites.",
+      "sources": [
+        "nsa-csa-2026-12-cnsa"
+      ]
+    }
+  ]
+}

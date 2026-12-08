@@ -1,0 +1,35 @@
+# A session in the stateless form of the protocol, revision 2026-07-28: no
+# handshake, every request carries its protocol version and the client's
+# capabilities in params._meta
+# (https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning).
+
+> {"jsonrpc":"2.0","id":"discover-1","method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"example-client","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+< {"jsonrpc":"2.0","id":"discover-1","result":{"resultType":"complete","supportedVersions":["2026-07-28"],"capabilities":{"tools":{"listChanged":false}},"instructions":"Run scan first; explain takes a finding id from its output.","ttlMs":300000,"cacheScope":"public","_meta":{"io.modelcontextprotocol/serverInfo":{"name":"kexdoctor","title":"kexdoctor","version":"0.1.0"}}}}
+
+> {"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"example-client","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+< {"jsonrpc":"2.0","id":1,"result":{"resultType":"complete","tools":[{"name":"scan","title":"Scan this machine","description":"Lists cryptography on this machine that the selected policy wants migrated.","inputSchema":{"type":"object","properties":{"policy":{"type":"string","description":"Policy id, for example cnsa-2.0."}},"additionalProperties":false},"outputSchema":{"type":"object","properties":{"findings":{"type":"integer"}},"required":["findings"]},"annotations":{"readOnlyHint":true}},{"name":"explain","description":"Explains one finding.","inputSchema":{"type":"object","properties":{"id":{"type":"string"}},"required":["id"]},"annotations":{"readOnlyHint":true}}],"ttlMs":300000,"cacheScope":"public","_meta":{"io.modelcontextprotocol/serverInfo":{"name":"kexdoctor","title":"kexdoctor","version":"0.1.0"}}}}
+
+> {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"scan","arguments":{"policy":"cnsa-2.0"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"example-client","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+< {"jsonrpc":"2.0","id":2,"result":{"resultType":"complete","content":[{"type":"text","text":"2 findings under policy cnsa-2.0"}],"structuredContent":{"findings":2},"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"kexdoctor","title":"kexdoctor","version":"0.1.0"}}}}
+> {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"explain","arguments":{},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"example-client","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+< {"jsonrpc":"2.0","id":3,"result":{"resultType":"complete","content":[{"type":"text","text":"missing argument \"id\": pass a finding id from the scan result"}],"isError":true,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"kexdoctor","title":"kexdoctor","version":"0.1.0"}}}}
+
+# A version the server does not have: the error lists what to retry with.
+> {"jsonrpc":"2.0","id":4,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"1900-01-01","io.modelcontextprotocol/clientCapabilities":{}}}}
+< {"jsonrpc":"2.0","id":4,"error":{"code":-32022,"message":"Unsupported protocol version","data":{"supported":["2026-07-28"],"requested":"1900-01-01"}}}
+# A required field is missing.
+> {"jsonrpc":"2.0","id":5,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}
+< {"jsonrpc":"2.0","id":5,"error":{"code":-32602,"message":"Invalid params: io.modelcontextprotocol/clientCapabilities is required and must be an object"}}
+# No metadata and no handshake.
+> {"jsonrpc":"2.0","id":6,"method":"tools/list"}
+< {"jsonrpc":"2.0","id":6,"error":{"code":-32602,"message":"Invalid params: the request has no params._meta[\"io.modelcontextprotocol/protocolVersion\"] and no initialize came first; send that field with every request (revision 2026-07-28) or start with initialize (revision 2025-11-25 and earlier)"}}
+# ping and initialize are not part of this revision.
+> {"jsonrpc":"2.0","id":7,"method":"ping","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"example-client","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+< {"jsonrpc":"2.0","id":7,"error":{"code":-32601,"message":"Method not found: ping"}}
+
+# A subscription is acknowledged with an empty filter: this server has no
+# change notifications. It is closed with a result when input ends.
+> {"jsonrpc":"2.0","id":"listen-1","method":"subscriptions/listen","params":{"notifications":{"toolsListChanged":true},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"example-client","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+< {"jsonrpc":"2.0","method":"notifications/subscriptions/acknowledged","params":{"_meta":{"io.modelcontextprotocol/subscriptionId":"listen-1"},"notifications":{}}}
+!close
+< {"jsonrpc":"2.0","id":"listen-1","result":{"resultType":"complete","_meta":{"io.modelcontextprotocol/serverInfo":{"name":"kexdoctor","title":"kexdoctor","version":"0.1.0"},"io.modelcontextprotocol/subscriptionId":"listen-1"}}}

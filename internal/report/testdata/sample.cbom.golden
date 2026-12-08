@@ -1,0 +1,2961 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:ad54585f-1bb2-8641-ab8d-e8b3c6ca2f9f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-06T09:14:10Z",
+    "lifecycles": [
+      {
+        "phase": "operations"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "kexdoctor",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "kexdoctor:report-schema",
+        "value": "kexdoctor.report/v1"
+      },
+      {
+        "name": "kexdoctor:policy:id",
+        "value": "baseline"
+      },
+      {
+        "name": "kexdoctor:policy:updated",
+        "value": "2026-12-06"
+      },
+      {
+        "name": "kexdoctor:host:os",
+        "value": "linux"
+      },
+      {
+        "name": "kexdoctor:host:arch",
+        "value": "amd64"
+      },
+      {
+        "name": "kexdoctor:host:hostname",
+        "value": "build-07.example.internal"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "software:7efe8c271d5f",
+      "name": "openssh-client",
+      "version": "9.6p1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/ssh"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "software"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "system"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:ssh-kex",
+          "value": "sntrup761x25519-sha512@openssh.com"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:ssh-kex",
+          "value": "curve25519-sha256"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:ssh-kex",
+          "value": "ecdh-sha2-nistp256"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:ssh-kex",
+          "value": "ecdh-sha2-nistp384"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:ssh-kex",
+          "value": "diffie-hellman-group14-sha256"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:ssh-key",
+          "value": "ssh-ed25519"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:ssh-key",
+          "value": "ecdsa-sha2-nistp256"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:ssh-key",
+          "value": "ecdsa-sha2-nistp384"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:ssh-key",
+          "value": "ssh-rsa"
+        },
+        {
+          "name": "kexdoctor:attr:name",
+          "value": "openssh-client"
+        },
+        {
+          "name": "kexdoctor:attr:path",
+          "value": "/usr/bin/ssh"
+        },
+        {
+          "name": "kexdoctor:attr:raw",
+          "value": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024"
+        },
+        {
+          "name": "kexdoctor:attr:ssl_library",
+          "value": "OpenSSL 3.0.13"
+        },
+        {
+          "name": "kexdoctor:attr:vendor_patch",
+          "value": "Ubuntu-3ubuntu13.20"
+        },
+        {
+          "name": "kexdoctor:attr:version",
+          "value": "9.6p1"
+        },
+        {
+          "name": "kexdoctor:attr:version_major",
+          "value": "9"
+        },
+        {
+          "name": "kexdoctor:attr:version_minor",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "software:787213716572",
+      "name": "openssl",
+      "version": "3.0.13",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/openssl"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "software"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "system"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:generic",
+          "value": "RSA"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:generic",
+          "value": "ECDSA"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:generic",
+          "value": "ED25519"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:generic",
+          "value": "X25519"
+        },
+        {
+          "name": "kexdoctor:attr:flavor",
+          "value": "openssl"
+        },
+        {
+          "name": "kexdoctor:attr:kem_list",
+          "value": "listed"
+        },
+        {
+          "name": "kexdoctor:attr:name",
+          "value": "openssl"
+        },
+        {
+          "name": "kexdoctor:attr:path",
+          "value": "/usr/bin/openssl"
+        },
+        {
+          "name": "kexdoctor:attr:providers",
+          "value": "default"
+        },
+        {
+          "name": "kexdoctor:attr:raw",
+          "value": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)"
+        },
+        {
+          "name": "kexdoctor:attr:signature_list",
+          "value": "listed"
+        },
+        {
+          "name": "kexdoctor:attr:ssl_library",
+          "value": "OpenSSL 3.0.13"
+        },
+        {
+          "name": "kexdoctor:attr:tls_group_list",
+          "value": "unavailable"
+        },
+        {
+          "name": "kexdoctor:attr:version",
+          "value": "3.0.13"
+        },
+        {
+          "name": "kexdoctor:attr:version_major",
+          "value": "3"
+        },
+        {
+          "name": "kexdoctor:attr:version_minor",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "software:bb050fb4e525",
+      "name": "nginx",
+      "version": "1.24.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/sbin/nginx"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "software"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "system"
+        },
+        {
+          "name": "kexdoctor:attr:flavor",
+          "value": "nginx"
+        },
+        {
+          "name": "kexdoctor:attr:name",
+          "value": "nginx"
+        },
+        {
+          "name": "kexdoctor:attr:path",
+          "value": "/usr/sbin/nginx"
+        },
+        {
+          "name": "kexdoctor:attr:raw",
+          "value": "nginx version: nginx/1.24.0 (Ubuntu)"
+        },
+        {
+          "name": "kexdoctor:attr:ssl_library",
+          "value": "OpenSSL 3.0.13"
+        },
+        {
+          "name": "kexdoctor:attr:ssl_library_built",
+          "value": "OpenSSL 3.0.13"
+        },
+        {
+          "name": "kexdoctor:attr:version",
+          "value": "1.24.0"
+        },
+        {
+          "name": "kexdoctor:attr:version_major",
+          "value": "1"
+        },
+        {
+          "name": "kexdoctor:attr:version_minor",
+          "value": "24"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "hardware-key:566806329641",
+      "name": "YubiKey 5 NFC",
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "hardware-key"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "authentication"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "system"
+        },
+        {
+          "name": "kexdoctor:attr:applications",
+          "value": "Yubico OTP, FIDO U2F, FIDO2, OATH, PIV, OpenPGP"
+        },
+        {
+          "name": "kexdoctor:attr:firmware",
+          "value": "5.4.3"
+        },
+        {
+          "name": "kexdoctor:attr:firmware_major",
+          "value": "5"
+        },
+        {
+          "name": "kexdoctor:attr:firmware_minor",
+          "value": "4"
+        },
+        {
+          "name": "kexdoctor:attr:form_factor",
+          "value": "Keychain (USB-A)"
+        },
+        {
+          "name": "kexdoctor:attr:interfaces",
+          "value": "OTP, FIDO, CCID"
+        },
+        {
+          "name": "kexdoctor:attr:model",
+          "value": "YubiKey 5 NFC"
+        },
+        {
+          "name": "kexdoctor:attr:nfc",
+          "value": "enabled"
+        },
+        {
+          "name": "kexdoctor:attr:source",
+          "value": "ykman info"
+        },
+        {
+          "name": "kexdoctor:attr:vendor",
+          "value": "Yubico"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ssh-client-config:1024b49cc9ce",
+      "name": "Host bastion.example.internal",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "ssh",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:curve25519-sha256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:ecdh-sha2-nistp256"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.ssh/config",
+            "line": 14,
+            "additionalContext": "Host bastion.example.internal"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "ssh-client-config"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "key-exchange"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "ssh"
+        },
+        {
+          "name": "kexdoctor:algorithm:configured:ssh-kex",
+          "value": "curve25519-sha256"
+        },
+        {
+          "name": "kexdoctor:algorithm:configured:ssh-kex",
+          "value": "ecdh-sha2-nistp256"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-kex",
+          "value": "curve25519-sha256"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-kex",
+          "value": "ecdh-sha2-nistp256"
+        },
+        {
+          "name": "kexdoctor:attr:host",
+          "value": "bastion.example.internal"
+        },
+        {
+          "name": "kexdoctor:attr:kex_source",
+          "value": "~/.ssh/config:14"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ssh-client-config:e26c54b602fa",
+      "name": "Host *",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "ssh",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:sntrup761x25519-sha512@openssh.com"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:curve25519-sha256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:curve25519-sha256@libssh.org"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:ecdh-sha2-nistp256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:ecdh-sha2-nistp384"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.ssh/config",
+            "additionalContext": "Host *"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "ssh-client-config"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "key-exchange"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "ssh"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-kex",
+          "value": "sntrup761x25519-sha512@openssh.com"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-kex",
+          "value": "curve25519-sha256"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-kex",
+          "value": "curve25519-sha256@libssh.org"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-kex",
+          "value": "ecdh-sha2-nistp256"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-kex",
+          "value": "ecdh-sha2-nistp384"
+        },
+        {
+          "name": "kexdoctor:attr:host",
+          "value": "*"
+        },
+        {
+          "name": "kexdoctor:attr:kex_source",
+          "value": "default"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ssh-user-key:2ad7a8abdc26",
+      "name": "~/.ssh/id_ed25519.pub",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "f38da4bca0fe88a497ce8b7f13131d23c965beb72479dd7211930d811a42c51a"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-key:ssh-ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.ssh/id_ed25519.pub"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "ssh-user-key"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "authentication"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "ssh"
+        },
+        {
+          "name": "kexdoctor:algorithm:key:ssh-key",
+          "value": "ssh-ed25519"
+        },
+        {
+          "name": "kexdoctor:attr:comment",
+          "value": "alex@build-07"
+        },
+        {
+          "name": "kexdoctor:attr:fingerprint",
+          "value": "SHA256:842kvKD+iKSXzot/ExMdI8llvrcked1yEZMNgRpCxRo"
+        },
+        {
+          "name": "kexdoctor:attr:private_key",
+          "value": "present, passphrase protected"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ssh-authorized-key:7e43c8597b83",
+      "name": "~/.ssh/authorized_keys:3",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 1024,
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "debc5a8879e9bd9036d0de37d2080ca8458ad1d92d083b8dfb2147616867a54b"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-key:ssh-rsa:1024"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.ssh/authorized_keys",
+            "line": 3
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "ssh-authorized-key"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "authentication"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "ssh"
+        },
+        {
+          "name": "kexdoctor:algorithm:key:ssh-key",
+          "value": "ssh-rsa (1024 bits)"
+        },
+        {
+          "name": "kexdoctor:attr:comment",
+          "value": "backup@nas.example.internal"
+        },
+        {
+          "name": "kexdoctor:attr:fingerprint",
+          "value": "SHA256:3rxaiHnpvZA20N430ggMqEWK0dktCDuN+yFHYWhnpUs"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ssh-authorized-key:cc8882428c2d",
+      "name": "~/.ssh/authorized_keys:5",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "33cdde268cb92ab009b2d0bc0b30c0dc6b3666ade8709dc687e0a6006b97ebce"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-key:ecdsa-sha2-nistp256"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.ssh/authorized_keys",
+            "line": 5
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "ssh-authorized-key"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "authentication"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "ssh"
+        },
+        {
+          "name": "kexdoctor:algorithm:key:ssh-key",
+          "value": "ecdsa-sha2-nistp256"
+        },
+        {
+          "name": "kexdoctor:attr:comment",
+          "value": "deploy@ci.example.internal"
+        },
+        {
+          "name": "kexdoctor:attr:fingerprint",
+          "value": "SHA256:M83eJoy5KrAJstC8CzDA3Gs2Zq3ocJ3Gh+CmAGuX684"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ssh-authorized-key:0f8dcee9bbcf",
+      "name": "~/.ssh/authorized_keys:6",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "f38da4bca0fe88a497ce8b7f13131d23c965beb72479dd7211930d811a42c51a"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-key:ssh-ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.ssh/authorized_keys",
+            "line": 6
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "ssh-authorized-key"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "authentication"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "ssh"
+        },
+        {
+          "name": "kexdoctor:algorithm:key:ssh-key",
+          "value": "ssh-ed25519"
+        },
+        {
+          "name": "kexdoctor:attr:comment",
+          "value": "alex@build-07"
+        },
+        {
+          "name": "kexdoctor:attr:fingerprint",
+          "value": "SHA256:842kvKD+iKSXzot/ExMdI8llvrcked1yEZMNgRpCxRo"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ssh-server-config:58ae3c9c964e",
+      "name": "/etc/ssh/sshd_config",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "ssh",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:curve25519-sha256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:ecdh-sha2-nistp256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:diffie-hellman-group14-sha256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-cipher:chacha20-poly1305@openssh.com"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-cipher:aes256-gcm@openssh.com"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-cipher:aes128-gcm@openssh.com"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssh/sshd_config",
+            "line": 31
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "ssh-server-config"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "key-exchange"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "ssh"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-kex",
+          "value": "curve25519-sha256"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-kex",
+          "value": "ecdh-sha2-nistp256"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-kex",
+          "value": "diffie-hellman-group14-sha256"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-cipher",
+          "value": "chacha20-poly1305@openssh.com"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-cipher",
+          "value": "aes256-gcm@openssh.com"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:ssh-cipher",
+          "value": "aes128-gcm@openssh.com"
+        },
+        {
+          "name": "kexdoctor:attr:kex_source",
+          "value": "/etc/ssh/sshd_config:31"
+        },
+        {
+          "name": "kexdoctor:attr:source",
+          "value": "sshd -T"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ssh-host-key:3c0186c4feb4",
+      "name": "/etc/ssh/ssh_host_ecdsa_key.pub",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "0d36042607ac844d802a5d2fedd12020fe9a384de5a574de03ee054c979dfb7b"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-key:ecdsa-sha2-nistp256"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssh/ssh_host_ecdsa_key.pub"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "ssh-host-key"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "authentication"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "ssh"
+        },
+        {
+          "name": "kexdoctor:algorithm:key:ssh-key",
+          "value": "ecdsa-sha2-nistp256"
+        },
+        {
+          "name": "kexdoctor:attr:fingerprint",
+          "value": "SHA256:DTYEJgeshE2AKl0v7dEgIP6aOE3lpXTeA+4FTJed+3s"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ssh-endpoint:2cd410807a75",
+      "name": "git.example.com:22",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "ssh",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:curve25519-sha256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:ecdh-sha2-nistp256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:diffie-hellman-group14-sha1"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-kex:diffie-hellman-group1-sha1"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-key:ssh-ed25519"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-key:rsa-sha2-512"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-key:ssh-rsa"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "git.example.com:22"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "ssh-endpoint"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "key-exchange"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "ssh-probe"
+        },
+        {
+          "name": "kexdoctor:algorithm:offered:ssh-kex",
+          "value": "curve25519-sha256"
+        },
+        {
+          "name": "kexdoctor:algorithm:offered:ssh-kex",
+          "value": "ecdh-sha2-nistp256"
+        },
+        {
+          "name": "kexdoctor:algorithm:offered:ssh-kex",
+          "value": "diffie-hellman-group14-sha1"
+        },
+        {
+          "name": "kexdoctor:algorithm:offered:ssh-kex",
+          "value": "diffie-hellman-group1-sha1"
+        },
+        {
+          "name": "kexdoctor:algorithm:offered:ssh-key",
+          "value": "ssh-ed25519"
+        },
+        {
+          "name": "kexdoctor:algorithm:offered:ssh-key",
+          "value": "rsa-sha2-512"
+        },
+        {
+          "name": "kexdoctor:algorithm:offered:ssh-key",
+          "value": "ssh-rsa"
+        },
+        {
+          "name": "kexdoctor:attr:address",
+          "value": "203.0.113.24"
+        },
+        {
+          "name": "kexdoctor:attr:banner",
+          "value": "SSH-2.0-OpenSSH_7.4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "tls-endpoint:1e0ed8e6d39d",
+      "name": "www.example.com:443",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256",
+              "tlsGroups": [
+                "X25519",
+                "secp256r1",
+                "secp384r1"
+              ],
+              "tlsSignatureSchemes": [
+                "ecdsa_secp256r1_sha256"
+              ]
+            }
+          ],
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:tls-group:X25519"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:tls-sig:ecdsa_secp256r1_sha256"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:tls-group:secp256r1"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:tls-group:secp384r1"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.example.com:443"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "tls-endpoint"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "key-exchange"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "tls"
+        },
+        {
+          "name": "kexdoctor:algorithm:negotiated:tls-version",
+          "value": "TLS 1.3"
+        },
+        {
+          "name": "kexdoctor:algorithm:negotiated:tls-group",
+          "value": "X25519"
+        },
+        {
+          "name": "kexdoctor:algorithm:negotiated:tls-cipher",
+          "value": "TLS_AES_128_GCM_SHA256"
+        },
+        {
+          "name": "kexdoctor:algorithm:negotiated:tls-sig",
+          "value": "ecdsa_secp256r1_sha256"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:tls-group",
+          "value": "secp256r1"
+        },
+        {
+          "name": "kexdoctor:algorithm:supported:tls-group",
+          "value": "secp384r1"
+        },
+        {
+          "name": "kexdoctor:algorithm:rejected:tls-group",
+          "value": "X25519MLKEM768"
+        },
+        {
+          "name": "kexdoctor:attr:address",
+          "value": "203.0.113.10"
+        },
+        {
+          "name": "kexdoctor:attr:alpn",
+          "value": "h2"
+        },
+        {
+          "name": "kexdoctor:attr:server_name",
+          "value": "www.example.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:2b1e25ad33a6/public-key",
+      "name": "Public key of www.example.com",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "0b42219cc70861178ca96fc643d65067778a63bfd856d2aa0a285f2a319bdd3e"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:x509-key:ECDSA-P256"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:2b1e25ad33a6",
+      "name": "www.example.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "83b62c65fbc2d63891924367fc24d50c",
+          "subjectName": "CN=www.example.com",
+          "issuerName": "CN=Example Trust E7,O=Example Trust Services,C=US",
+          "notValidBefore": "2026-10-19T08:11:42Z",
+          "notValidAfter": "2027-01-17T08:11:41Z",
+          "certificateFormat": "X.509",
+          "relatedCryptographicAssets": [
+            {
+              "type": "publicKey",
+              "ref": "certificate:2b1e25ad33a6/public-key"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:x509-sig:ECDSA-SHA256"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.example.com:443",
+            "additionalContext": "leaf"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "certificate"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "authentication"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "tls"
+        },
+        {
+          "name": "kexdoctor:algorithm:key:x509-key",
+          "value": "ECDSA-P256"
+        },
+        {
+          "name": "kexdoctor:algorithm:signature:x509-sig",
+          "value": "ECDSA-SHA256"
+        },
+        {
+          "name": "kexdoctor:attr:days_left",
+          "value": "41"
+        },
+        {
+          "name": "kexdoctor:attr:is_ca",
+          "value": "false"
+        },
+        {
+          "name": "kexdoctor:attr:issuer",
+          "value": "CN=Example Trust E7,O=Example Trust Services,C=US"
+        },
+        {
+          "name": "kexdoctor:attr:key_oid",
+          "value": "1.2.840.10045.2.1"
+        },
+        {
+          "name": "kexdoctor:attr:not_after",
+          "value": "2027-01-17T08:11:41Z"
+        },
+        {
+          "name": "kexdoctor:attr:not_before",
+          "value": "2026-10-19T08:11:42Z"
+        },
+        {
+          "name": "kexdoctor:attr:san_count",
+          "value": "2"
+        },
+        {
+          "name": "kexdoctor:attr:self_signed",
+          "value": "false"
+        },
+        {
+          "name": "kexdoctor:attr:serial",
+          "value": "83b62c65fbc2d63891924367fc24d50c"
+        },
+        {
+          "name": "kexdoctor:attr:sha256",
+          "value": "64c01cbb110c7d83757f14021f83d7b19bb74f0c370c51f87cb39ea307572b7d"
+        },
+        {
+          "name": "kexdoctor:attr:sig_by",
+          "value": "ECDSA-P256"
+        },
+        {
+          "name": "kexdoctor:attr:sig_oid",
+          "value": "1.2.840.10045.4.3.2"
+        },
+        {
+          "name": "kexdoctor:attr:spki_sha256",
+          "value": "0b42219cc70861178ca96fc643d65067778a63bfd856d2aa0a285f2a319bdd3e"
+        },
+        {
+          "name": "kexdoctor:attr:subject",
+          "value": "CN=www.example.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:a253000f0edc/public-key",
+      "name": "Public key of Example Trust E7",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "fingerprint": {
+            "alg": "SHA-256",
+            "content": "ece2f6e95f4067213b2d8893390dd1f42bd9613d1f5a05b4da576b4452abf316"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:x509-key:ECDSA-P256"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "certificate:a253000f0edc",
+      "name": "Example Trust E7",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "serialNumber": "5dcff1f111e368b0237311b54fa93a6b",
+          "subjectName": "CN=Example Trust E7,O=Example Trust Services,C=US",
+          "issuerName": "CN=Example Trust Root X2,O=Example Trust Services,C=US",
+          "notValidBefore": "2024-03-13T00:00:00Z",
+          "notValidAfter": "2027-03-12T23:59:59Z",
+          "certificateFormat": "X.509",
+          "relatedCryptographicAssets": [
+            {
+              "type": "publicKey",
+              "ref": "certificate:a253000f0edc/public-key"
+            },
+            {
+              "type": "algorithm",
+              "ref": "algorithm:x509-sig:ECDSA-SHA384"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.example.com:443",
+            "additionalContext": "intermediate 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "certificate"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "signing"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "tls"
+        },
+        {
+          "name": "kexdoctor:algorithm:key:x509-key",
+          "value": "ECDSA-P256"
+        },
+        {
+          "name": "kexdoctor:algorithm:signature:x509-sig",
+          "value": "ECDSA-SHA384"
+        },
+        {
+          "name": "kexdoctor:attr:days_left",
+          "value": "96"
+        },
+        {
+          "name": "kexdoctor:attr:is_ca",
+          "value": "true"
+        },
+        {
+          "name": "kexdoctor:attr:issuer",
+          "value": "CN=Example Trust Root X2,O=Example Trust Services,C=US"
+        },
+        {
+          "name": "kexdoctor:attr:key_oid",
+          "value": "1.2.840.10045.2.1"
+        },
+        {
+          "name": "kexdoctor:attr:not_after",
+          "value": "2027-03-12T23:59:59Z"
+        },
+        {
+          "name": "kexdoctor:attr:not_before",
+          "value": "2024-03-13T00:00:00Z"
+        },
+        {
+          "name": "kexdoctor:attr:self_signed",
+          "value": "false"
+        },
+        {
+          "name": "kexdoctor:attr:serial",
+          "value": "5dcff1f111e368b0237311b54fa93a6b"
+        },
+        {
+          "name": "kexdoctor:attr:sha256",
+          "value": "2a475d24de587b953a0a6628f38ecfab0b80549fee18a10eae999e18ed929d19"
+        },
+        {
+          "name": "kexdoctor:attr:sig_by",
+          "value": "ECDSA-P384"
+        },
+        {
+          "name": "kexdoctor:attr:sig_oid",
+          "value": "1.2.840.10045.4.3.3"
+        },
+        {
+          "name": "kexdoctor:attr:spki_sha256",
+          "value": "ece2f6e95f4067213b2d8893390dd1f42bd9613d1f5a05b4da576b4452abf316"
+        },
+        {
+          "name": "kexdoctor:attr:subject",
+          "value": "CN=Example Trust E7,O=Example Trust Services,C=US"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "git-signing:40714ec713bf",
+      "name": "git signing (global)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "other",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:ssh-key:ssh-ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.gitconfig",
+            "additionalContext": "global"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "git-signing"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "signing"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "git"
+        },
+        {
+          "name": "kexdoctor:algorithm:key:ssh-key",
+          "value": "ssh-ed25519"
+        },
+        {
+          "name": "kexdoctor:attr:commit_gpgsign",
+          "value": "true"
+        },
+        {
+          "name": "kexdoctor:attr:format",
+          "value": "ssh"
+        },
+        {
+          "name": "kexdoctor:attr:scope",
+          "value": "global"
+        },
+        {
+          "name": "kexdoctor:attr:signing_key",
+          "value": "~/.ssh/id_ed25519.pub"
+        },
+        {
+          "name": "kexdoctor:attr:tag_gpgsign",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "pgp-key:645948fa6575",
+      "name": "Alex Example <alex@example.com>",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "creationDate": "2023-03-14T10:02:11Z",
+          "fingerprint": {
+            "alg": "SHA-1",
+            "content": "c6767d68b73b354aed6e08315f9752525c0fbcb5"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:pgp-key:eddsa-ed25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.gnupg/pubring.kbx",
+            "additionalContext": "primary key 5F9752525C0FBCB5"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "pgp-key"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "signing"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "gpg"
+        },
+        {
+          "name": "kexdoctor:algorithm:key:pgp-key",
+          "value": "eddsa-ed25519"
+        },
+        {
+          "name": "kexdoctor:attr:algo_id",
+          "value": "22"
+        },
+        {
+          "name": "kexdoctor:attr:capabilities",
+          "value": "sc"
+        },
+        {
+          "name": "kexdoctor:attr:created",
+          "value": "2023-03-14T10:02:11Z"
+        },
+        {
+          "name": "kexdoctor:attr:curve",
+          "value": "ed25519"
+        },
+        {
+          "name": "kexdoctor:attr:fingerprint",
+          "value": "C6767D68B73B354AED6E08315F9752525C0FBCB5"
+        },
+        {
+          "name": "kexdoctor:attr:keyid",
+          "value": "5F9752525C0FBCB5"
+        },
+        {
+          "name": "kexdoctor:attr:role",
+          "value": "primary"
+        },
+        {
+          "name": "kexdoctor:attr:secret",
+          "value": "present"
+        },
+        {
+          "name": "kexdoctor:attr:uid",
+          "value": "Alex Example <alex@example.com>"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "pgp-key:091c9ec41c26",
+      "name": "Alex Example <alex@example.com> (encryption subkey)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "creationDate": "2023-03-14T10:02:11Z",
+          "fingerprint": {
+            "alg": "SHA-1",
+            "content": "d9b56d07f93f6912caf3d49eafe6a474d901542d"
+          },
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:pgp-key:ecdh-cv25519"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.gnupg/pubring.kbx",
+            "additionalContext": "subkey AFE6A474D901542D"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "pgp-key"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "encryption"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "gpg"
+        },
+        {
+          "name": "kexdoctor:algorithm:key:pgp-key",
+          "value": "ecdh-cv25519"
+        },
+        {
+          "name": "kexdoctor:attr:algo_id",
+          "value": "18"
+        },
+        {
+          "name": "kexdoctor:attr:capabilities",
+          "value": "e"
+        },
+        {
+          "name": "kexdoctor:attr:created",
+          "value": "2023-03-14T10:02:11Z"
+        },
+        {
+          "name": "kexdoctor:attr:curve",
+          "value": "cv25519"
+        },
+        {
+          "name": "kexdoctor:attr:fingerprint",
+          "value": "D9B56D07F93F6912CAF3D49EAFE6A474D901542D"
+        },
+        {
+          "name": "kexdoctor:attr:keyid",
+          "value": "AFE6A474D901542D"
+        },
+        {
+          "name": "kexdoctor:attr:primary_fingerprint",
+          "value": "C6767D68B73B354AED6E08315F9752525C0FBCB5"
+        },
+        {
+          "name": "kexdoctor:attr:primary_keyid",
+          "value": "5F9752525C0FBCB5"
+        },
+        {
+          "name": "kexdoctor:attr:role",
+          "value": "subkey"
+        },
+        {
+          "name": "kexdoctor:attr:secret",
+          "value": "present"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "wireguard-peer:23ca21694180",
+      "name": "wg0 peer VlxQQ5tw",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "algorithm:wireguard:noise-ik"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/wireguard/wg0.conf",
+            "line": 9,
+            "additionalContext": "peer 1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:kind",
+          "value": "wireguard-peer"
+        },
+        {
+          "name": "kexdoctor:usage",
+          "value": "key-exchange"
+        },
+        {
+          "name": "kexdoctor:scanner",
+          "value": "wireguard"
+        },
+        {
+          "name": "kexdoctor:algorithm:effective:wireguard",
+          "value": "noise-ik"
+        },
+        {
+          "name": "kexdoctor:attr:allowed_ips",
+          "value": "10.44.0.0/24, 2001:db8:44::/64"
+        },
+        {
+          "name": "kexdoctor:attr:endpoint",
+          "value": "vpn.example.com:51820"
+        },
+        {
+          "name": "kexdoctor:attr:interface",
+          "value": "wg0"
+        },
+        {
+          "name": "kexdoctor:attr:preshared_key",
+          "value": "absent"
+        },
+        {
+          "name": "kexdoctor:attr:public_key",
+          "value": "VlxQQ5tw6BdhaOfXkr5Zgqwpy8BGrtIWPgXgLs4VfSY="
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:generic:ECDSA",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/openssl",
+            "additionalContext": "openssl (software), supported"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "generic"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ECDSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:generic:ED25519",
+      "name": "ED25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/openssl",
+            "additionalContext": "openssl (software), supported"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "generic"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ED25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:generic:RSA",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/openssl",
+            "additionalContext": "openssl (software), supported"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "generic"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "RSA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:generic:X25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/openssl",
+            "additionalContext": "openssl (software), supported"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "generic"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "X25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:jose:ES256",
+      "name": "ES256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "services/api/internal/auth/token.go",
+            "line": 42,
+            "additionalContext": "services/api/internal/auth/token.go:42 (code-reference), referenced"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "jose"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ES256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:pgp-key:ecdh-cv25519",
+      "name": "ecdh-cv25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.gnupg/pubring.kbx",
+            "additionalContext": "Alex Example <alex@example.com> (encryption subkey) (pgp-key), key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "pgp-key"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ecdh-cv25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:pgp-key:eddsa-ed25519",
+      "name": "eddsa-ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.gnupg/pubring.kbx",
+            "additionalContext": "Alex Example <alex@example.com> (pgp-key), key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "pgp-key"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "eddsa-ed25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-cipher:aes128-gcm@openssh.com",
+      "name": "aes128-gcm@openssh.com",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "128",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssh/sshd_config",
+            "line": 31,
+            "additionalContext": "/etc/ssh/sshd_config (ssh-server-config), effective"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-cipher"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "aes128-gcm@openssh.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-cipher:aes256-gcm@openssh.com",
+      "name": "aes256-gcm@openssh.com",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ],
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssh/sshd_config",
+            "line": 31,
+            "additionalContext": "/etc/ssh/sshd_config (ssh-server-config), effective"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-cipher"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "aes256-gcm@openssh.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-cipher:chacha20-poly1305@openssh.com",
+      "name": "chacha20-poly1305@openssh.com",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "algorithmFamily": "ChaCha20",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "tag"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/ssh/sshd_config",
+            "line": 31,
+            "additionalContext": "/etc/ssh/sshd_config (ssh-server-config), effective"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-cipher"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "chacha20-poly1305@openssh.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-kex:curve25519-sha256",
+      "name": "curve25519-sha256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/ssh",
+            "additionalContext": "openssh-client (software), supported"
+          },
+          {
+            "location": "~/.ssh/config",
+            "line": 14,
+            "additionalContext": "Host bastion.example.internal (ssh-client-config), configured"
+          },
+          {
+            "location": "~/.ssh/config",
+            "line": 14,
+            "additionalContext": "Host bastion.example.internal (ssh-client-config), effective"
+          },
+          {
+            "location": "~/.ssh/config",
+            "additionalContext": "Host * (ssh-client-config), effective"
+          },
+          {
+            "location": "/etc/ssh/sshd_config",
+            "line": 31,
+            "additionalContext": "/etc/ssh/sshd_config (ssh-server-config), effective"
+          },
+          {
+            "location": "git.example.com:22",
+            "additionalContext": "git.example.com:22 (ssh-endpoint), offered"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-kex"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "curve25519-sha256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-kex:curve25519-sha256@libssh.org",
+      "name": "curve25519-sha256@libssh.org",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.ssh/config",
+            "additionalContext": "Host * (ssh-client-config), effective"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-kex"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "curve25519-sha256@libssh.org"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-kex:diffie-hellman-group1-sha1",
+      "name": "diffie-hellman-group1-sha1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "FFDH",
+          "parameterSetIdentifier": "1024",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "git.example.com:22",
+            "additionalContext": "git.example.com:22 (ssh-endpoint), offered"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-kex"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "diffie-hellman-group1-sha1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-kex:diffie-hellman-group14-sha1",
+      "name": "diffie-hellman-group14-sha1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "FFDH",
+          "parameterSetIdentifier": "2048",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "git.example.com:22",
+            "additionalContext": "git.example.com:22 (ssh-endpoint), offered"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-kex"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "diffie-hellman-group14-sha1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-kex:diffie-hellman-group14-sha256",
+      "name": "diffie-hellman-group14-sha256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "FFDH",
+          "parameterSetIdentifier": "2048",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/ssh",
+            "additionalContext": "openssh-client (software), supported"
+          },
+          {
+            "location": "/etc/ssh/sshd_config",
+            "line": 31,
+            "additionalContext": "/etc/ssh/sshd_config (ssh-server-config), effective"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-kex"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "diffie-hellman-group14-sha256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-kex:ecdh-sha2-nistp256",
+      "name": "ecdh-sha2-nistp256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "nist/P-256",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/ssh",
+            "additionalContext": "openssh-client (software), supported"
+          },
+          {
+            "location": "~/.ssh/config",
+            "line": 14,
+            "additionalContext": "Host bastion.example.internal (ssh-client-config), configured"
+          },
+          {
+            "location": "~/.ssh/config",
+            "line": 14,
+            "additionalContext": "Host bastion.example.internal (ssh-client-config), effective"
+          },
+          {
+            "location": "~/.ssh/config",
+            "additionalContext": "Host * (ssh-client-config), effective"
+          },
+          {
+            "location": "/etc/ssh/sshd_config",
+            "line": 31,
+            "additionalContext": "/etc/ssh/sshd_config (ssh-server-config), effective"
+          },
+          {
+            "location": "git.example.com:22",
+            "additionalContext": "git.example.com:22 (ssh-endpoint), offered"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-kex"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ecdh-sha2-nistp256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-kex:ecdh-sha2-nistp384",
+      "name": "ecdh-sha2-nistp384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "nist/P-384",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/ssh",
+            "additionalContext": "openssh-client (software), supported"
+          },
+          {
+            "location": "~/.ssh/config",
+            "additionalContext": "Host * (ssh-client-config), effective"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-kex"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ecdh-sha2-nistp384"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-kex:sntrup761x25519-sha512@openssh.com",
+      "name": "sntrup761x25519-sha512@openssh.com",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "combiner"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/ssh",
+            "additionalContext": "openssh-client (software), supported"
+          },
+          {
+            "location": "~/.ssh/config",
+            "additionalContext": "Host * (ssh-client-config), effective"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-kex"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "sntrup761x25519-sha512@openssh.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-key:ecdsa-sha2-nistp256",
+      "name": "ecdsa-sha2-nistp256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/ssh",
+            "additionalContext": "openssh-client (software), supported"
+          },
+          {
+            "location": "~/.ssh/authorized_keys",
+            "line": 5,
+            "additionalContext": "~/.ssh/authorized_keys:5 (ssh-authorized-key), key"
+          },
+          {
+            "location": "/etc/ssh/ssh_host_ecdsa_key.pub",
+            "additionalContext": "/etc/ssh/ssh_host_ecdsa_key.pub (ssh-host-key), key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-key"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ecdsa-sha2-nistp256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-key:ecdsa-sha2-nistp384",
+      "name": "ecdsa-sha2-nistp384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-384",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/ssh",
+            "additionalContext": "openssh-client (software), supported"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-key"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ecdsa-sha2-nistp384"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-key:rsa-sha2-512",
+      "name": "rsa-sha2-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "git.example.com:22",
+            "additionalContext": "git.example.com:22 (ssh-endpoint), offered"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-key"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "rsa-sha2-512"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-key:ssh-ed25519",
+      "name": "ssh-ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "EdDSA",
+          "ellipticCurve": "other/Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/ssh",
+            "additionalContext": "openssh-client (software), supported"
+          },
+          {
+            "location": "~/.ssh/id_ed25519.pub",
+            "additionalContext": "~/.ssh/id_ed25519.pub (ssh-user-key), key"
+          },
+          {
+            "location": "~/.ssh/authorized_keys",
+            "line": 6,
+            "additionalContext": "~/.ssh/authorized_keys:6 (ssh-authorized-key), key"
+          },
+          {
+            "location": "git.example.com:22",
+            "additionalContext": "git.example.com:22 (ssh-endpoint), offered"
+          },
+          {
+            "location": "~/.gitconfig",
+            "additionalContext": "git signing (global) (git-signing), key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-key"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ssh-ed25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-key:ssh-rsa",
+      "name": "ssh-rsa",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/usr/bin/ssh",
+            "additionalContext": "openssh-client (software), supported"
+          },
+          {
+            "location": "git.example.com:22",
+            "additionalContext": "git.example.com:22 (ssh-endpoint), offered"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-key"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ssh-rsa"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:ssh-key:ssh-rsa:1024",
+      "name": "ssh-rsa-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "RSASSA-PKCS1",
+          "parameterSetIdentifier": "1024",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "~/.ssh/authorized_keys",
+            "line": 3,
+            "additionalContext": "~/.ssh/authorized_keys:3 (ssh-authorized-key), key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "ssh-key"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ssh-rsa"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:tls-group:X25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "other/Curve25519",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.example.com:443",
+            "additionalContext": "www.example.com:443 (tls-endpoint), negotiated"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "tls-group"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "X25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:tls-group:secp256r1",
+      "name": "secp256r1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "nist/P-256",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.example.com:443",
+            "additionalContext": "www.example.com:443 (tls-endpoint), supported"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "tls-group"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "secp256r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:tls-group:secp384r1",
+      "name": "secp384r1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "ECDH",
+          "ellipticCurve": "nist/P-384",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.example.com:443",
+            "additionalContext": "www.example.com:443 (tls-endpoint), supported"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "tls-group"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "secp384r1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:tls-sig:ecdsa_secp256r1_sha256",
+      "name": "ecdsa_secp256r1_sha256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.example.com:443",
+            "additionalContext": "www.example.com:443 (tls-endpoint), negotiated"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "tls-sig"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ecdsa_secp256r1_sha256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:wireguard:noise-ik",
+      "name": "noise-ik",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/etc/wireguard/wg0.conf",
+            "line": 9,
+            "additionalContext": "wg0 peer VlxQQ5tw (wireguard-peer), effective"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "wireguard"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "noise-ik"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:x509-key:ECDSA-P256",
+      "name": "ECDSA-P256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.example.com:443",
+            "additionalContext": "www.example.com (certificate), key"
+          },
+          {
+            "location": "www.example.com:443",
+            "additionalContext": "Example Trust E7 (certificate), key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "x509-key"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ECDSA-P256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:x509-sig:ECDSA-SHA256",
+      "name": "ECDSA-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.example.com:443",
+            "additionalContext": "www.example.com (certificate), signature"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "x509-sig"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ECDSA-SHA256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "algorithm:x509-sig:ECDSA-SHA384",
+      "name": "ECDSA-SHA384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.4.3.3"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.example.com:443",
+            "additionalContext": "Example Trust E7 (certificate), signature"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "kexdoctor:scheme",
+          "value": "x509-sig"
+        },
+        {
+          "name": "kexdoctor:identifier",
+          "value": "ECDSA-SHA384"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "certificate:2b1e25ad33a6",
+      "dependsOn": [
+        "certificate:2b1e25ad33a6/public-key",
+        "algorithm:x509-sig:ECDSA-SHA256"
+      ]
+    },
+    {
+      "ref": "certificate:2b1e25ad33a6/public-key",
+      "dependsOn": [
+        "algorithm:x509-key:ECDSA-P256"
+      ]
+    },
+    {
+      "ref": "certificate:a253000f0edc",
+      "dependsOn": [
+        "certificate:a253000f0edc/public-key",
+        "algorithm:x509-sig:ECDSA-SHA384"
+      ]
+    },
+    {
+      "ref": "certificate:a253000f0edc/public-key",
+      "dependsOn": [
+        "algorithm:x509-key:ECDSA-P256"
+      ]
+    },
+    {
+      "ref": "git-signing:40714ec713bf",
+      "dependsOn": [
+        "algorithm:ssh-key:ssh-ed25519"
+      ]
+    },
+    {
+      "ref": "pgp-key:091c9ec41c26",
+      "dependsOn": [
+        "algorithm:pgp-key:ecdh-cv25519"
+      ]
+    },
+    {
+      "ref": "pgp-key:645948fa6575",
+      "dependsOn": [
+        "algorithm:pgp-key:eddsa-ed25519"
+      ]
+    },
+    {
+      "ref": "software:787213716572",
+      "provides": [
+        "algorithm:generic:RSA",
+        "algorithm:generic:ECDSA",
+        "algorithm:generic:ED25519",
+        "algorithm:generic:X25519"
+      ]
+    },
+    {
+      "ref": "software:7efe8c271d5f",
+      "provides": [
+        "algorithm:ssh-kex:sntrup761x25519-sha512@openssh.com",
+        "algorithm:ssh-kex:curve25519-sha256",
+        "algorithm:ssh-kex:ecdh-sha2-nistp256",
+        "algorithm:ssh-kex:ecdh-sha2-nistp384",
+        "algorithm:ssh-kex:diffie-hellman-group14-sha256",
+        "algorithm:ssh-key:ssh-ed25519",
+        "algorithm:ssh-key:ecdsa-sha2-nistp256",
+        "algorithm:ssh-key:ecdsa-sha2-nistp384",
+        "algorithm:ssh-key:ssh-rsa"
+      ]
+    },
+    {
+      "ref": "ssh-authorized-key:0f8dcee9bbcf",
+      "dependsOn": [
+        "algorithm:ssh-key:ssh-ed25519"
+      ]
+    },
+    {
+      "ref": "ssh-authorized-key:7e43c8597b83",
+      "dependsOn": [
+        "algorithm:ssh-key:ssh-rsa:1024"
+      ]
+    },
+    {
+      "ref": "ssh-authorized-key:cc8882428c2d",
+      "dependsOn": [
+        "algorithm:ssh-key:ecdsa-sha2-nistp256"
+      ]
+    },
+    {
+      "ref": "ssh-client-config:1024b49cc9ce",
+      "dependsOn": [
+        "algorithm:ssh-kex:curve25519-sha256",
+        "algorithm:ssh-kex:ecdh-sha2-nistp256"
+      ]
+    },
+    {
+      "ref": "ssh-client-config:e26c54b602fa",
+      "dependsOn": [
+        "algorithm:ssh-kex:sntrup761x25519-sha512@openssh.com",
+        "algorithm:ssh-kex:curve25519-sha256",
+        "algorithm:ssh-kex:curve25519-sha256@libssh.org",
+        "algorithm:ssh-kex:ecdh-sha2-nistp256",
+        "algorithm:ssh-kex:ecdh-sha2-nistp384"
+      ]
+    },
+    {
+      "ref": "ssh-endpoint:2cd410807a75",
+      "dependsOn": [
+        "algorithm:ssh-kex:curve25519-sha256",
+        "algorithm:ssh-kex:ecdh-sha2-nistp256",
+        "algorithm:ssh-kex:diffie-hellman-group14-sha1",
+        "algorithm:ssh-kex:diffie-hellman-group1-sha1",
+        "algorithm:ssh-key:ssh-ed25519",
+        "algorithm:ssh-key:rsa-sha2-512",
+        "algorithm:ssh-key:ssh-rsa"
+      ]
+    },
+    {
+      "ref": "ssh-host-key:3c0186c4feb4",
+      "dependsOn": [
+        "algorithm:ssh-key:ecdsa-sha2-nistp256"
+      ]
+    },
+    {
+      "ref": "ssh-server-config:58ae3c9c964e",
+      "dependsOn": [
+        "algorithm:ssh-kex:curve25519-sha256",
+        "algorithm:ssh-kex:ecdh-sha2-nistp256",
+        "algorithm:ssh-kex:diffie-hellman-group14-sha256",
+        "algorithm:ssh-cipher:chacha20-poly1305@openssh.com",
+        "algorithm:ssh-cipher:aes256-gcm@openssh.com",
+        "algorithm:ssh-cipher:aes128-gcm@openssh.com"
+      ]
+    },
+    {
+      "ref": "ssh-user-key:2ad7a8abdc26",
+      "dependsOn": [
+        "algorithm:ssh-key:ssh-ed25519"
+      ]
+    },
+    {
+      "ref": "tls-endpoint:1e0ed8e6d39d",
+      "dependsOn": [
+        "algorithm:tls-group:X25519",
+        "algorithm:tls-sig:ecdsa_secp256r1_sha256",
+        "algorithm:tls-group:secp256r1",
+        "algorithm:tls-group:secp384r1"
+      ]
+    },
+    {
+      "ref": "wireguard-peer:23ca21694180",
+      "dependsOn": [
+        "algorithm:wireguard:noise-ik"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+# Release builds for kexdoctor. Dry run: goreleaser release --snapshot --clean
+version: 2
+
+project_name: kexdoctor
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: kexdoctor
+    main: ./cmd/kexdoctor
+    binary: kexdoctor
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X github.com/denys-zarubin/kexdoctor/internal/version.Version={{ .Version }}
+      - -X github.com/denys-zarubin/kexdoctor/internal/version.Commit={{ .Commit }}
+      - -X github.com/denys-zarubin/kexdoctor/internal/version.Date={{ .CommitDate }}
+    # Same inputs give the same binary: file times come from the commit, not the build machine.
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    goos: [linux, darwin, windows, freebsd]
+    goarch: [amd64, arm64]
+
+archives:
+  - id: kexdoctor
+    # No version in the file name, so https://github.com/<owner>/kexdoctor/releases/latest/download/<name>
+    # always points at the newest build. The install script depends on these names.
+    name_template: "kexdoctor_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+
+# Keyless signature of the checksum file, made by the release workflow's own identity.
+# Verify: see docs/verify-download.md
+signs:
+  - cmd: cosign
+    signature: "${artifact}.sigstore.json"
+    artifacts: checksum
+    args:
+      - sign-blob
+      - "--bundle=${signature}"
+      - "${artifact}"
+      - --yes
+
+nfpms:
+  - id: packages
+    package_name: kexdoctor
+    homepage: https://kexdoctor.dev
+    description: |-
+      Finds the cryptography on a machine that current guidance wants replaced
+      (SSH, TLS, certificates, Git and OpenPGP signing, WireGuard) and says
+      what to change, in order, with a source for every rule.
+    maintainer: Denys Zarubin <2011732+denys-zarubin@users.noreply.github.com>
+    license: Apache-2.0
+    bindir: /usr/bin
+    section: utils
+    formats: [deb, rpm, apk]
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^site:"
+      - "^chore:"
+
+release:
+  github:
+    owner: denys-zarubin
+    name: kexdoctor
+  prerelease: auto
+
+# Homebrew: add a homebrew_casks block here once the tap repository exists
+# (GoReleaser deprecated "brews" in v2.10; a cask publishes the prebuilt binary).

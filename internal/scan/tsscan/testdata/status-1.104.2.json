@@ -1,0 +1,22 @@
+{
+  "Version": "1.104.2-t0123456789",
+  "TUN": true,
+  "BackendState": "Running",
+  "Self": {
+    "PublicKey": "nodekey:CANARYSELF00000000000000000000000000000000000000000000000000000",
+    "HostName": "self-host",
+    "DNSName": "self-host.example.ts.net.",
+    "OS": "macOS"
+  },
+  "Peer": {
+    "nodekey:CANARYPEER10000000000000000000000000000000000000000000000000000": {
+      "PublicKey": "nodekey:CANARYPEER10000000000000000000000000000000000000000000000000000",
+      "HostName": "peer-1",
+      "DNSName": "peer-1.example.ts.net.",
+      "OS": "linux",
+      "TailscaleIPs": ["100.64.0.2"],
+      "Online": true,
+      "Active": true
+    }
+  }
+}

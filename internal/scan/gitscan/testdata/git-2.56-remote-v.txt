@@ -1,0 +1,6 @@
+gh	git@github.com:a/b.git (fetch)
+gh	git@github.com:a/b.git (push)
+origin	git@github.com:o/r.git (fetch)
+origin	git@github.com:o/r.git (push)
+up	https://user:tok@example.com:8443/x/y.git (fetch)
+up	https://user:tok@example.com:8443/x/y.git (push)

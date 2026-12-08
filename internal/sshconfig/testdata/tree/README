@@ -1,0 +1,8 @@
+A made-up machine for the sshconfig tests. The files imitate what real
+systems ship (the Include-at-the-top layout of Debian and macOS, the
+"Match final all" crypto-policy drop-in of the Red Hat family) and what
+people write in ~/.ssh/config. Tests load this directory twice: into memory,
+and from disk through OSFS with this directory as root and home/alice as
+the home directory.
+
+Nothing here is a secret and no key file named here exists.

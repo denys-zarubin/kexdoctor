@@ -1,0 +1,60 @@
+kexdoctor finds the cryptography on a machine that current guidance wants
+migrated and says what to change first. Every rule cites a published source.
+
+Nothing is sent anywhere. Network connections are made only to the targets you
+name.
+Nothing is changed unless you run 'kexdoctor fix' and confirm.
+
+Usage:
+  kexdoctor [scan] [flags]
+  kexdoctor <command> [flags] [arguments]
+
+Scan:
+  scan            Scan this machine. No network connections without targets.
+  ssh             Probe SSH servers and compare them with the client here.
+  tls             Probe TLS servers: key exchange, versions, certificates.
+  code            Scan source code, configuration and certificate files.
+
+Scan another machine:
+  remote          Scan other machines over your own ssh. Installs nothing.
+  collect-script  Print the read-only script that 'remote' runs.
+  analyze         Scan what that script printed on another machine.
+
+Read a saved report:
+  report          Re-read a saved JSON report: other format, other policy.
+  demo            Print a sample report for a fictional machine.
+
+Change something:
+  fix             Put post-quantum key exchange first for ssh, if you confirm.
+
+Check the reasoning:
+  explain         What one rule checks, and its sources with quotes.
+  rules           List every rule: what it checks and reads, its sources.
+  policies        List the policies, or every classification rule of one.
+  sources         List every published source the policies and rules cite.
+  scanners        What each scanner looks at and if it uses the network.
+
+Other:
+  mcp             Serve read-only tools to an AI coding agent (MCP, stdio).
+  version         Print the version of this build.
+  help            List the commands, or the flags and examples of one.
+
+Examples:
+  kexdoctor
+      Scan this machine under the default policy.
+  kexdoctor demo
+      See what a report looks like, without scanning anything.
+  kexdoctor ssh server.example.internal
+      Probe one SSH server and compare it with the ssh client here.
+  kexdoctor tls example.com:443 --policy nsa-2026-12
+      Probe one TLS server under another policy.
+  kexdoctor report --from scan.json --policy all
+      Compare what every policy says about a saved scan (--format json -o
+      scan.json).
+  kexdoctor fix --dry-run
+      Show the one change kexdoctor can make itself, without making it.
+
+Exit status: 0 on success, whatever was found. 1 for a usage or runtime error.
+2 when --fail-on is given and a finding of that severity or higher remains.
+
+'kexdoctor help <command>' shows the flags of a command.

@@ -1,0 +1,7 @@
+#       Serial: 12345678, Slot: 1
+#         Name: fixture
+#      Created: Tue, 08 Dec 2026 10:00:00 +0000
+#   PIN policy: Once
+# Touch policy: Always
+#    Recipient: age1yubikey1q0xj7examp0e0f0the0p0ug2n0rec2p2ent0str2ng0qqqqqqqqq
+AGE-PLUGIN-YUBIKEY-1QGZ5VQYZX0XJ7CANARYSECRETPLUGINDATAQQQQQQ

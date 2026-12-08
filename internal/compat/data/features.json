@@ -1,0 +1,527 @@
+[
+  {
+    "software": "openssh", "feature": "ssh-kex:sntrup4591761x25519-sha512@tinyssh.org", "since": "8.0", "until": "8.4",
+    "note": "Pre-standard hybrid, never in the default list; replaced in 8.5. Listed by ssh -Q kex on 8.0p1, 8.2p1 and 8.4p1 and absent on 7.4p1; 7.5 to 7.9 were not checked.",
+    "source": { "title": "OpenSSH 8.5 release notes", "url": "https://www.openssh.org/txt/release-8.5", "published": "2021-03-03", "class": "official", "quote": "The previous sntrup4591761x25519-sha512@tinyssh.org method is replaced with sntrup761x25519-sha512@openssh.com" }
+  },
+  {
+    "software": "openssh", "feature": "ssh-kex:sntrup761x25519-sha512@openssh.com", "since": "8.5", "default_since": "8.9",
+    "note": "Compiled in but disabled in 8.5 to 8.8; in the default list after the ECDH methods in 8.9; first preference from 9.0.",
+    "source": { "title": "OpenSSH 8.5 release notes", "url": "https://www.openssh.org/txt/release-8.5", "published": "2021-03-03", "class": "official", "quote": "The previous sntrup4591761x25519-sha512@tinyssh.org method is replaced with sntrup761x25519-sha512@openssh.com" }
+  },
+  {
+    "software": "openssh", "feature": "default:kex-first=sntrup761x25519-sha512@openssh.com", "since": "9.0", "until": "9.8",
+    "note": "First entry of the default KexAlgorithms in 9.0 through 9.8.",
+    "source": { "title": "OpenSSH 9.0 release notes", "url": "https://www.openssh.org/txt/release-9.0", "published": "2022-04-08", "class": "official", "quote": "use the hybrid Streamlined NTRU Prime + x25519 key exchange method by default" }
+  },
+  {
+    "software": "openssh", "feature": "ssh-kex:sntrup761x25519-sha512", "since": "9.9", "default_since": "9.9",
+    "note": "IANA name of the sntrup761 hybrid. Debian 12 backported the name to its 9.2p1 package.",
+    "source": { "title": "OpenSSH 9.9 release notes", "url": "https://www.openssh.org/txt/release-9.9", "published": "2024-09-19", "class": "official", "quote": "now has an IANA-assigned name in addition to the \"@openssh.com\" vendor extension name" }
+  },
+  {
+    "software": "openssh", "feature": "default:kex-first=sntrup761x25519-sha512", "since": "9.9", "until": "9.9",
+    "note": "First entry of the default KexAlgorithms in 9.9 only (myproposal.h at tag V_9_9_P1).",
+    "source": { "title": "openssh-portable myproposal.h at V_9_9_P1", "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_9_9_P1/myproposal.h", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "ssh-kex:mlkem768x25519-sha256", "since": "9.9", "default_since": "9.9",
+    "note": "In the default list from 9.9 (third entry); first preference from 10.0.",
+    "source": { "title": "OpenSSH 9.9 release notes", "url": "https://www.openssh.org/txt/release-9.9", "published": "2024-09-19", "class": "official", "quote": "This algorithm \"mlkem768x25519-sha256\" is available by default." }
+  },
+  {
+    "software": "openssh", "feature": "default:kex-first=mlkem768x25519-sha256", "since": "10.0",
+    "note": "First entry of the default KexAlgorithms on client and server from 10.0.",
+    "source": { "title": "OpenSSH 10.0 release notes", "url": "https://www.openssh.org/txt/release-10.0", "published": "2025-04-09", "class": "official", "quote": "is now used by default for key agreement" }
+  },
+  {
+    "software": "openssh", "feature": "ssh-kex:mlkem768nistp256-sha256", "since": "10.5",
+    "note": "Compiled in from tag V_10_5_P1 but not in the default KexAlgorithms of 10.5 or 10.6p2; it must be enabled on both ends.",
+    "source": { "title": "openssh-portable kex.h at V_10_5_P1", "url": "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_5_P1/kex.h", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "removed:sshd-default-ffdh-kex", "since": "10.0",
+    "note": "sshd no longer offers diffie-hellman-group* or group-exchange methods by default; the client still does.",
+    "source": { "title": "OpenSSH 10.0 release notes", "url": "https://www.openssh.org/txt/release-10.0", "published": "2025-04-09", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "option:WarnWeakCrypto(client)", "since": "10.1", "default_since": "10.1",
+    "note": "ssh_config keyword; an ssh older than 10.1 stops with 'Bad configuration option' when it reads it, unless IgnoreUnknown names it first.",
+    "source": { "title": "OpenSSH 10.1 release notes", "url": "https://www.openssh.org/txt/release-10.1", "published": "2025-10-06", "class": "official", "quote": "defaulting to on. This option is likely to control additional weak crypto warnings in the future." }
+  },
+  {
+    "software": "openssh", "feature": "option:WarnWeakCrypto(server)", "since": "10.6", "default_since": "10.6",
+    "note": "sshd_config keyword; sshd logs connections that do not use a post-quantum key exchange.",
+    "source": { "title": "OpenSSH 10.6 release notes", "url": "https://www.openssh.org/txt/release-10.6", "published": "2026-10-06", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "option:RequiredRSASize", "since": "9.1",
+    "note": "Minimum RSA key size for ssh and sshd; the default is 1024 bits and it can only be raised.",
+    "source": { "title": "OpenSSH 9.1 release notes", "url": "https://www.openssh.org/txt/release-9.1", "published": "2022-10-04", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "option:PubkeyAcceptedAlgorithms", "since": "8.5",
+    "note": "New name of PubkeyAcceptedKeyTypes; the old name stays as an alias.",
+    "source": { "title": "OpenSSH 8.5 release notes", "url": "https://www.openssh.org/txt/release-8.5", "published": "2021-03-03", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "command:sshd-G", "since": "9.3",
+    "note": "sshd -G parses and prints the configuration without needing host keys.",
+    "source": { "title": "OpenSSH 9.3 release notes", "url": "https://www.openssh.org/txt/release-9.3", "published": "2023-03-15", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "command:ssh-Z", "since": "10.5",
+    "note": "ssh -Z user@host lists the keys that will be tried for public key authentication, in order.",
+    "source": { "title": "OpenSSH 10.5 release notes", "url": "https://www.openssh.org/txt/release-10.5", "published": "2026-08-11", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "ssh-key:ssh-mldsa44-ed25519@openssh.com", "since": "10.4", "until": "10.5",
+    "note": "Experimental name of the ML-DSA-44 + Ed25519 composite. 10.6 dropped the suffix and rejects this name; keys made with it must be regenerated.",
+    "source": { "title": "OpenSSH 10.4 release notes", "url": "https://www.openssh.org/txt/release-10.4", "published": "2026-07-06", "class": "official", "quote": "This scheme is not enabled by default. To use it, you'll need to add it to HostKeyAlgorithms, PubkeyAcceptedAlgorithms, etc." }
+  },
+  {
+    "software": "openssh", "feature": "ssh-key:ssh-mldsa44-ed25519", "since": "10.6", "default_since": "10.6",
+    "note": "ML-DSA-44 + Ed25519 composite key and signature type; ssh-keygen -t mldsa44-ed25519.",
+    "source": { "title": "OpenSSH 10.6 release notes", "url": "https://www.openssh.org/txt/release-10.6", "published": "2026-10-06", "class": "official", "quote": "enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm. Note that this no longer uses the \"@openssh.com\" vendor extension suffix" }
+  },
+  {
+    "software": "openssh", "feature": "ca-sig:ssh-mldsa44-ed25519", "since": "10.6p2", "default_since": "10.6p2",
+    "note": "ssh-mldsa44-ed25519 is in the default CASignatureAlgorithms from 10.6p2.",
+    "source": { "title": "OpenSSH 10.6p2 release notes", "url": "https://www.openssh.org/txt/release-10.6p2", "published": "2026-11-05", "class": "official", "quote": "enable the post-quantum hybrid signature scheme ssh-mldsa44-ed25519 as an allowed CA signature algorithm." }
+  },
+  {
+    "software": "openssh", "feature": "default:keygen-A-mldsa44-ed25519", "since": "10.6p2",
+    "note": "ssh-keygen -A printed 'generating new host keys: RSA ECDSA ED25519 MLDSA44-ED25519' on 10.6p2; 10.6p1 was not measured.",
+    "source": { "title": "ssh-keygen -A in alpine:latest (OpenSSH_10.6p2)", "class": "measured", "measured": ".research/ground/alpine-latest/ssh-keygen-A.txt" }
+  },
+  {
+    "software": "openssh", "feature": "ssh-key:ssh-mldsa87-p384", "unreleased": true, "absent_through": "10.6p2",
+    "note": "ML-DSA-87 + ECDSA P-384 composite, in git only; needs a build with OpenSSL. The maintainer named no release.",
+    "source": { "title": "openssh-portable commit fc6f265302ad", "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94", "published": "2026-12-05", "class": "official", "quote": "Not yet enabled by default." }
+  },
+  {
+    "software": "openssh", "feature": "ssh-key:sk-ecdsa-sha2-nistp384@openssh.com", "unreleased": true, "absent_through": "10.6p2",
+    "note": "FIDO ES384 keys (ssh-keygen -t ecdsa384-sk), in git only. Released versions make FIDO keys on P-256 or Ed25519 only.",
+    "source": { "title": "openssh-portable commit 67e5abf85fb0", "url": "https://github.com/openssh/openssh-portable/commit/67e5abf85fb0c6cab8d963e029f97ea3c5417941", "published": "2026-12-05", "class": "official", "quote": "Support for ES384 FIDO keys. Tested against Yubikey and (modified) OpenSK" }
+  },
+  {
+    "software": "openssh", "feature": "ssh-key:webauthn-sk-ecdsa-sha2-nistp384@openssh.com", "unreleased": true, "absent_through": "10.6p2",
+    "note": "WebAuthn form of the ES384 FIDO signature, in git only.",
+    "source": { "title": "openssh-portable commit 76e2ec52a98d", "url": "https://github.com/openssh/openssh-portable/commit/76e2ec52a98d", "published": "2026-12-06", "class": "official", "quote": "webauthn bits for ES384 keys" }
+  },
+  {
+    "software": "openssh", "feature": "default:keygen-rsa-bits=3072", "since": "8.0",
+    "note": "ssh-keygen -t rsa without -b makes a 3072-bit key.",
+    "source": { "title": "OpenSSH 8.0 release notes", "url": "https://www.openssh.org/txt/release-8.0", "class": "official", "quote": "ssh-keygen(1): Increase the default RSA key size to 3072 bits" }
+  },
+  {
+    "software": "openssh", "feature": "default:keygen=ed25519", "since": "9.5",
+    "note": "ssh-keygen without -t makes an Ed25519 key in 9.5 through 10.6p2.",
+    "source": { "title": "OpenSSH 9.5 release notes", "url": "https://www.openssh.org/txt/release-9.5", "published": "2023-10-04", "class": "official", "quote": "ssh-keygen(1): generate Ed25519 keys by default." }
+  },
+  {
+    "software": "openssh", "feature": "default:keygen=ecdsa-384", "since": "10.7", "unreleased": true, "absent_through": "10.6p2",
+    "note": "ssh-keygen without -t will make an ECDSA P-384 key; committed 2026-12-03, announced for 10.7.",
+    "source": { "title": "OpenSSH bug 4070, maintainer comment", "url": "https://marc.info/?l=openssh-bugs&m=179646472022794&w=2", "published": "2026-12-05", "class": "official", "quote": "This will be in openssh-10.7, due in 2-3 weeks." }
+  },
+  {
+    "software": "openssh", "feature": "default:sig-first=ssh-ed25519", "since": "8.5",
+    "note": "First-preference signature algorithm changed from ECDSA to Ed25519 in 8.5; still so in 10.6p2.",
+    "source": { "title": "OpenSSH 8.5 release notes", "url": "https://www.openssh.org/txt/release-8.5", "published": "2021-03-03", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "default:sig-first=ssh-mldsa44-ed25519", "unreleased": true, "absent_through": "10.6p2",
+    "note": "Default signature preference in git: ssh-mldsa44-ed25519, ecdsa-sha2-nistp384, ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp521, then FIDO and RSA types.",
+    "source": { "title": "openssh-portable commit 310181f85313", "url": "https://github.com/openssh/openssh-portable/commit/310181f85313f5c12ce7feb506fba3bd6d4880ee", "published": "2026-12-04", "class": "official", "quote": "actually change the default signature algorithm preference order" }
+  },
+  {
+    "software": "openssh", "feature": "disabled:ssh-rsa-sha1", "since": "8.8",
+    "note": "The ssh-rsa signature algorithm (RSA with SHA-1) is off by default; rsa-sha2-256 and rsa-sha2-512 work with the same RSA keys.",
+    "source": { "title": "OpenSSH 8.8 release notes", "url": "https://www.openssh.org/txt/release-8.8", "published": "2021-09-26", "class": "official", "quote": "This release disables RSA signatures using the SHA-1 hash algorithm by default." }
+  },
+  {
+    "software": "openssh", "feature": "disabled:ssh-dss-compile-time", "since": "9.8",
+    "note": "DSA support is compiled out by default from 9.8.",
+    "source": { "title": "OpenSSH 9.8 release notes", "url": "https://www.openssh.org/txt/release-9.8", "published": "2024-07-01", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "removed:ssh-dss", "since": "10.0",
+    "note": "DSA (ssh-dss) keys and signatures are gone from 10.0.",
+    "source": { "title": "OpenSSH 10.0 release notes", "url": "https://www.openssh.org/txt/release-10.0", "published": "2025-04-09", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "removed:xmss", "since": "10.1",
+    "note": "Experimental XMSS key support was removed.",
+    "source": { "title": "OpenSSH 10.1 release notes", "url": "https://www.openssh.org/txt/release-10.1", "published": "2025-10-06", "class": "official", "quote": "remove experimental support for XMSS keys. This was never enabled by default." }
+  },
+  {
+    "software": "openssh", "feature": "fix:ecdsa-allowlist-curve-bypass", "since": "10.3",
+    "note": "Before 10.3, listing one ECDSA algorithm in PubkeyAcceptedAlgorithms accepted every ECDSA curve. Debian backported the fix as CVE-2026-35387 in 1:9.2p1-2+deb12u10 and 1:10.0p1-7+deb13u3, so a version number alone does not settle it there.",
+    "source": { "title": "OpenSSH 10.3 release notes", "url": "https://www.openssh.org/txt/release-10.3", "published": "2026-04-02", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:ssh-mldsa44-ed25519", "since": "10.6",
+    "note": "In the default PubkeyAcceptedAlgorithms from 10.6 (last entry).",
+    "source": { "title": "OpenSSH 10.6 release notes", "url": "https://www.openssh.org/txt/release-10.6", "published": "2026-10-06", "class": "official", "quote": "enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm. Note that this no longer uses the \"@openssh.com\" vendor extension suffix" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:ecdsa-sha2-nistp384", "since": "7.4",
+    "note": "In the compiled-in default at every measured version from 7.4p1 to 10.6p2; older versions were not measured.",
+    "source": { "title": "ssh -F /dev/null -G in amazonlinux:2 (OpenSSH_7.4p1)", "class": "measured", "measured": ".research/ground/amazonlinux-2/ssh-G-example.com.defaults-F-devnull.txt" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:ecdsa-sha2-nistp521", "since": "7.4",
+    "note": "In the compiled-in default at every measured version from 7.4p1 to 10.6p2; older versions were not measured.",
+    "source": { "title": "ssh -F /dev/null -G in amazonlinux:2 (OpenSSH_7.4p1)", "class": "measured", "measured": ".research/ground/amazonlinux-2/ssh-G-example.com.defaults-F-devnull.txt" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:ssh-ed25519", "since": "7.4",
+    "note": "In the compiled-in default at every measured version from 7.4p1 to 10.6p2; older versions were not measured.",
+    "source": { "title": "ssh -F /dev/null -G in amazonlinux:2 (OpenSSH_7.4p1)", "class": "measured", "measured": ".research/ground/amazonlinux-2/ssh-G-example.com.defaults-F-devnull.txt" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:ecdsa-sha2-nistp256", "since": "7.4",
+    "note": "In the compiled-in default at every measured version from 7.4p1 to 10.6p2; older versions were not measured.",
+    "source": { "title": "ssh -F /dev/null -G in amazonlinux:2 (OpenSSH_7.4p1)", "class": "measured", "measured": ".research/ground/amazonlinux-2/ssh-G-example.com.defaults-F-devnull.txt" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:sk-ssh-ed25519@openssh.com", "since": "8.2",
+    "note": "FIDO Ed25519 keys: in the compiled-in default on 8.2p1, absent on 8.0p1; 8.1 was not measured.",
+    "source": { "title": "ssh -F /dev/null -G in ubuntu:20.04 (OpenSSH_8.2p1)", "class": "measured", "measured": ".research/ground/ubuntu-20.04/ssh-G-example.com.defaults-F-devnull.txt" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:sk-ecdsa-sha2-nistp256@openssh.com", "since": "8.2",
+    "note": "FIDO ECDSA P-256 keys: in the compiled-in default on 8.2p1, absent on 8.0p1; 8.1 was not measured.",
+    "source": { "title": "ssh -F /dev/null -G in ubuntu:20.04 (OpenSSH_8.2p1)", "class": "measured", "measured": ".research/ground/ubuntu-20.04/ssh-G-example.com.defaults-F-devnull.txt" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:webauthn-sk-ecdsa-sha2-nistp256@openssh.com", "since": "10.3",
+    "note": "WebAuthn signatures from FIDO P-256 keys are accepted by default from 10.3 (measured present on 10.5p1, absent on 10.2p1).",
+    "source": { "title": "OpenSSH 10.3 release notes", "url": "https://www.openssh.org/txt/release-10.3", "published": "2026-04-02", "class": "official" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:rsa-sha2-512", "since": "7.4",
+    "note": "RSA keys with SHA-512 signatures: in the compiled-in default at every measured version from 7.4p1 to 10.6p2.",
+    "source": { "title": "ssh -F /dev/null -G in amazonlinux:2 (OpenSSH_7.4p1)", "class": "measured", "measured": ".research/ground/amazonlinux-2/ssh-G-example.com.defaults-F-devnull.txt" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:rsa-sha2-256", "since": "7.4",
+    "note": "RSA keys with SHA-256 signatures: in the compiled-in default at every measured version from 7.4p1 to 10.6p2.",
+    "source": { "title": "ssh -F /dev/null -G in amazonlinux:2 (OpenSSH_7.4p1)", "class": "measured", "measured": ".research/ground/amazonlinux-2/ssh-G-example.com.defaults-F-devnull.txt" }
+  },
+  {
+    "software": "openssh", "feature": "sshd-default-accept:ssh-rsa", "since": "7.4", "until": "8.7",
+    "note": "RSA keys with SHA-1 signatures: in the default through 8.7 (measured present on 8.4p1, absent on 8.9p1).",
+    "source": { "title": "OpenSSH 8.8 release notes", "url": "https://www.openssh.org/txt/release-8.8", "published": "2021-09-26", "class": "official", "quote": "This release disables RSA signatures using the SHA-1 hash algorithm by default." }
+  },
+
+  {
+    "software": "openssl", "feature": "tls-group:X25519MLKEM768", "since": "3.5.0", "default_since": "3.5.0",
+    "note": "First in the default group list and sent as a key share from 3.5.0. An explicit Groups or -groups setting replaces the default.",
+    "source": { "title": "OpenSSL NEWS.md", "url": "https://raw.githubusercontent.com/openssl/openssl/master/NEWS.md", "published": "2025-04-08", "class": "official", "quote": "The default TLS keyshares have been changed to offer X25519MLKEM768 and and X25519." }
+  },
+  {
+    "software": "openssl", "feature": "tls-group:SecP256r1MLKEM768", "since": "3.5.0", "default_since": "4.0.0",
+    "note": "Supported from 3.5.0; appended to the first tuple of the default group list in 4.0.0.",
+    "source": { "title": "OpenSSL CHANGES.md", "url": "https://raw.githubusercontent.com/openssl/openssl/master/CHANGES.md", "published": "2026-04-14", "class": "official", "quote": "Updated the default group list to append SecP256r1MKEM768 and curveSM2MLKEM768 to the first tuple in that order after *X25519MLKEM768." }
+  },
+  {
+    "software": "openssl", "feature": "tls-group:SecP384r1MLKEM1024", "since": "3.5.0",
+    "note": "Supported from 3.5.0 but not in the default group list through 4.1.0; it must be configured.",
+    "source": { "title": "OpenSSL SSL_CTX_set1_curves manual", "url": "https://raw.githubusercontent.com/openssl/openssl/master/doc/man3/SSL_CTX_set1_curves.pod", "class": "official", "quote": "OpenSSL 3.5 also introduced support for three hybrid ECDH PQ key exchange TLS groups: X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024." }
+  },
+  {
+    "software": "libressl", "feature": "tls-group:X25519MLKEM768", "since": "4.3.0", "default_since": "4.4.0",
+    "note": "Supported from 4.3.0; preferred by libtls for TLS 1.3 from 4.4.0. No other post-quantum group.",
+    "source": { "title": "LibreSSL portable ChangeLog", "url": "https://raw.githubusercontent.com/libressl/portable/master/ChangeLog", "class": "official", "quote": "Support for MLKEM768_X25519 keyshare in TLS" }
+  },
+  {
+    "software": "gnutls", "feature": "tls-group:X25519MLKEM768", "since": "3.8.8",
+    "note": "Experimental in 3.8.8 and only with liboqs; 3.8.9 adds leancrypto and 3.8.10 drops liboqs.",
+    "source": { "title": "GnuTLS NEWS", "url": "https://gitlab.com/gnutls/gnutls/-/raw/master/NEWS", "class": "official" }
+  },
+  {
+    "software": "gnutls", "feature": "tls-group:SecP384r1MLKEM1024", "since": "3.8.9",
+    "note": "ML-KEM-1024 is available only inside this hybrid.",
+    "source": { "title": "GnuTLS NEWS", "url": "https://gitlab.com/gnutls/gnutls/-/raw/master/NEWS", "class": "official", "quote": "MLKEM1024 is only offered as SecP384r1MLKEM1024 hybrid" }
+  },
+  {
+    "software": "go", "feature": "tls-group:X25519MLKEM768", "since": "1.24", "default_since": "1.24",
+    "note": "crypto/tls offers it by default when Config.CurvePreferences is nil.",
+    "source": { "title": "Go 1.24 release notes", "url": "https://go.dev/doc/go1.24", "class": "official", "quote": "X25519MLKEM768 ... is enabled by default when Config.CurvePreferences is nil" }
+  },
+  {
+    "software": "go", "feature": "tls-group:SecP256r1MLKEM768", "since": "1.26", "default_since": "1.26",
+    "note": "crypto/tls hybrid, on by default from 1.26.",
+    "source": { "title": "Go 1.26 release notes", "url": "https://go.dev/doc/go1.26", "class": "official", "quote": "SecP256r1MLKEM768 and SecP384r1MLKEM1024 ... are now enabled by default" }
+  },
+  {
+    "software": "go", "feature": "tls-group:SecP384r1MLKEM1024", "since": "1.26", "default_since": "1.26",
+    "note": "crypto/tls hybrid, on by default from 1.26.",
+    "source": { "title": "Go 1.26 release notes", "url": "https://go.dev/doc/go1.26", "class": "official", "quote": "SecP256r1MLKEM768 and SecP384r1MLKEM1024 ... are now enabled by default" }
+  },
+  {
+    "software": "go", "feature": "tls-group:MLKEM1024", "since": "1.27",
+    "note": "Not on by default; add it to Config.CurvePreferences.",
+    "source": { "title": "Go 1.27 release notes", "url": "https://go.dev/doc/go1.27", "class": "official", "quote": "The MLKEM1024 key exchange is now supported. It can be enabled by adding it to Config.CurvePreferences" }
+  },
+  {
+    "software": "go", "feature": "option:GODEBUG-tlskex-tlsauth", "unreleased": true, "absent_through": "1.26.11",
+    "note": "GODEBUG tlskex and tlsauth (all, no256ecc, pq) are on the release branches for Go 1.27.5 and 1.26.12; neither was released on 2026-12-06 (latest 1.27.4 and 1.26.11).",
+    "source": { "title": "Go godebug.md, release-branch.go1.27", "url": "https://raw.githubusercontent.com/golang/go/release-branch.go1.27/doc/godebug.md", "class": "official", "quote": "Setting tlskex=no256ecc disables P-256 and X25519 key exchanges, except in post-quantum hybrids." }
+  },
+  {
+    "software": "go", "feature": "default:tls-keyshare-p384", "unreleased": true, "absent_through": "1.26.11",
+    "note": "TLS 1.3 clients will send X25519MLKEM768 and P-384 key shares in Go 1.27.5 and 1.26.12 (unreleased on 2026-12-06); GODEBUG=tlsdemote256ecc=0 reverts.",
+    "source": { "title": "Go godebug.md, release-branch.go1.27", "url": "https://raw.githubusercontent.com/golang/go/release-branch.go1.27/doc/godebug.md", "class": "official", "quote": "TLS 1.3 clients send key shares for X25519MLKEM768 and P-384" }
+  },
+  {
+    "software": "rustls", "feature": "tls-group:X25519MLKEM768", "since": "0.23.22", "default_since": "0.23.27",
+    "note": "Supported from 0.23.22; preferred by default from 0.23.27. Before 0.23.48 a build with default-features = false could lose the preference.",
+    "source": { "title": "rustls releases", "url": "https://api.github.com/repos/rustls/rustls/releases?per_page=40", "published": "2025-05-05", "class": "official", "quote": "Prefer post-quantum key exchange algorithms by default." }
+  },
+  {
+    "software": "rustls", "feature": "default:tls-classical-first=P-384", "since": "0.23.48",
+    "note": "P-384 precedes X25519 and P-256 in the default key exchange groups.",
+    "source": { "title": "rustls releases", "url": "https://api.github.com/repos/rustls/rustls/releases?per_page=40", "published": "2026-12-03", "class": "official", "quote": "P-384 is now preferred over X25519 and P-256" }
+  },
+  {
+    "software": "java", "feature": "tls-group:X25519MLKEM768", "since": "27", "default_since": "27",
+    "note": "JSSE has no hybrid group before JDK 27. SecP256r1MLKEM768 and SecP384r1MLKEM1024 exist in 27 but are not on by default (jdk.tls.namedGroups).",
+    "source": { "title": "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3", "url": "https://openjdk.org/jeps/527", "class": "official", "quote": "TLS 1.3 clients will offer the X25519MLKEM768 and x25519 key shares" }
+  },
+  {
+    "software": "apache", "feature": "option:SSLOpenSSLConfCmd", "since": "2.4.8",
+    "note": "SSLOpenSSLConfCmd Groups <list> sets the TLS groups; post-quantum groups also need OpenSSL 3.5 or later.",
+    "source": { "title": "Apache httpd mod_ssl documentation", "url": "https://httpd.apache.org/docs/2.4/mod/mod_ssl.html", "class": "official", "quote": "This directive exposes OpenSSL's SSL_CONF API to mod_ssl" }
+  },
+  {
+    "software": "haproxy", "feature": "tls-group:X25519MLKEM768", "since": "3.3",
+    "note": "HAProxy Community 3.3 and Enterprise 3.2, in the vendor's builds with AWS-LC; a build against OpenSSL follows the OpenSSL version instead.",
+    "source": { "title": "HAProxy blog: post-quantum cryptography and TLS termination", "url": "https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy", "class": "vendor", "quote": "HAProxy Enterprise 3.2+ and HAProxy Community 3.3+ support hybrid post-quantum cryptography natively" }
+  },
+  {
+    "software": "caddy", "feature": "tls-group:X25519MLKEM768", "since": "2.10.0", "default_since": "2.10.0",
+    "note": "In the default curves from 2.10.0; an explicit curves list in the Caddyfile replaces the default.",
+    "source": { "title": "Caddy v2.10.0 release notes", "url": "https://github.com/caddyserver/caddy/releases/tag/v2.10.0", "published": "2025-04-18", "class": "official", "quote": "Caddy now supports the standardized `x25519mlkem768` cryptographic group by default." }
+  },
+  {
+    "software": "caddy", "feature": "default:key-type=p384", "unreleased": true, "absent_through": "2.11.9",
+    "note": "certmagic master makes P-384 the default certificate key type; Caddy 2.11.9 still issues P-256 unless the Caddyfile says key_type p384.",
+    "source": { "title": "certmagic crypto.go on master", "url": "https://raw.githubusercontent.com/caddyserver/certmagic/master/crypto.go", "published": "2026-12-04", "class": "official", "quote": "Default to P-384 keys and add RSA3072 key type (#434)" }
+  },
+  {
+    "software": "envoy", "feature": "default:tls-group=X25519MLKEM768", "since": "1.40.0",
+    "note": "In the default ECDH curves for upstream and downstream TLS from 1.40.0; runtime flag envoy.reloadable_features.pqc_default_ecdh_curves.",
+    "source": { "title": "Envoy 1.40.0 changelog", "url": "https://raw.githubusercontent.com/envoyproxy/envoy/main/changelogs/1.40.0.yaml", "class": "official" }
+  },
+  {
+    "software": "firefox", "feature": "default:tls-group=X25519MLKEM768", "since": "132",
+    "note": "Desktop Firefox; Firefox for Android from 145.",
+    "source": { "title": "Firefox 132.0 release notes", "url": "https://www.mozilla.org/en-US/firefox/132.0/releasenotes/", "published": "2024-10-29", "class": "official", "quote": "Added support for a post-quantum key exchange mechanism for TLS 1.3 (mlkem768x25519)" }
+  },
+  {
+    "software": "edge", "feature": "default:tls-group=X25519MLKEM768", "since": "131",
+    "note": "Edge 131 replaced the Kyber draft hybrid with X25519MLKEM768.",
+    "source": { "title": "Microsoft Edge release notes archive, version 131.0.2903.48", "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-archive-stable-channel", "published": "2024-11-14", "class": "official", "quote": "Edge switches from supporting Kyber to ML-KEM. Edge offers a key share prediction for hybrid ML-KEM (codepoint 0x11EC)." }
+  },
+  {
+    "software": "certbot", "feature": "default:key-type=ecdsa-secp384r1", "since": "5.11.0", "unreleased": true, "absent_through": "5.10.0",
+    "note": "Certbot 5.10.0 defaults to ECDSA secp256r1; an open pull request makes secp384r1 the default. Until then: --key-type ecdsa --elliptic-curve secp384r1.",
+    "source": { "title": "certbot pull request 10842", "url": "https://github.com/certbot/certbot/pull/10842", "published": "2026-12-04", "class": "official", "quote": "As of version 5.11.0, Certbot defaults to ECDSA secp384r1 (P-384)" }
+  },
+  {
+    "software": "lego", "feature": "default:key-type=EC384", "since": "5.9.0",
+    "note": "lego defaulted to EC256 before 5.9.0; --key-type EC384 selects P-384 on older versions.",
+    "source": { "title": "lego pull request 3441", "url": "https://github.com/go-acme/lego/pull/3441", "published": "2026-12-04", "class": "official", "quote": "feat(cli): use EC384 (P384) as default key types (#3441)" }
+  },
+
+  {
+    "software": "tailscale", "feature": "wireguard-hybrid", "since": "1.106", "default_since": "1.106",
+    "note": "ML-KEM-768 is added to the WireGuard handshake when both peers run 1.106 or later; otherwise the classical handshake is used without an error. First stable release 1.106.3 (2026-12-02).",
+    "source": { "title": "Tailscale blog: post-quantum key exchange", "url": "https://tailscale.com/blog/pqc-key-exchange", "class": "official", "quote": "If either device runs an earlier version, the connection falls back to the standard WireGuard handshake." }
+  },
+  {
+    "software": "tailscale", "feature": "option:status-protocol-field", "since": "1.106.4",
+    "note": "tailscale status --json reports Protocol per peer (wg-v1-ts-pqh-v1 for the hybrid) and status --verbose exists; older clients reject --verbose.",
+    "source": { "title": "Tailscale changelog", "url": "https://tailscale.com/changelog", "published": "2026-12-03", "class": "official" }
+  },
+  {
+    "software": "headscale", "feature": "wireguard-hybrid", "since": "0.29.8",
+    "note": "Older Headscale sends a capability version that keeps Tailscale 1.106 clients from connecting; upgrade Headscale first.",
+    "source": { "title": "headscale issue 3801, maintainer reply", "url": "https://github.com/juanfont/headscale/issues/3801", "class": "official", "quote": "It is available since v0.29.8, released last week." }
+  },
+  {
+    "software": "strongswan", "feature": "ike:additional-key-exchange", "since": "6.0.0",
+    "note": "RFC 9370 additional key exchanges, written ke1_ to ke7_ in proposals. ML-KEM comes from the botan, wolfssl, openssl (AWS-LC only) and ml plugins in 6.0.0.",
+    "source": { "title": "strongSwan NEWS", "url": "https://raw.githubusercontent.com/strongswan/strongswan/master/NEWS", "class": "official", "quote": "Support of multiple post-quantum (and classic) key exchanges using the IKE_INTERMEDIATE exchange (RFC 9242) and the Additional Key Exchange transform types 1..7 (RFC 9370)." }
+  },
+  {
+    "software": "strongswan", "feature": "ike:mlkem-openssl", "since": "6.0.2",
+    "note": "ML-KEM through the openssl plugin with OpenSSL 3.5 or later.",
+    "source": { "title": "strongSwan NEWS", "url": "https://raw.githubusercontent.com/strongswan/strongswan/master/NEWS", "class": "official", "quote": "ML-KEM is supported via OpenSSL 3.5+." }
+  },
+  {
+    "software": "strongswan", "feature": "ike:mldsa", "since": "6.2.0", "unreleased": true, "absent_through": "6.1.0",
+    "note": "ML-DSA authentication is listed under 6.2.0 in NEWS on master; no 6.2.0 tag or release existed on 2026-12-06.",
+    "source": { "title": "strongSwan NEWS", "url": "https://raw.githubusercontent.com/strongswan/strongswan/master/NEWS", "class": "official", "quote": "Added support for ML-DSA via the botan, ml, openssl, pkcs11 and wolfssl plugins." }
+  },
+  {
+    "software": "libreswan", "feature": "ike:ml_kem_768", "since": "5.4",
+    "note": "Written ;addke1=ml_kem_768 in a proposal, with intermediate=yes; needs NSS 3.118.1 or later.",
+    "source": { "title": "libreswan CHANGES", "url": "https://raw.githubusercontent.com/libreswan/libreswan/main/CHANGES", "published": "2026-08-13", "class": "official", "quote": "support ML_KEM_768 in IKE_SA_INIT and IKE_INTERMEDIATE exchanges ... requires NSS >= 3.118.1" }
+  },
+  {
+    "software": "libreswan", "feature": "fix:CVE-2026-115846", "since": "5.4.2",
+    "note": "5.4 and 5.4.1 are the only releases with addke that lack this fix.",
+    "source": { "title": "libreswan CHANGES at v5.4.2", "url": "https://raw.githubusercontent.com/libreswan/libreswan/v5.4.2/CHANGES", "published": "2026-11-16", "class": "official", "quote": "fix CVE-2026-115846 - IKE_INTERMEDIATE addkey bypass" }
+  },
+
+  {
+    "software": "gnupg", "feature": "pgp:kyber", "since": "2.5.1",
+    "note": "LibrePGP composite Kyber + ECC encryption subkeys (algorithm 8, e.g. ky768_bp256). The 2.4 series has none; 2.5.0 keys used an earlier format that 2.5.1 dropped.",
+    "source": { "title": "GnuPG NEWS", "url": "https://raw.githubusercontent.com/gpg/gnupg/master/NEWS", "published": "2024-09-12", "class": "official", "quote": "does now use the final FIPS-203 and LibrePGP specifications. The experimental keys from 2.5.0 are no longer supported." }
+  },
+  {
+    "software": "gnupg", "feature": "pgp:rfc9980", "since": "2.5.23",
+    "note": "Only behind --allow-9980; GnuPG's default post-quantum format stays LibrePGP Kyber, which RFC 9980 implementations do not read.",
+    "source": { "title": "GnuPG NEWS", "url": "https://raw.githubusercontent.com/gpg/gnupg/master/NEWS", "published": "2026-09-22", "class": "official", "quote": "New option --allow-9980 to enable the processing of RFC-9980 specified data structures." }
+  },
+  {
+    "software": "sequoia-sq", "feature": "pgp:rfc9980", "since": "1.4.0",
+    "note": "Cipher suites mldsa65-ed25519 and mldsa87-ed448.",
+    "source": { "title": "sequoia-sq NEWS", "url": "https://gitlab.com/sequoia-pgp/sequoia-sq/-/raw/main/tool/NEWS", "class": "official", "quote": "`sq` now supports post quantum cryptography as defined in RFC 9980." }
+  },
+  {
+    "software": "sequoia-openpgp", "feature": "pgp:rfc9980", "since": "2.4.0",
+    "note": "With the OpenSSL and Rust Crypto backends.",
+    "source": { "title": "sequoia-openpgp NEWS", "url": "https://gitlab.com/sequoia-pgp/sequoia/-/raw/main/openpgp/NEWS", "class": "official", "quote": "adds support for post-quantum cryptography as defined in RFC 9980. Post-quantum algorithms are supported by the OpenSSL, and Rust Crypto crypto backends." }
+  },
+  {
+    "software": "age", "feature": "age:pq-recipients", "since": "1.3.0", "default_since": "1.4.0",
+    "note": "Recipients age1pq1..., identities AGE-SECRET-KEY-PQ-1...; age-keygen -pq in 1.3, the default in 1.4.0.",
+    "source": { "title": "age v1.3.0 release notes", "url": "https://github.com/FiloSottile/age/releases/tag/v1.3.0", "published": "2025-12-27", "class": "official", "quote": "native post-quantum recipients based on HPKE with a hybrid ML-KEM-768 KEM. The recipients start with `age1pq1...`, and the identities start with `AGE-SECRET-KEY-PQ-1...`." }
+  },
+  {
+    "software": "age", "feature": "default:keygen=pq", "since": "1.4.0",
+    "note": "age-keygen makes post-quantum keys by default and age warns on X25519 and SSH recipients.",
+    "source": { "title": "age v1.4.0 release notes", "url": "https://github.com/FiloSottile/age/releases/tag/v1.4.0", "published": "2026-12-01", "class": "official", "quote": "`age-keygen` now defaults to post-quantum keys. `age` now warns on any use of legacy non-PQ keys." }
+  },
+  {
+    "software": "rage", "feature": "age:pq-recipients", "since": "0.13.0", "default_since": "0.13.0",
+    "note": "rage-keygen --pq=false makes the earlier X25519 identities.",
+    "source": { "title": "rage v0.13.0 release notes", "url": "https://github.com/str4d/rage/releases/tag/v0.13.0", "published": "2026-12-01", "class": "official", "quote": "`rage-keygen` now generates hybrid post-quantum keys by default. The prior classic identities can be generated with `rage-keygen --pq=false`." }
+  },
+  {
+    "software": "minisign", "feature": "sig:slh-dsa", "since": "2.0.0", "default_since": "2.0.0",
+    "note": "New key pairs are SLH-DSA (minisign2.pub, .minisig2); minisign 0.12 and earlier cannot verify them. Ed25519 stays available with -E.",
+    "source": { "title": "minisign 2.0.0 release notes", "url": "https://github.com/jedisct1/minisign/releases/tag/2.0.0", "published": "2026-12-05", "class": "official", "quote": "New key pairs now use SLH-DSA" }
+  },
+
+  {
+    "software": "yubikey-5", "feature": "piv:p384", "since": "5.0",
+    "note": "PIV ECC P-384 on every YubiKey 5 firmware.",
+    "source": { "title": "YubiKey 5 technical manual: PIV", "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-piv.html", "class": "official" }
+  },
+  {
+    "software": "yubikey-5", "feature": "piv:rsa3072", "since": "5.7",
+    "note": "Not on 5.0 to 5.6. The vendor table has columns for 5.7.4 and 5.8 only and its prose says '5.7.x and later'; confirm with ykman piv info.",
+    "source": { "title": "YubiKey 5 technical manual: PIV", "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-piv.html", "class": "official" }
+  },
+  {
+    "software": "yubikey-5", "feature": "piv:rsa4096", "since": "5.7",
+    "note": "Not on 5.0 to 5.6. The vendor table has columns for 5.7.4 and 5.8 only and its prose says '5.7.x and later'; confirm with ykman piv info.",
+    "source": { "title": "YubiKey 5 technical manual: PIV", "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-piv.html", "class": "official" }
+  },
+  {
+    "software": "yubikey-5", "feature": "piv:ed25519", "since": "5.7",
+    "note": "Ed25519 and X25519 in PIV; not on 5.0 to 5.6.",
+    "source": { "title": "YubiKey 5 technical manual: PIV", "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-piv.html", "class": "official" }
+  },
+  {
+    "software": "yubikey-5", "feature": "fido2:ed25519", "since": "5.2",
+    "note": "FIDO2 EdDSA/Ed25519 credentials.",
+    "source": { "title": "YubiKey 5 technical manual: FIDO", "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-fido.html", "class": "official" }
+  },
+  {
+    "software": "yubikey-5", "feature": "fido2:p384", "since": "5.6",
+    "note": "FIDO2 ECC P-384 credentials; older keys make P-256 or Ed25519 credentials only and the firmware cannot be updated.",
+    "source": { "title": "YubiKey 5 technical manual: FIDO", "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-fido.html", "class": "official" }
+  },
+  {
+    "software": "yubikey-5", "feature": "openpgp:ecc", "since": "5.2.3",
+    "note": "OpenPGP applet ECC keys (secp256r1, secp384r1, secp521r1, brainpool, curve25519); RSA only before.",
+    "source": { "title": "YubiKey 5 technical manual: OpenPGP", "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-openpgp.html", "class": "official" }
+  },
+
+  {
+    "software": "libssh", "feature": "ssh-kex:mlkem768x25519-sha256", "since": "0.12.0",
+    "note": "Needs OpenSSL 3.5 or later, or libgcrypt.",
+    "source": { "title": "libssh CHANGELOG", "url": "https://gitlab.com/libssh/libssh-mirror/-/raw/master/CHANGELOG", "published": "2026-02-10", "class": "official" }
+  },
+  {
+    "software": "libssh", "feature": "ssh-kex:sntrup761x25519-sha512", "since": "0.12.0",
+    "note": "Also under the name sntrup761x25519-sha512@openssh.com.",
+    "source": { "title": "libssh CHANGELOG", "url": "https://gitlab.com/libssh/libssh-mirror/-/raw/master/CHANGELOG", "published": "2026-02-10", "class": "official" }
+  },
+  {
+    "software": "libssh", "feature": "ssh-kex:sntrup761x25519-sha512@openssh.com", "since": "0.12.0",
+    "note": "Vendor-suffixed name of the sntrup761 hybrid.",
+    "source": { "title": "libssh CHANGELOG", "url": "https://gitlab.com/libssh/libssh-mirror/-/raw/master/CHANGELOG", "published": "2026-02-10", "class": "official" }
+  },
+  {
+    "software": "libssh", "feature": "ssh-kex:mlkem768nistp256-sha256", "since": "0.12.0",
+    "note": "Needs OpenSSL 3.5 or later, or libgcrypt.",
+    "source": { "title": "libssh CHANGELOG", "url": "https://gitlab.com/libssh/libssh-mirror/-/raw/master/CHANGELOG", "published": "2026-02-10", "class": "official" }
+  },
+  {
+    "software": "dropbear", "feature": "ssh-kex-family:post-quantum", "since": "2025.87",
+    "note": "sntrup761 and ML-KEM hybrids; the changelog does not spell the wire names. The same release turns SHA-1 algorithms off by default.",
+    "source": { "title": "Dropbear CHANGES", "url": "https://raw.githubusercontent.com/mkj/dropbear/master/CHANGES", "published": "2025-03-05", "class": "official", "quote": "Add post-quantum key exchange" }
+  },
+  {
+    "software": "putty", "feature": "ssh-kex-family:sntrup761", "since": "0.78",
+    "note": "NTRU Prime hybrid key exchange.",
+    "source": { "title": "PuTTY change log", "url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/changes.html", "published": "2022-10-29", "class": "official", "quote": "Support for NTRU Prime post-quantum key exchange." }
+  },
+  {
+    "software": "putty", "feature": "ssh-kex-family:mlkem", "since": "0.83",
+    "note": "ML-KEM hybrid key exchange.",
+    "source": { "title": "PuTTY change log", "url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/changes.html", "published": "2025-02-08", "class": "official", "quote": "Support for ML-KEM" }
+  },
+  {
+    "software": "paramiko", "feature": "ssh-kex:mlkem768x25519-sha256", "since": "5.1.0", "default_since": "5.1.0",
+    "note": "On when the installed cryptography library has ML-KEM (OpenSSL 3.5 or later, AWS-LC or BoringSSL). No sntrup761.",
+    "source": { "title": "Paramiko changelog", "url": "https://www.paramiko.org/changelog.html", "published": "2026-10-17", "class": "official", "quote": "it is preferred over the existing classical methods when available." }
+  },
+  {
+    "software": "golang-x-crypto-ssh", "feature": "ssh-kex:mlkem768x25519-sha256", "since": "0.38.0", "default_since": "0.38.0",
+    "note": "First in the default key exchange list; needs Go 1.24. No sntrup761 as of v0.60.0.",
+    "source": { "title": "golang.org/x/crypto ssh/common.go at v0.60.0", "url": "https://raw.githubusercontent.com/golang/crypto/v0.60.0/ssh/common.go", "class": "official" }
+  },
+  {
+    "software": "jsch", "feature": "ssh-kex:mlkem768x25519-sha256", "since": "0.2.22",
+    "note": "The mwiede fork. 0.2.16 added sntrup761x25519-sha512@openssh.com; 0.2.22 also adds mlkem768nistp256-sha256 and mlkem1024nistp384-sha384.",
+    "source": { "title": "JSch (mwiede) ChangeLog", "url": "https://raw.githubusercontent.com/mwiede/jsch/master/ChangeLog.md", "class": "official" }
+  },
+  {
+    "software": "russh", "feature": "ssh-key:ssh-mldsa44-ed25519", "since": "0.66.0",
+    "note": "Host and user keys.",
+    "source": { "title": "russh releases", "url": "https://api.github.com/repos/Eugeny/russh/releases", "published": "2026-12-04", "class": "official", "quote": "Adds ssh-mldsa44-ed25519 and ssh-mldsa87-p384 post-quantum hybrid host and user keys." }
+  },
+  {
+    "software": "russh", "feature": "ssh-key:ssh-mldsa87-p384", "since": "0.66.0",
+    "note": "Host and user keys.",
+    "source": { "title": "russh releases", "url": "https://api.github.com/repos/Eugeny/russh/releases", "published": "2026-12-04", "class": "official", "quote": "Adds ssh-mldsa44-ed25519 and ssh-mldsa87-p384 post-quantum hybrid host and user keys." }
+  },
+  {
+    "software": "win32-openssh", "feature": "ssh-kex:mlkem768x25519-sha256", "since": "10.0.0.0p2",
+    "note": "First Win32-OpenSSH GitHub release with post-quantum key exchange (a Preview build); the version shipped inside Windows was not verified.",
+    "source": { "title": "Win32-OpenSSH releases", "url": "https://api.github.com/repos/PowerShell/Win32-OpenSSH/releases", "published": "2025-10-27", "class": "official", "quote": "Fix #2391: add support for mlkem768x25519-sha256 and sntrup761x25519-sha512" }
+  },
+  {
+    "software": "teraterm", "feature": "ssh-kex:mlkem768x25519-sha256", "since": "5.6.0",
+    "note": "TTSSH 3.6.0; also sntrup761x25519-sha512 and sntrup761x25519-sha512@openssh.com.",
+    "source": { "title": "Tera Term history", "url": "https://teratermproject.github.io/manual/5/en/about/history.html", "published": "2026-02-28", "class": "official" }
+  }
+]

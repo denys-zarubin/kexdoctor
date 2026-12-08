@@ -1,0 +1,12 @@
+kexdoctor version: Print the version of this build.
+
+Usage:
+  kexdoctor version [--json]
+
+Flags:
+      --json              Print JSON: name, version, commit, date, go, os,
+                          arch.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.

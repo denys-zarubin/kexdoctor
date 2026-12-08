@@ -1,0 +1,26 @@
+kexdoctor scanners: What each scanner looks at and if it uses the network.
+
+Usage:
+  kexdoctor scanners
+
+A scanner reads one area and records what it finds. Scanners are read-only:
+they read files and run read-only commands such as 'ssh -G' and 'gpg
+--list-keys'. Two of them open network connections, and only to the targets
+you name.
+
+Flags:
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor scanners
+      List the scanners.
+  kexdoctor --only ssh,system
+      Run two of them.

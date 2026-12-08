@@ -1,0 +1,3 @@
+WARNING: PC/SC not available. Smart card (CCID) protocols will not function.
+WARNING: No OTP HID backend available. OTP protocols will not function.
+ERROR: No YubiKey detected!

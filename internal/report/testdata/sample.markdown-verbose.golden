@@ -1,0 +1,796 @@
+# kexdoctor report
+
+- **Tool:** kexdoctor 0.1.0
+- **Policy:** `baseline`, updated 2026-12-06: Baseline: what the vendors of your software now do
+  Post-quantum key exchange now; authentication and signing keys on 256-bit elliptic curves replaced on a schedule; certificate chains checked against the browser dates. This is the default.
+- **Scanned:** 2026-12-06 09:14 UTC, took 3.4 s, linux/amd64, host build-07.example.internal
+- **Scanners:** `system` (4 assets), `ssh` (8 assets), `ssh-probe` (1 asset, network), `tls` (3 assets, network), `git` (1 asset), `gpg` (2 assets), `wireguard` (1 asset), `code` (1 asset)
+- **Skipped:** `server-config`: /etc/nginx is not readable by this user; run with sudo to include web server configuration
+- **Partial:** `ssh`: /etc/ssh/sshd_config.d/50-cloud-init.conf is not readable by this user; settings in that file are not included
+
+## Summary
+
+18 findings in 21 assets.
+
+| Wave | Findings | Critical | High | Medium | Low | Info | What it means |
+|:--|--:|--:|--:|--:|--:|--:|:--|
+| now | 6 | 1 | 4 | 1 | 0 | 0 | change first: can be recorded now and decrypted later, or below long-standing minimums |
+| next | 7 | 0 | 0 | 1 | 6 | 0 | authentication and signing keys or certificates to replace on a schedule |
+| plan | 4 | 0 | 0 | 2 | 2 | 0 | needs an upgrade, a purchase or a vendor release |
+| watch | 1 | 0 | 0 | 0 | 0 | 1 | nothing to do yet; listed so it is not forgotten |
+
+## Now (6)
+
+Change these first. Either the traffic or data can be recorded today and decrypted later, or the algorithm was already below minimums that predate the current guidance (RSA under 2048 bits, SHA-1, DSA).
+
+- [ ] **critical** `SSH-KEX-003` git.example.com:22 still offers diffie-hellman-group1-sha1
+  - Where: `git.example.com:22`
+  - Observed: `server offers: curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1`
+  - Observed: `server banner: SSH-2.0-OpenSSH_7.4`
+
+  **Why:** diffie-hellman-group1-sha1 is a 1024-bit group with SHA-1, which RFC 9142 says should not be implemented. The server also offers no post-quantum key exchange, so sessions with it can be recorded now and decrypted later.
+
+  **Fix:** Upgrade the SSH server, or ask whoever runs it to. Nothing on this machine changes what the server offers.
+
+  1. Until then, see which algorithm your client agrees on with it.
+     ```sh
+     ssh -v git.example.com exit 2>&1 | grep 'kex: algorithm'
+     ```
+
+  Sources: [\[1\]](https://www.rfc-editor.org/rfc/rfc9142.txt) [\[2\]](https://www.openssh.org/pq.html)
+
+  Finding `f5148bd87490`; usage key-exchange; tags key-exchange, remote, ssh
+
+- [ ] **high** `SSH-KEX-001` KexAlgorithms for bastion.example.internal leaves out post-quantum key exchange
+  - Where: `~/.ssh/config:14 (Host bastion.example.internal)`
+  - Observed: `KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256`
+
+  **Why:** This line replaces OpenSSH's default list, which starts with a hybrid post-quantum algorithm. Sessions with this host are agreed with X25519 or P-256 alone, so a recording made today could be decrypted if those curves are solved later.
+
+  **Fix:** Put a hybrid post-quantum algorithm first in the list, or delete the line to get the default order. `kexdoctor fix` can apply this.
+
+  1. See which hybrid algorithms this ssh knows. OpenSSH 9.6 prints sntrup761x25519-sha512@openssh.com; 9.9 and later also print mlkem768x25519-sha256.
+     ```sh
+     ssh -Q kex | grep -E 'mlkem|sntrup'
+     ```
+  2. Replace the line under Host bastion.example.internal.
+     In `~/.ssh/config`:
+     ```text
+     KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,ecdh-sha2-nistp256
+     ```
+
+  **May break:** A name this ssh does not know makes it refuse every connection, to any host. List only algorithms that step 1 printed.
+
+  **Verify:**
+
+  ```sh
+  ssh -G bastion.example.internal | grep -i '^kexalgorithms'
+  ```
+
+  Sources: [\[2\]](https://www.openssh.org/pq.html) [\[3\]](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)
+
+  Finding `818f1b0024bb`; usage key-exchange; tags client, key-exchange, ssh
+
+- [ ] **high** `SSH-KEX-002` sshd accepts only key exchange without a post-quantum part
+  - Where: `/etc/ssh/sshd_config:31`
+  - Observed: `KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group14-sha256`
+
+  **Why:** Every SSH session into this machine is agreed with X25519, P-256 or 2048-bit Diffie-Hellman. Clients that could do a hybrid post-quantum exchange are not offered one.
+
+  **Fix:** Add a hybrid post-quantum algorithm to sshd's list and reload sshd.
+
+  1. Change line 31.
+     In `/etc/ssh/sshd_config`:
+     ```text
+     KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,ecdh-sha2-nistp256
+     ```
+  2. Check the file, then reload. Keep your current session open until a new login works.
+     ```sh
+     sudo sshd -t && sudo systemctl reload ssh
+     ```
+
+  **Verify:**
+
+  ```sh
+  sudo sshd -T | grep -i '^kexalgorithms'
+  ```
+
+  Sources: [\[2\]](https://www.openssh.org/pq.html) [\[3\]](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)
+
+  Finding `78ba18046f27`; usage key-exchange; tags key-exchange, server, ssh
+
+- [ ] **high** `SSH-KEY-001` A 1024-bit RSA key can log in to this account
+  - Where: `~/.ssh/authorized_keys:3`
+  - Observed: `ssh-rsa 1024 bits SHA256:3rxaiHnpvZA20N430ggMqEWK0dktCDuN+yFHYWhnpUs backup@nas.example.internal`
+
+  **Why:** NIST has disallowed RSA keys under 2048 bits for signatures since SP 800-131A Rev. 2 (2019). This is not about the current guidance: the key was already below the minimum.
+
+  **Fix:** Replace the key with a current one, then remove this line.
+
+  1. On the machine that owns the key (the comment says backup@nas.example.internal), generate a replacement.
+     ```sh
+     ssh-keygen -t ecdsa -b 384 -f ~/.ssh/id_ecdsa_p384
+     ```
+  2. Add the new public key to \~/.ssh/authorized_keys here, confirm that the other machine can log in with it, then delete line 3.
+
+  **May break:** Whatever still logs in with the old key stops working once line 3 is gone.
+
+  **Verify:**
+
+  ```sh
+  ssh-keygen -l -f ~/.ssh/authorized_keys
+  ```
+
+  Sources: [\[4\]](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf)
+
+  Finding `36e2a35b5165`; usage authentication; tags authorized-keys, legacy, ssh
+
+- [ ] **high** `TLS-KEX-001` www.example.com:443 does not accept a hybrid post-quantum key share
+  - Where: `www.example.com:443`
+  - Observed: `negotiated: TLS 1.3, X25519, TLS_AES_128_GCM_SHA256`
+  - Observed: `offered X25519MLKEM768 first; the server chose X25519`
+
+  **Why:** Browsers and current TLS libraries offer X25519MLKEM768 first. This server picks X25519, so session keys rest on a 256-bit curve alone and recorded traffic could be decrypted later.
+
+  **Fix:** Enable X25519MLKEM768 on the server and list it first.
+
+  1. The group needs OpenSSL 3.5 or later on the server; see the OpenSSL finding in this report. This prints nothing while the library is too old.
+     ```sh
+     openssl list -tls-groups | grep -i mlkem
+     ```
+  2. Set the groups in the server block.
+     In `/etc/nginx/sites-enabled/www.conf`:
+     ```text
+     ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;
+     ```
+  3. Test the configuration and reload.
+     ```sh
+     sudo nginx -t && sudo systemctl reload nginx
+     ```
+
+  **May break:** nginx does not start with a group its TLS library does not know. \`nginx -t\` in step 3 reports that before anything is reloaded.
+
+  **Verify:**
+
+  ```sh
+  openssl s_client -connect www.example.com:443 -groups X25519MLKEM768:X25519 </dev/null 2>&1 | grep 'Negotiated TLS1.3 group'
+  ```
+
+  Sources: [\[5\]](https://blog.google/security/keeping-https-connections-safe-in-chrome/) [\[6\]](https://www.rfc-editor.org/rfc/rfc10024.txt)
+
+  Finding `69f0d8bb71c7`; usage key-exchange; tags key-exchange, tls
+
+- [ ] **medium** `WG-PSK-001` WireGuard peer on wg0 has no preshared key
+  - Where: `/etc/wireguard/wg0.conf:9 (peer 1)`
+  - Observed: `[Peer] with Endpoint = vpn.example.com:51820 and no PresharedKey`
+
+  **Why:** WireGuard's handshake uses Curve25519 and has no post-quantum mode. Its author points to the optional 256-bit preshared key as the way to keep tunnel traffic from being decrypted later.
+
+  **Fix:** Generate a preshared key and configure it on both ends of this peer.
+
+  1. Generate the key into a file only root can read. Carry it to the other end over a channel you trust.
+     ```sh
+     (umask 077 && wg genpsk | sudo tee /etc/wireguard/wg0-peer1.psk >/dev/null)
+     ```
+  2. Add the key to the \[Peer\] section on both ends.
+     In `/etc/wireguard/wg0.conf`:
+     ```text
+     PresharedKey = <contents of wg0-peer1.psk>
+     ```
+  3. Restart the interface on both ends.
+     ```sh
+     sudo wg-quick down wg0 && sudo wg-quick up wg0
+     ```
+
+  **May break:** The tunnel stays down from the moment one end has the key until the other end has it too.
+
+  **Verify:**
+
+  ```sh
+  sudo wg show wg0 preshared-keys | grep -c '(none)'
+  ```
+
+  Sources: [\[7\]](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html) [\[8\]](https://www.wireguard.com/known-limitations/)
+
+  Finding `f974d22e1269`; usage key-exchange; tags key-exchange, wireguard
+
+## Next (7)
+
+Authentication and signing keys or certificates that the selected policy wants replaced. An attacker needs a working attack at the moment of use, so rotate these on a schedule or before a published deadline.
+
+- [ ] **medium** `TLS-CERT-002` The certificate chain of www.example.com includes a CA key on P-256
+  - Where: `www.example.com:443 (intermediate 1)`
+  - Observed: `subject: CN=Example Trust E7,O=Example Trust Services,C=US`
+  - Observed: `key: ECDSA P-256, CA certificate, valid until 2027-03-12`
+
+  **Why:** Chrome intends to stop trusting CA keys on ECDSA P-256 on March 15, 2027. From that date, visitors using Chrome get a full-page warning for this site unless the chain has been replaced.
+
+  **Fix:** Get a certificate that chains only to CA keys other than P-256, and deploy it before 2027-03-15.
+
+  1. Ask your CA which chain to request. With Let's Encrypt and certbot, request a 384-bit ECDSA certificate, which is issued from a P-384 intermediate.
+     ```sh
+     sudo certbot renew --cert-name www.example.com --key-type ecdsa --elliptic-curve secp384r1 --force-renewal
+     ```
+  2. Reload the web server so it serves the new chain.
+     ```sh
+     sudo systemctl reload nginx
+     ```
+
+  **May break:**
+
+  - Clients that pin the current intermediate or the current leaf key stop connecting.
+  - Very old clients without P-384 support cannot verify the new chain.
+
+  **Verify:**
+
+  ```sh
+  openssl s_client -connect www.example.com:443 -showcerts </dev/null 2>/dev/null | grep -E ' s:|a:PKEY'
+  ```
+
+  Sources: [\[9\]](https://blog.google/security/keeping-https-connections-safe-in-chrome/) [\[10\]](https://letsencrypt.org/2026/12/03/crypto-algorithms)
+
+  Finding `c21b450a7941`; usage signing; tags certificate, deadline-2027-03-15, tls
+
+- [ ] **low** `CODE-JOSE-001` Source code signs tokens with ES256 (ECDSA on P-256)
+  - Where: `services/api/internal/auth/token.go:42`
+  - Observed: `jwt.SigningMethodES256`
+
+  **Why:** ES256 is ECDSA on P-256, which the NSA advisory lists among the algorithms to find and replace. JOSE has had ML-DSA identifiers since RFC 9964. Access tokens are short-lived, so this follows the schedule for signing keys; every verifier has to accept the new algorithm before any signer switches.
+
+  **Fix:** Plan a move to ES384 now, or to ML-DSA-65 once every verifier supports it.
+
+  1. List every service that verifies these tokens and the JWT library each one uses.
+  2. Add the new algorithm to the verifiers' allow-lists, deploy that, then change the signer.
+
+  **May break:** A verifier that has not been updated rejects tokens signed with the new algorithm.
+
+  Sources: [\[3\]](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) [\[11\]](https://www.rfc-editor.org/rfc/rfc9964.txt)
+
+  Finding `f96505192253`; usage signing; tags code, jose, signing
+
+- [ ] **low** `GIT-SIGN-001` Git signs commits and tags with an Ed25519 SSH key
+  - Where: `~/.gitconfig (global)`
+  - Observed: `gpg.format = ssh`
+  - Observed: `user.signingkey = ~/.ssh/id_ed25519.pub`
+  - Observed: `commit.gpgsign = true`
+
+  **Why:** Signatures on commits and tags are checked for as long as the history exists, so a signing key deserves attention before a login key of the same type. The NSA advisory lists EdDSA among the algorithms to find and replace.
+
+  **Fix:** Sign with the P-384 key from the login key finding, and register it where signatures are verified.
+
+  1. Point Git at the new public key.
+     ```sh
+     git config --global user.signingkey ~/.ssh/id_ecdsa_p384.pub
+     ```
+  2. Add the new key as a signing key at your Git host, and to the allowed signers file if your team keeps one.
+
+  **May break:** Old commits verify only while the old key stays registered as a signing key. Leave it registered.
+
+  **Verify:**
+
+  ```sh
+  git log --show-signature -1
+  ```
+
+  Sources: [\[3\]](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) [\[12\]](https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8)
+
+  Finding `aab968eaed3d`; usage signing; tags git, signing
+
+- [ ] **low** `SSH-HOSTKEY-001` sshd's ECDSA host key is on P-256
+  - Where: `/etc/ssh/ssh_host_ecdsa_key.pub`
+  - Observed: `ecdsa-sha2-nistp256 SHA256:DTYEJgeshE2AKl0v7dEgIP6aOE3lpXTeA+4FTJed+3s`
+
+  **Why:** Clients check this machine's identity with its host key. The NSA advisory lists elliptic curves other than P-384 and P-521 among the algorithms to find and replace. A host key only authenticates, so it can be rotated on a schedule.
+
+  **Fix:** Add a P-384 host key next to the existing ones, let clients learn it, then remove the P-256 key.
+
+  1. Generate the key.
+     ```sh
+     sudo ssh-keygen -t ecdsa -b 384 -N '' -f /etc/ssh/ssh_host_ecdsa384_key
+     ```
+  2. List every host key sshd should offer. Once one HostKey line exists, the defaults no longer apply.
+     In `/etc/ssh/sshd_config`:
+     ```text
+     HostKey /etc/ssh/ssh_host_ecdsa384_key
+     HostKey /etc/ssh/ssh_host_ecdsa_key
+     HostKey /etc/ssh/ssh_host_ed25519_key
+     ```
+  3. Check the file and reload. OpenSSH clients with UpdateHostKeys enabled record the new key at their next login.
+     ```sh
+     sudo sshd -t && sudo systemctl reload ssh
+     ```
+
+  **May break:** Clients that have not learned the new key get a host key warning once the P-256 key is removed.
+
+  **Verify:**
+
+  ```sh
+  sudo sshd -T | grep -i '^hostkey '
+  ```
+
+  Sources: [\[3\]](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) [\[13\]](https://www.openssh.org/pq.html)
+
+  Finding `8215cf900b3f`; usage authentication; tags host-key, server, ssh
+
+- [ ] **low** `SSH-KEY-002` Login key \~/.ssh/id_ed25519 is on a 256-bit curve
+  - Where: `~/.ssh/id_ed25519.pub`
+  - Observed: `ssh-ed25519 SHA256:842kvKD+iKSXzot/ExMdI8llvrcked1yEZMNgRpCxRo alex@build-07`
+
+  **Why:** The NSA advisory lists EdDSA and elliptic curves other than P-384 and P-521 among the algorithms to find and replace, and OpenSSH's development branch now generates ECDSA P-384 keys by default. No official source has reported an attack on these curves, and a login key cannot be attacked from recorded traffic, so this can follow a schedule.
+
+  **Fix:** Generate a P-384 key, add it everywhere the old one is accepted, then retire the old one.
+
+  1. Generate the new key. This OpenSSH cannot make ssh-mldsa44-ed25519 keys yet; see the OpenSSH finding.
+     ```sh
+     ssh-keygen -t ecdsa -b 384 -f ~/.ssh/id_ecdsa_p384
+     ```
+  2. Add \~/.ssh/id_ecdsa_p384.pub to every server and service that has the old key, and test a login with only the new key.
+     ```sh
+     ssh -i ~/.ssh/id_ecdsa_p384 -o IdentitiesOnly=yes bastion.example.internal true
+     ```
+  3. Remove the old public key from those places, then move the old key pair out of \~/.ssh.
+
+  **May break:** Some services accept only Ed25519 and RSA keys. Keep the old key for those and write down which they are.
+
+  **Verify:**
+
+  ```sh
+  ssh-keygen -l -f ~/.ssh/id_ecdsa_p384.pub
+  ```
+
+  Sources: [\[3\]](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) [\[12\]](https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8) [\[13\]](https://www.openssh.org/pq.html)
+
+  Finding `3b75d028a23d`; usage authentication; tags ssh, user-key
+
+- [ ] **low** `SSH-KEY-003` A key on a 256-bit curve can log in to this account (2 places)
+  - Where: `~/.ssh/authorized_keys:5`
+    - `ecdsa-sha2-nistp256 SHA256:M83eJoy5KrAJstC8CzDA3Gs2Zq3ocJ3Gh+CmAGuX684 deploy@ci.example.internal`
+  - Where: `~/.ssh/authorized_keys:6`
+    - `ssh-ed25519 SHA256:842kvKD+iKSXzot/ExMdI8llvrcked1yEZMNgRpCxRo alex@build-07`
+
+  **Why:** The NSA advisory lists EdDSA and elliptic curves other than P-384 and P-521 among the algorithms to find and replace, and OpenSSH's development branch now generates ECDSA P-384 keys by default. No official source has reported an attack on these curves, and a login key cannot be attacked from recorded traffic, so this can follow a schedule.
+
+  **Fix:** Ask the key's owner for a P-384 replacement, add it, then remove this line.
+
+  **Verify:**
+
+  ```sh
+  ssh-keygen -l -f ~/.ssh/authorized_keys
+  ```
+
+  Sources: [\[3\]](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) [\[12\]](https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8)
+
+  Finding `b8c8df477249`, `28a1ba7de060`; usage authentication; tags authorized-keys, ssh
+
+## Plan (4)
+
+These need a purchase, an operating system or firmware upgrade, or a vendor to ship something. Put them in the migration plan with an owner and a date.
+
+- [ ] **medium** `PGP-ENC-001` OpenPGP encryption subkey uses Curve25519
+  - Where: `~/.gnupg/pubring.kbx (subkey AFE6A474D901542D)`
+  - Observed: `ssb cv25519/AFE6A474D901542D created 2023-03-14, usage E`
+
+  **Why:** Mail and files encrypted to this subkey can be kept and decrypted later if Curve25519 is solved, the same exposure as a recorded key exchange. Post-quantum OpenPGP exists in two formats that do not read each other: RFC 9980, and the LibrePGP format that GnuPG 2.5 generates. A new key only helps once the people who write to you can encrypt to it.
+
+  **Fix:** Find out which format your correspondents can use, then issue a new encryption key and publish it.
+
+  1. Check the installed version. Post-quantum keys need GnuPG 2.5 or later.
+     ```sh
+     gpg --version | head -n 1
+     ```
+  2. Ask the people who encrypt to you which OpenPGP software and version they use before generating anything.
+
+  **May break:** Senders whose software does not know the new key format cannot encrypt to it. Keep the Curve25519 subkey valid until they have moved.
+
+  Sources: [\[14\]](https://www.rfc-editor.org/rfc/rfc9980.txt)
+
+  Finding `c9cfddb1ce4e`; usage encryption; tags encryption, openpgp
+
+- [ ] **medium** `SW-OPENSSL-001` OpenSSL 3.0.13 cannot offer X25519MLKEM768
+  - Where: `/usr/bin/openssl`
+  - Observed: `OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)`
+  - Observed: `nginx 1.24.0 runs with OpenSSL 3.0.13`
+
+  **Why:** ML-KEM and the hybrid TLS groups arrived in OpenSSL 3.5. Programs on this machine that use the system library, nginx among them, cannot agree on a post-quantum key share until it is upgraded, whatever their configuration says.
+
+  **Fix:** Move to a release of the operating system that ships OpenSSL 3.5 or later.
+
+  1. See which version the installed release offers.
+     ```sh
+     apt-cache policy openssl
+     ```
+  2. Schedule the release upgrade, then apply the nginx change from the TLS finding.
+
+  **May break:** A release upgrade changes much more than OpenSSL. Test it like any other.
+
+  **Verify:**
+
+  ```sh
+  openssl list -tls-groups | grep -i mlkem
+  ```
+
+  Sources: [\[6\]](https://www.rfc-editor.org/rfc/rfc10024.txt) [\[15\]](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)
+
+  Finding `ba69e4e4283e`; tags software, tls
+
+- [ ] **low** `HW-KEY-001` YubiKey 5 NFC with firmware 5.4.3 cannot hold a P-384 FIDO2 credential
+  - Where: `reported by ykman info`
+  - Observed: `YubiKey 5 NFC, firmware 5.4.3`
+
+  **Why:** FIDO2 credentials on this firmware are P-256 or Ed25519. P-384 credentials need firmware 5.6 or later, and YubiKey firmware cannot be updated. The key still does what it was bought for: the private keys cannot be copied off it.
+
+  **Fix:** Keep using the key. Put a replacement with newer firmware in the plan for your next hardware purchase.
+
+  1. Record the device and its firmware version in the migration plan, with an owner.
+
+  Sources: [\[16\]](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-fido.html) [\[17\]](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html)
+
+  Finding `e07d185cb859`; usage authentication; tags fido2, hardware
+
+- [ ] **low** `SW-OPENSSH-001` OpenSSH 9.6p1 predates mlkem768x25519-sha256 and ssh-mldsa44-ed25519
+  - Where: `/usr/bin/ssh`
+  - Observed: `OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024`
+
+  **Why:** This OpenSSH has one hybrid key exchange, sntrup761x25519-sha512@openssh.com, which the fixes in this report use. The ML-KEM hybrid became the default in OpenSSH 10.0, and the hybrid post-quantum key type ssh-mldsa44-ed25519 was enabled in 10.6. Until the package is upgraded, P-384 is the largest elliptic-curve key type commonly accepted that this machine can generate.
+
+  **Fix:** Upgrade OpenSSH to 10.6 or later when your distribution offers it.
+
+  1. See which version the installed release offers.
+     ```sh
+     apt-cache policy openssh-client openssh-server
+     ```
+
+  **Verify:**
+
+  ```sh
+  ssh -Q key | grep mldsa
+  ```
+
+  Sources: [\[18\]](https://www.openssh.org/txt/release-10.0) [\[19\]](https://www.openssh.org/txt/release-10.6)
+
+  Finding `4c822a4c2ed4`; tags software, ssh
+
+## Watch (1)
+
+Nothing to do yet. No replacement exists upstream, or the item is listed for the inventory only. Look again when the policy or the software changes.
+
+- [ ] **info** `PGP-SIG-001` OpenPGP signing key is Ed25519
+  - Where: `~/.gnupg/pubring.kbx (primary key 5F9752525C0FBCB5)`
+  - Observed: `sec ed25519/5F9752525C0FBCB5 created 2023-03-14, usage SC`
+
+  **Why:** Listed for the inventory. RFC 9980 defines composite ML-DSA signatures for OpenPGP, but the software that checks your signatures has to support them before a new key is of use. There is nothing to change today.
+
+  Sources: [\[14\]](https://www.rfc-editor.org/rfc/rfc9980.txt)
+
+  Finding `a301b2a064fd`; usage signing; tags openpgp, signing
+
+## Sources
+
+1. [RFC 9142: Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)](https://www.rfc-editor.org/rfc/rfc9142.txt). IETF, 2022-01, official.
+
+   > "The 1024-bit MODP group used by diffie-hellman-group1-sha1 is too small for the symmetric ciphers used in SSH."
+
+   Last read by the maintainers 2026-12-06.
+2. [OpenSSH: Post-Quantum Cryptography](https://www.openssh.org/pq.html). OpenSSH project, official.
+
+   > "OpenSSH supports a number of cryptographic key agreement algorithms considered to be safe against attacks from quantum computers. We recommend that all SSH connections use these algorithms."
+
+   Last read by the maintainers 2026-12-06.
+3. [Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956, version 1.0)](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF). U.S. National Security Agency, 2026-12-02, official.
+
+   > "Record which algorithms each system uses for key establishment, signatures, and certificates, particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)."
+
+   Last read by the maintainers 2026-12-06.
+4. [SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf). U.S. National Institute of Standards and Technology, 2019-03-21, official.
+
+   > "The use of SHA-1 for digital signature generation is disallowed (except where specifically allowed in NIST protocol-specific guidance) \[...\] len(n) \< 2048 Disallowed"
+
+   Last read by the maintainers 2026-12-06.
+5. [Keeping HTTPS Connections Safe in Chrome (advice to website operators)](https://blog.google/security/keeping-https-connections-safe-in-chrome/). Google, 2026-12-03, official.
+
+   > "We strongly encourage website operators to migrate their own server's keys away from ECDSA P-256, and to adopt hybrid ML-KEM key agreement (X25519MLKEM768) to ensure your website's traffic is secure from emerging attacks."
+
+   Last read by the maintainers 2026-12-06.
+6. [RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3](https://www.rfc-editor.org/rfc/rfc10024.txt). IETF, 2026-08, official.
+
+   Last read by the maintainers 2026-12-06.
+7. [Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth (WireGuard mailing list)](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html). Jason A. Donenfeld, WireGuard project, 2026-12-02, official.
+
+   > "WireGuard has a 256-bit pre-shared key option. If you have the ability to use this, and you're worried about the implications of the various advances being made, you might consider using it."
+
+   Last read by the maintainers 2026-12-06.
+8. [WireGuard: Known Limitations](https://www.wireguard.com/known-limitations/). WireGuard project, official.
+
+   > "WireGuard is not, by default, post-quantum secure. However, the pre-shared key parameter can be used to add a layer of post-quantum secrecy."
+
+   Last read by the maintainers 2026-12-06.
+9. [Keeping HTTPS Connections Safe in Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/). Google, 2026-12-03, official.
+
+   > "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1). Websites whose certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome."
+
+   Last read by the maintainers 2026-12-06.
+10. [Cryptographic Algorithm Plans and Recommendations](https://letsencrypt.org/2026/12/03/crypto-algorithms). Let's Encrypt (ISRG), 2026-12-03, official.
+
+    > "We recommend that all ACME clients requesting ECDSA certificates default to requesting 384 bit certificates. \[...\] We recommend that all ACME clients requesting RSA certificates default to requesting 3072 bit certificates."
+
+    Last read by the maintainers 2026-12-06.
+11. [RFC 9964: ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)](https://www.rfc-editor.org/rfc/rfc9964.txt). IETF, 2026-05, official.
+
+    Last read by the maintainers 2026-12-06.
+12. [openssh-portable commit 5b63da24: switch default key type generated to ECDSA NISTP384 (development branch, not yet in a release)](https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8). OpenSSH project, 2026-12-05, official.
+
+    > "upstream: switch default key type generated to ECDSA NISTP384"
+
+    Last read by the maintainers 2026-12-06.
+13. [OpenSSH: Post-Quantum Cryptography (FAQ on signature algorithms)](https://www.openssh.org/pq.html). OpenSSH project, official.
+
+    > "However, there is no risk to existing traffic in this situation (i.e. there is no analogous "store now, decrypt later"). The only urgency for signature algorithms is ensuring that all classical signature keys are retired in advance of cryptographically-relevant computers becoming a reality."
+
+    Last read by the maintainers 2026-12-06.
+14. [RFC 9980: Post-Quantum Cryptography in OpenPGP](https://www.rfc-editor.org/rfc/rfc9980.txt). IETF, 2026-06, official.
+
+    Last read by the maintainers 2026-12-06.
+15. [Immediate Actions to Push Toward Post-Quantum, action 2: Move TLS services to TLS 1.3 with approved crypto profiles](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF). U.S. National Security Agency, 2026-12-02, official.
+
+    > "Enabling PQC settings where available; otherwise configure to the strongest approved classical options. \[...\] If needing a hybrid key exchange, configure according to IETF RFC 10024 specifications. \[...\] Removing all weaker elliptic-curve and deprecated DH options (e.g., IKE groups 22-24) from cipher suite and key exchange preferences."
+
+    Last read by the maintainers 2026-12-06.
+16. [YubiKey Technical Manual: FIDO2, extensions available per firmware version](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-fido.html). Yubico, vendor.
+
+    Last read by the maintainers 2026-12-06.
+17. [YubiKey Technical Manual: Firmware Overview](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html). Yubico, vendor.
+
+    > "Once programmed, YubiKeys cannot be updated to another version."
+
+    Last read by the maintainers 2026-12-06.
+18. [OpenSSH 10.0 release notes](https://www.openssh.org/txt/release-10.0). OpenSSH project, 2025-04-09, official.
+
+    > "the hybrid post-quantum algorithm mlkem768x25519-sha256 is now used by default for key agreement."
+
+    Last read by the maintainers 2026-12-06.
+19. [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6). OpenSSH project, 2026-10-06, official.
+
+    > "enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm."
+
+    Last read by the maintainers 2026-12-06.
+
+## Scanners
+
+| Scanner | Status | Assets | Time | Network | Detail |
+|:--|:--|--:|--:|:--|:--|
+| `system` | ok | 4 | 212 ms | no |  |
+| `ssh` | partial | 8 | 96 ms | no | /etc/ssh/sshd_config.d/50-cloud-init.conf is not readable by this user; settings in that file are not included |
+| `ssh-probe` | ok | 1 | 841 ms | yes |  |
+| `tls` | ok | 3 | 1790 ms | yes |  |
+| `git` | ok | 1 | 31 ms | no |  |
+| `gpg` | ok | 2 | 148 ms | no |  |
+| `wireguard` | ok | 1 | 12 ms | no |  |
+| `code` | ok | 1 | 264 ms | no |  |
+| `server-config` | skipped | 0 | 0 ms | no | /etc/nginx is not readable by this user; run with sudo to include web server configuration |
+
+## Inventory (21 assets)
+
+### software (3)
+
+- **openssh-client** `/usr/bin/ssh`: scanner `system`, id `software:7efe8c271d5f`
+  - supported ssh-kex: `sntrup761x25519-sha512@openssh.com`, `curve25519-sha256`, `ecdh-sha2-nistp256`, `ecdh-sha2-nistp384`, `diffie-hellman-group14-sha256`
+  - supported ssh-key: `ssh-ed25519`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`, `ssh-rsa`
+  - name: `openssh-client`
+  - path: `/usr/bin/ssh`
+  - raw: `OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024`
+  - ssl_library: `OpenSSL 3.0.13`
+  - vendor_patch: `Ubuntu-3ubuntu13.20`
+  - version: `9.6p1`
+  - version_major: `9`
+  - version_minor: `6`
+- **openssl** `/usr/bin/openssl`: scanner `system`, id `software:787213716572`
+  - supported generic: `RSA`, `ECDSA`, `ED25519`, `X25519`
+  - flavor: `openssl`
+  - kem_list: `listed`
+  - name: `openssl`
+  - path: `/usr/bin/openssl`
+  - providers: `default`
+  - raw: `OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)`
+  - signature_list: `listed`
+  - ssl_library: `OpenSSL 3.0.13`
+  - tls_group_list: `unavailable`
+  - version: `3.0.13`
+  - version_major: `3`
+  - version_minor: `0`
+- **nginx** `/usr/sbin/nginx`: scanner `system`, id `software:bb050fb4e525`
+  - flavor: `nginx`
+  - name: `nginx`
+  - path: `/usr/sbin/nginx`
+  - raw: `nginx version: nginx/1.24.0 (Ubuntu)`
+  - ssl_library: `OpenSSL 3.0.13`
+  - ssl_library_built: `OpenSSL 3.0.13`
+  - version: `1.24.0`
+  - version_major: `1`
+  - version_minor: `24`
+
+### ssh-client-config (2)
+
+- **Host bastion.example.internal** `~/.ssh/config:14 (Host bastion.example.internal)`: key-exchange, scanner `ssh`, id `ssh-client-config:1024b49cc9ce`
+  - configured ssh-kex: `curve25519-sha256`, `ecdh-sha2-nistp256`
+  - effective ssh-kex: `curve25519-sha256`, `ecdh-sha2-nistp256`
+  - host: `bastion.example.internal`
+  - kex_source: `~/.ssh/config:14`
+- **Host \*** `~/.ssh/config (Host *)`: key-exchange, scanner `ssh`, id `ssh-client-config:e26c54b602fa`
+  - effective ssh-kex: `sntrup761x25519-sha512@openssh.com`, `curve25519-sha256`, `curve25519-sha256@libssh.org`, `ecdh-sha2-nistp256`, `ecdh-sha2-nistp384`
+  - host: `*`
+  - kex_source: `default`
+
+### ssh-server-config (1)
+
+- **/etc/ssh/sshd_config** `/etc/ssh/sshd_config:31`: key-exchange, scanner `ssh`, id `ssh-server-config:58ae3c9c964e`
+  - effective ssh-kex: `curve25519-sha256`, `ecdh-sha2-nistp256`, `diffie-hellman-group14-sha256`
+  - effective ssh-cipher: `chacha20-poly1305@openssh.com`, `aes256-gcm@openssh.com`, `aes128-gcm@openssh.com`
+  - kex_source: `/etc/ssh/sshd_config:31`
+  - source: `sshd -T`
+
+### ssh-user-key (1)
+
+- **\~/.ssh/id_ed25519.pub**: authentication, scanner `ssh`, id `ssh-user-key:2ad7a8abdc26`
+  - key ssh-key: `ssh-ed25519`
+  - comment: `alex@build-07`
+  - fingerprint: `SHA256:842kvKD+iKSXzot/ExMdI8llvrcked1yEZMNgRpCxRo`
+  - private_key: `present, passphrase protected`
+
+### ssh-host-key (1)
+
+- **/etc/ssh/ssh_host_ecdsa_key.pub**: authentication, scanner `ssh`, id `ssh-host-key:3c0186c4feb4`
+  - key ssh-key: `ecdsa-sha2-nistp256`
+  - fingerprint: `SHA256:DTYEJgeshE2AKl0v7dEgIP6aOE3lpXTeA+4FTJed+3s`
+
+### ssh-authorized-key (3)
+
+- **\~/.ssh/authorized_keys:3**: authentication, scanner `ssh`, id `ssh-authorized-key:7e43c8597b83`
+  - key ssh-key: `ssh-rsa` (1024 bits)
+  - comment: `backup@nas.example.internal`
+  - fingerprint: `SHA256:3rxaiHnpvZA20N430ggMqEWK0dktCDuN+yFHYWhnpUs`
+- **\~/.ssh/authorized_keys:5**: authentication, scanner `ssh`, id `ssh-authorized-key:cc8882428c2d`
+  - key ssh-key: `ecdsa-sha2-nistp256`
+  - comment: `deploy@ci.example.internal`
+  - fingerprint: `SHA256:M83eJoy5KrAJstC8CzDA3Gs2Zq3ocJ3Gh+CmAGuX684`
+- **\~/.ssh/authorized_keys:6**: authentication, scanner `ssh`, id `ssh-authorized-key:0f8dcee9bbcf`
+  - key ssh-key: `ssh-ed25519`
+  - comment: `alex@build-07`
+  - fingerprint: `SHA256:842kvKD+iKSXzot/ExMdI8llvrcked1yEZMNgRpCxRo`
+
+### ssh-endpoint (1)
+
+- **git.example.com:22**: key-exchange, scanner `ssh-probe`, id `ssh-endpoint:2cd410807a75`
+  - offered ssh-kex: `curve25519-sha256`, `ecdh-sha2-nistp256`, `diffie-hellman-group14-sha1`, `diffie-hellman-group1-sha1`
+  - offered ssh-key: `ssh-ed25519`, `rsa-sha2-512`, `ssh-rsa`
+  - address: `203.0.113.24`
+  - banner: `SSH-2.0-OpenSSH_7.4`
+
+### tls-endpoint (1)
+
+- **www.example.com:443**: key-exchange, scanner `tls`, id `tls-endpoint:1e0ed8e6d39d`
+  - negotiated tls-version: `TLS 1.3`
+  - negotiated tls-group: `X25519`
+  - negotiated tls-cipher: `TLS_AES_128_GCM_SHA256`
+  - negotiated tls-sig: `ecdsa_secp256r1_sha256`
+  - supported tls-group: `secp256r1`, `secp384r1`
+  - rejected tls-group: `X25519MLKEM768`
+  - address: `203.0.113.10`
+  - alpn: `h2`
+  - server_name: `www.example.com`
+
+### certificate (2)
+
+- **www.example.com** `www.example.com:443 (leaf)`: authentication, scanner `tls`, id `certificate:2b1e25ad33a6`
+  - key x509-key: `ECDSA-P256`
+  - signature x509-sig: `ECDSA-SHA256`
+  - days_left: `41`
+  - is_ca: `false`
+  - issuer: `CN=Example Trust E7,O=Example Trust Services,C=US`
+  - key_oid: `1.2.840.10045.2.1`
+  - not_after: `2027-01-17T08:11:41Z`
+  - not_before: `2026-10-19T08:11:42Z`
+  - san_count: `2`
+  - self_signed: `false`
+  - serial: `83b62c65fbc2d63891924367fc24d50c`
+  - sha256: `64c01cbb110c7d83757f14021f83d7b19bb74f0c370c51f87cb39ea307572b7d`
+  - sig_by: `ECDSA-P256`
+  - sig_oid: `1.2.840.10045.4.3.2`
+  - spki_sha256: `0b42219cc70861178ca96fc643d65067778a63bfd856d2aa0a285f2a319bdd3e`
+  - subject: `CN=www.example.com`
+- **Example Trust E7** `www.example.com:443 (intermediate 1)`: signing, scanner `tls`, id `certificate:a253000f0edc`
+  - key x509-key: `ECDSA-P256`
+  - signature x509-sig: `ECDSA-SHA384`
+  - days_left: `96`
+  - is_ca: `true`
+  - issuer: `CN=Example Trust Root X2,O=Example Trust Services,C=US`
+  - key_oid: `1.2.840.10045.2.1`
+  - not_after: `2027-03-12T23:59:59Z`
+  - not_before: `2024-03-13T00:00:00Z`
+  - self_signed: `false`
+  - serial: `5dcff1f111e368b0237311b54fa93a6b`
+  - sha256: `2a475d24de587b953a0a6628f38ecfab0b80549fee18a10eae999e18ed929d19`
+  - sig_by: `ECDSA-P384`
+  - sig_oid: `1.2.840.10045.4.3.3`
+  - spki_sha256: `ece2f6e95f4067213b2d8893390dd1f42bd9613d1f5a05b4da576b4452abf316`
+  - subject: `CN=Example Trust E7,O=Example Trust Services,C=US`
+
+### git-signing (1)
+
+- **git signing (global)** `~/.gitconfig (global)`: signing, scanner `git`, id `git-signing:40714ec713bf`
+  - key ssh-key: `ssh-ed25519`
+  - commit_gpgsign: `true`
+  - format: `ssh`
+  - scope: `global`
+  - signing_key: `~/.ssh/id_ed25519.pub`
+  - tag_gpgsign: `true`
+
+### pgp-key (2)
+
+- **Alex Example \<alex@example.com\>** `~/.gnupg/pubring.kbx (primary key 5F9752525C0FBCB5)`: signing, scanner `gpg`, id `pgp-key:645948fa6575`
+  - key pgp-key: `eddsa-ed25519`
+  - algo_id: `22`
+  - capabilities: `sc`
+  - created: `2023-03-14T10:02:11Z`
+  - curve: `ed25519`
+  - fingerprint: `C6767D68B73B354AED6E08315F9752525C0FBCB5`
+  - keyid: `5F9752525C0FBCB5`
+  - role: `primary`
+  - secret: `present`
+  - uid: `Alex Example <alex@example.com>`
+- **Alex Example \<alex@example.com\> (encryption subkey)** `~/.gnupg/pubring.kbx (subkey AFE6A474D901542D)`: encryption, scanner `gpg`, id `pgp-key:091c9ec41c26`
+  - key pgp-key: `ecdh-cv25519`
+  - algo_id: `18`
+  - capabilities: `e`
+  - created: `2023-03-14T10:02:11Z`
+  - curve: `cv25519`
+  - fingerprint: `D9B56D07F93F6912CAF3D49EAFE6A474D901542D`
+  - keyid: `AFE6A474D901542D`
+  - primary_fingerprint: `C6767D68B73B354AED6E08315F9752525C0FBCB5`
+  - primary_keyid: `5F9752525C0FBCB5`
+  - role: `subkey`
+  - secret: `present`
+
+### wireguard-peer (1)
+
+- **wg0 peer VlxQQ5tw** `/etc/wireguard/wg0.conf:9 (peer 1)`: key-exchange, scanner `wireguard`, id `wireguard-peer:23ca21694180`
+  - effective wireguard: `noise-ik`
+  - allowed_ips: `10.44.0.0/24, 2001:db8:44::/64`
+  - endpoint: `vpn.example.com:51820`
+  - interface: `wg0`
+  - preshared_key: `absent`
+  - public_key: `VlxQQ5tw6BdhaOfXkr5Zgqwpy8BGrtIWPgXgLs4VfSY=`
+
+### code-reference (1)
+
+- **services/api/internal/auth/token.go:42**: signing, scanner `code`, id `code-reference:860d8d573eda`
+  - referenced jose: `ES256`
+  - language: `go`
+  - match: `jwt.SigningMethodES256`
+
+### hardware-key (1)
+
+- **YubiKey 5 NFC** `reported by ykman info`: authentication, scanner `system`, id `hardware-key:566806329641`
+  - applications: `Yubico OTP, FIDO U2F, FIDO2, OATH, PIV, OpenPGP`
+  - firmware: `5.4.3`
+  - firmware_major: `5`
+  - firmware_minor: `4`
+  - form_factor: `Keychain (USB-A)`
+  - interfaces: `OTP, FIDO, CCID`
+  - model: `YubiKey 5 NFC`
+  - nfc: `enabled`
+  - source: `ykman info`
+  - vendor: `Yubico`
+
+## Next steps
+
+What a rule checks, why it matters and the sources behind it (works for any rule ID above):
+
+```sh
+kexdoctor explain SSH-KEX-003
+```
+
+Preview the 1 change kexdoctor can apply itself. A dry run changes nothing:
+
+```sh
+kexdoctor fix --dry-run
+```

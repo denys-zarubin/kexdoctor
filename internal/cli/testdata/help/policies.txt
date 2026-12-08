@@ -1,0 +1,35 @@
+kexdoctor policies: List the policies, or every classification rule of one.
+
+Usage:
+  kexdoctor policies [ID] [--json]
+
+A policy is the guidance a scan is judged by. It is a list of classification
+rules: algorithms that match, in a given use, get a status (good, acceptable,
+phase-out, replace, legacy), and every rule names the published sources it
+rests on. The policies are data files inside the program. Nothing is
+downloaded.
+
+With an ID, prints every rule of that policy in the order they are tried. The
+first rule that matches decides. Floor rules hold long-standing minimums and
+are tried before all others.
+
+Flags:
+      --json              Print JSON (schema kexdoctor.policies/v1 for the
+                          list, kexdoctor.policy/v1 for one policy).
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor policies
+      List the policies.
+  kexdoctor policies nsa-2026-12
+      Every rule of one policy, with reasons and sources.
+  kexdoctor policies baseline --json
+      The same for other programs.

@@ -1,0 +1,4 @@
+YubiKey 5C NFC (5.7.1) [OTP+FIDO+CCID] Serial: 12345678
+YubiKey 5C NFC (5.7.1) [OTP+FIDO+CCID] Serial: 23456789
+Security Key NFC (5.4.3) [FIDO]
+YubiKey 4 [OTP+FIDO+CCID] <access denied>

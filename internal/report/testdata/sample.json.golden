@@ -1,0 +1,1735 @@
+{
+  "schema": "kexdoctor.report/v1",
+  "tool": {
+    "name": "kexdoctor",
+    "version": "0.1.0"
+  },
+  "started": "2026-12-06T09:14:07Z",
+  "finished": "2026-12-06T09:14:10.412Z",
+  "host": {
+    "os": "linux",
+    "arch": "amd64",
+    "hostname": "build-07.example.internal"
+  },
+  "policy": {
+    "id": "baseline",
+    "title": "Baseline: what the vendors of your software now do",
+    "updated": "2026-12-06",
+    "description": "Post-quantum key exchange now; authentication and signing keys on 256-bit elliptic curves replaced on a schedule; certificate chains checked against the browser dates. This is the default."
+  },
+  "scanners": [
+    {
+      "name": "system",
+      "status": "ok",
+      "assets": 4,
+      "millis": 212,
+      "network": false
+    },
+    {
+      "name": "ssh",
+      "status": "partial",
+      "detail": "/etc/ssh/sshd_config.d/50-cloud-init.conf is not readable by this user; settings in that file are not included",
+      "assets": 8,
+      "millis": 96,
+      "network": false
+    },
+    {
+      "name": "ssh-probe",
+      "status": "ok",
+      "assets": 1,
+      "millis": 841,
+      "network": true
+    },
+    {
+      "name": "tls",
+      "status": "ok",
+      "assets": 3,
+      "millis": 1790,
+      "network": true
+    },
+    {
+      "name": "git",
+      "status": "ok",
+      "assets": 1,
+      "millis": 31,
+      "network": false
+    },
+    {
+      "name": "gpg",
+      "status": "ok",
+      "assets": 2,
+      "millis": 148,
+      "network": false
+    },
+    {
+      "name": "wireguard",
+      "status": "ok",
+      "assets": 1,
+      "millis": 12,
+      "network": false
+    },
+    {
+      "name": "code",
+      "status": "ok",
+      "assets": 1,
+      "millis": 264,
+      "network": false
+    },
+    {
+      "name": "server-config",
+      "status": "skipped",
+      "detail": "/etc/nginx is not readable by this user; run with sudo to include web server configuration",
+      "assets": 0,
+      "millis": 0,
+      "network": false
+    }
+  ],
+  "summary": {
+    "assets": 21,
+    "findings": 18,
+    "by_wave": {
+      "next": 7,
+      "now": 6,
+      "plan": 4,
+      "watch": 1
+    },
+    "by_severity": {
+      "critical": 1,
+      "high": 4,
+      "info": 1,
+      "low": 8,
+      "medium": 4
+    }
+  },
+  "findings": [
+    {
+      "id": "f5148bd87490",
+      "rule_id": "SSH-KEX-003",
+      "title": "git.example.com:22 still offers diffie-hellman-group1-sha1",
+      "severity": "critical",
+      "wave": "now",
+      "usage": "key-exchange",
+      "asset_ids": [
+        "ssh-endpoint:2cd410807a75"
+      ],
+      "location": {
+        "host": "git.example.com:22"
+      },
+      "evidence": [
+        "server offers: curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1",
+        "server banner: SSH-2.0-OpenSSH_7.4"
+      ],
+      "why": "diffie-hellman-group1-sha1 is a 1024-bit group with SHA-1, which RFC 9142 says should not be implemented. The server also offers no post-quantum key exchange, so sessions with it can be recorded now and decrypted later.",
+      "fix": {
+        "summary": "Upgrade the SSH server, or ask whoever runs it to. Nothing on this machine changes what the server offers.",
+        "steps": [
+          {
+            "text": "Until then, see which algorithm your client agrees on with it.",
+            "command": "ssh -v git.example.com exit 2>&1 | grep 'kex: algorithm'"
+          }
+        ]
+      },
+      "sources": [
+        "rfc-9142",
+        "openssh-pq"
+      ],
+      "tags": [
+        "ssh",
+        "remote",
+        "key-exchange"
+      ]
+    },
+    {
+      "id": "818f1b0024bb",
+      "rule_id": "SSH-KEX-001",
+      "title": "KexAlgorithms for bastion.example.internal leaves out post-quantum key exchange",
+      "severity": "high",
+      "wave": "now",
+      "usage": "key-exchange",
+      "asset_ids": [
+        "ssh-client-config:1024b49cc9ce"
+      ],
+      "location": {
+        "path": "~/.ssh/config",
+        "line": 14,
+        "detail": "Host bastion.example.internal"
+      },
+      "evidence": [
+        "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256"
+      ],
+      "why": "This line replaces OpenSSH's default list, which starts with a hybrid post-quantum algorithm. Sessions with this host are agreed with X25519 or P-256 alone, so a recording made today could be decrypted if those curves are solved later.",
+      "fix": {
+        "summary": "Put a hybrid post-quantum algorithm first in the list, or delete the line to get the default order.",
+        "steps": [
+          {
+            "text": "See which hybrid algorithms this ssh knows. OpenSSH 9.6 prints sntrup761x25519-sha512@openssh.com; 9.9 and later also print mlkem768x25519-sha256.",
+            "command": "ssh -Q kex | grep -E 'mlkem|sntrup'"
+          },
+          {
+            "text": "Replace the line under Host bastion.example.internal.",
+            "file": "~/.ssh/config",
+            "patch": "KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,ecdh-sha2-nistp256"
+          }
+        ],
+        "breaks": [
+          "A name this ssh does not know makes it refuse every connection, to any host. List only algorithms that step 1 printed."
+        ],
+        "verify": "ssh -G bastion.example.internal | grep -i '^kexalgorithms'",
+        "auto": true
+      },
+      "sources": [
+        "openssh-pq",
+        "nsa-csa-2026-12"
+      ],
+      "tags": [
+        "ssh",
+        "client",
+        "key-exchange"
+      ]
+    },
+    {
+      "id": "78ba18046f27",
+      "rule_id": "SSH-KEX-002",
+      "title": "sshd accepts only key exchange without a post-quantum part",
+      "severity": "high",
+      "wave": "now",
+      "usage": "key-exchange",
+      "asset_ids": [
+        "ssh-server-config:58ae3c9c964e"
+      ],
+      "location": {
+        "path": "/etc/ssh/sshd_config",
+        "line": 31
+      },
+      "evidence": [
+        "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group14-sha256"
+      ],
+      "why": "Every SSH session into this machine is agreed with X25519, P-256 or 2048-bit Diffie-Hellman. Clients that could do a hybrid post-quantum exchange are not offered one.",
+      "fix": {
+        "summary": "Add a hybrid post-quantum algorithm to sshd's list and reload sshd.",
+        "steps": [
+          {
+            "text": "Change line 31.",
+            "file": "/etc/ssh/sshd_config",
+            "patch": "KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,ecdh-sha2-nistp256"
+          },
+          {
+            "text": "Check the file, then reload. Keep your current session open until a new login works.",
+            "command": "sudo sshd -t && sudo systemctl reload ssh"
+          }
+        ],
+        "verify": "sudo sshd -T | grep -i '^kexalgorithms'"
+      },
+      "sources": [
+        "openssh-pq",
+        "nsa-csa-2026-12"
+      ],
+      "tags": [
+        "ssh",
+        "server",
+        "key-exchange"
+      ]
+    },
+    {
+      "id": "36e2a35b5165",
+      "rule_id": "SSH-KEY-001",
+      "title": "A 1024-bit RSA key can log in to this account",
+      "severity": "high",
+      "wave": "now",
+      "usage": "authentication",
+      "asset_ids": [
+        "ssh-authorized-key:7e43c8597b83"
+      ],
+      "location": {
+        "path": "~/.ssh/authorized_keys",
+        "line": 3
+      },
+      "evidence": [
+        "ssh-rsa 1024 bits SHA256:3rxaiHnpvZA20N430ggMqEWK0dktCDuN+yFHYWhnpUs backup@nas.example.internal"
+      ],
+      "why": "NIST has disallowed RSA keys under 2048 bits for signatures since SP 800-131A Rev. 2 (2019). This is not about the current guidance: the key was already below the minimum.",
+      "fix": {
+        "summary": "Replace the key with a current one, then remove this line.",
+        "steps": [
+          {
+            "text": "On the machine that owns the key (the comment says backup@nas.example.internal), generate a replacement.",
+            "command": "ssh-keygen -t ecdsa -b 384 -f ~/.ssh/id_ecdsa_p384"
+          },
+          {
+            "text": "Add the new public key to ~/.ssh/authorized_keys here, confirm that the other machine can log in with it, then delete line 3."
+          }
+        ],
+        "breaks": [
+          "Whatever still logs in with the old key stops working once line 3 is gone."
+        ],
+        "verify": "ssh-keygen -l -f ~/.ssh/authorized_keys"
+      },
+      "sources": [
+        "nist-sp-800-131a"
+      ],
+      "tags": [
+        "ssh",
+        "authorized-keys",
+        "legacy"
+      ]
+    },
+    {
+      "id": "69f0d8bb71c7",
+      "rule_id": "TLS-KEX-001",
+      "title": "www.example.com:443 does not accept a hybrid post-quantum key share",
+      "severity": "high",
+      "wave": "now",
+      "usage": "key-exchange",
+      "asset_ids": [
+        "tls-endpoint:1e0ed8e6d39d"
+      ],
+      "location": {
+        "host": "www.example.com:443"
+      },
+      "evidence": [
+        "negotiated: TLS 1.3, X25519, TLS_AES_128_GCM_SHA256",
+        "offered X25519MLKEM768 first; the server chose X25519"
+      ],
+      "why": "Browsers and current TLS libraries offer X25519MLKEM768 first. This server picks X25519, so session keys rest on a 256-bit curve alone and recorded traffic could be decrypted later.",
+      "fix": {
+        "summary": "Enable X25519MLKEM768 on the server and list it first.",
+        "steps": [
+          {
+            "text": "The group needs OpenSSL 3.5 or later on the server; see the OpenSSL finding in this report. This prints nothing while the library is too old.",
+            "command": "openssl list -tls-groups | grep -i mlkem"
+          },
+          {
+            "text": "Set the groups in the server block.",
+            "file": "/etc/nginx/sites-enabled/www.conf",
+            "patch": "ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;"
+          },
+          {
+            "text": "Test the configuration and reload.",
+            "command": "sudo nginx -t && sudo systemctl reload nginx"
+          }
+        ],
+        "breaks": [
+          "nginx does not start with a group its TLS library does not know. `nginx -t` in step 3 reports that before anything is reloaded."
+        ],
+        "verify": "openssl s_client -connect www.example.com:443 -groups X25519MLKEM768:X25519 </dev/null 2>&1 | grep 'Negotiated TLS1.3 group'"
+      },
+      "sources": [
+        "chrome-2026-12-operators",
+        "rfc-10024"
+      ],
+      "tags": [
+        "tls",
+        "key-exchange"
+      ]
+    },
+    {
+      "id": "f974d22e1269",
+      "rule_id": "WG-PSK-001",
+      "title": "WireGuard peer on wg0 has no preshared key",
+      "severity": "medium",
+      "wave": "now",
+      "usage": "key-exchange",
+      "asset_ids": [
+        "wireguard-peer:23ca21694180"
+      ],
+      "location": {
+        "path": "/etc/wireguard/wg0.conf",
+        "line": 9,
+        "detail": "peer 1"
+      },
+      "evidence": [
+        "[Peer] with Endpoint = vpn.example.com:51820 and no PresharedKey"
+      ],
+      "why": "WireGuard's handshake uses Curve25519 and has no post-quantum mode. Its author points to the optional 256-bit preshared key as the way to keep tunnel traffic from being decrypted later.",
+      "fix": {
+        "summary": "Generate a preshared key and configure it on both ends of this peer.",
+        "steps": [
+          {
+            "text": "Generate the key into a file only root can read. Carry it to the other end over a channel you trust.",
+            "command": "(umask 077 && wg genpsk | sudo tee /etc/wireguard/wg0-peer1.psk >/dev/null)"
+          },
+          {
+            "text": "Add the key to the [Peer] section on both ends.",
+            "file": "/etc/wireguard/wg0.conf",
+            "patch": "PresharedKey = <contents of wg0-peer1.psk>"
+          },
+          {
+            "text": "Restart the interface on both ends.",
+            "command": "sudo wg-quick down wg0 && sudo wg-quick up wg0"
+          }
+        ],
+        "breaks": [
+          "The tunnel stays down from the moment one end has the key until the other end has it too."
+        ],
+        "verify": "sudo wg show wg0 preshared-keys | grep -c '(none)'"
+      },
+      "sources": [
+        "wireguard-2026-12",
+        "wireguard-limitations"
+      ],
+      "tags": [
+        "wireguard",
+        "key-exchange"
+      ]
+    },
+    {
+      "id": "c21b450a7941",
+      "rule_id": "TLS-CERT-002",
+      "title": "The certificate chain of www.example.com includes a CA key on P-256",
+      "severity": "medium",
+      "wave": "next",
+      "usage": "signing",
+      "asset_ids": [
+        "certificate:a253000f0edc",
+        "certificate:2b1e25ad33a6"
+      ],
+      "location": {
+        "host": "www.example.com:443",
+        "detail": "intermediate 1"
+      },
+      "evidence": [
+        "subject: CN=Example Trust E7,O=Example Trust Services,C=US",
+        "key: ECDSA P-256, CA certificate, valid until 2027-03-12"
+      ],
+      "why": "Chrome intends to stop trusting CA keys on ECDSA P-256 on March 15, 2027. From that date, visitors using Chrome get a full-page warning for this site unless the chain has been replaced.",
+      "fix": {
+        "summary": "Get a certificate that chains only to CA keys other than P-256, and deploy it before 2027-03-15.",
+        "steps": [
+          {
+            "text": "Ask your CA which chain to request. With Let's Encrypt and certbot, request a 384-bit ECDSA certificate, which is issued from a P-384 intermediate.",
+            "command": "sudo certbot renew --cert-name www.example.com --key-type ecdsa --elliptic-curve secp384r1 --force-renewal"
+          },
+          {
+            "text": "Reload the web server so it serves the new chain.",
+            "command": "sudo systemctl reload nginx"
+          }
+        ],
+        "breaks": [
+          "Clients that pin the current intermediate or the current leaf key stop connecting.",
+          "Very old clients without P-384 support cannot verify the new chain."
+        ],
+        "verify": "openssl s_client -connect www.example.com:443 -showcerts </dev/null 2>/dev/null | grep -E ' s:|a:PKEY'"
+      },
+      "sources": [
+        "chrome-2026-12",
+        "letsencrypt-2026-12"
+      ],
+      "tags": [
+        "tls",
+        "certificate",
+        "deadline-2027-03-15"
+      ]
+    },
+    {
+      "id": "f96505192253",
+      "rule_id": "CODE-JOSE-001",
+      "title": "Source code signs tokens with ES256 (ECDSA on P-256)",
+      "severity": "low",
+      "wave": "next",
+      "usage": "signing",
+      "asset_ids": [
+        "code-reference:860d8d573eda"
+      ],
+      "location": {
+        "path": "services/api/internal/auth/token.go",
+        "line": 42
+      },
+      "evidence": [
+        "jwt.SigningMethodES256"
+      ],
+      "why": "ES256 is ECDSA on P-256, which the NSA advisory lists among the algorithms to find and replace. JOSE has had ML-DSA identifiers since RFC 9964. Access tokens are short-lived, so this follows the schedule for signing keys; every verifier has to accept the new algorithm before any signer switches.",
+      "fix": {
+        "summary": "Plan a move to ES384 now, or to ML-DSA-65 once every verifier supports it.",
+        "steps": [
+          {
+            "text": "List every service that verifies these tokens and the JWT library each one uses."
+          },
+          {
+            "text": "Add the new algorithm to the verifiers' allow-lists, deploy that, then change the signer."
+          }
+        ],
+        "breaks": [
+          "A verifier that has not been updated rejects tokens signed with the new algorithm."
+        ]
+      },
+      "sources": [
+        "nsa-csa-2026-12",
+        "rfc-9964"
+      ],
+      "tags": [
+        "code",
+        "jose",
+        "signing"
+      ]
+    },
+    {
+      "id": "aab968eaed3d",
+      "rule_id": "GIT-SIGN-001",
+      "title": "Git signs commits and tags with an Ed25519 SSH key",
+      "severity": "low",
+      "wave": "next",
+      "usage": "signing",
+      "asset_ids": [
+        "git-signing:40714ec713bf",
+        "ssh-user-key:2ad7a8abdc26"
+      ],
+      "location": {
+        "path": "~/.gitconfig",
+        "detail": "global"
+      },
+      "evidence": [
+        "gpg.format = ssh",
+        "user.signingkey = ~/.ssh/id_ed25519.pub",
+        "commit.gpgsign = true"
+      ],
+      "why": "Signatures on commits and tags are checked for as long as the history exists, so a signing key deserves attention before a login key of the same type. The NSA advisory lists EdDSA among the algorithms to find and replace.",
+      "fix": {
+        "summary": "Sign with the P-384 key from the login key finding, and register it where signatures are verified.",
+        "steps": [
+          {
+            "text": "Point Git at the new public key.",
+            "command": "git config --global user.signingkey ~/.ssh/id_ecdsa_p384.pub"
+          },
+          {
+            "text": "Add the new key as a signing key at your Git host, and to the allowed signers file if your team keeps one."
+          }
+        ],
+        "breaks": [
+          "Old commits verify only while the old key stays registered as a signing key. Leave it registered."
+        ],
+        "verify": "git log --show-signature -1"
+      },
+      "sources": [
+        "nsa-csa-2026-12",
+        "openssh-master-keygen"
+      ],
+      "tags": [
+        "git",
+        "signing"
+      ]
+    },
+    {
+      "id": "8215cf900b3f",
+      "rule_id": "SSH-HOSTKEY-001",
+      "title": "sshd's ECDSA host key is on P-256",
+      "severity": "low",
+      "wave": "next",
+      "usage": "authentication",
+      "asset_ids": [
+        "ssh-host-key:3c0186c4feb4"
+      ],
+      "location": {
+        "path": "/etc/ssh/ssh_host_ecdsa_key.pub"
+      },
+      "evidence": [
+        "ecdsa-sha2-nistp256 SHA256:DTYEJgeshE2AKl0v7dEgIP6aOE3lpXTeA+4FTJed+3s"
+      ],
+      "why": "Clients check this machine's identity with its host key. The NSA advisory lists elliptic curves other than P-384 and P-521 among the algorithms to find and replace. A host key only authenticates, so it can be rotated on a schedule.",
+      "fix": {
+        "summary": "Add a P-384 host key next to the existing ones, let clients learn it, then remove the P-256 key.",
+        "steps": [
+          {
+            "text": "Generate the key.",
+            "command": "sudo ssh-keygen -t ecdsa -b 384 -N '' -f /etc/ssh/ssh_host_ecdsa384_key"
+          },
+          {
+            "text": "List every host key sshd should offer. Once one HostKey line exists, the defaults no longer apply.",
+            "file": "/etc/ssh/sshd_config",
+            "patch": "HostKey /etc/ssh/ssh_host_ecdsa384_key\nHostKey /etc/ssh/ssh_host_ecdsa_key\nHostKey /etc/ssh/ssh_host_ed25519_key"
+          },
+          {
+            "text": "Check the file and reload. OpenSSH clients with UpdateHostKeys enabled record the new key at their next login.",
+            "command": "sudo sshd -t && sudo systemctl reload ssh"
+          }
+        ],
+        "breaks": [
+          "Clients that have not learned the new key get a host key warning once the P-256 key is removed."
+        ],
+        "verify": "sudo sshd -T | grep -i '^hostkey '"
+      },
+      "sources": [
+        "nsa-csa-2026-12",
+        "openssh-pq-signatures"
+      ],
+      "tags": [
+        "ssh",
+        "server",
+        "host-key"
+      ]
+    },
+    {
+      "id": "3b75d028a23d",
+      "rule_id": "SSH-KEY-002",
+      "title": "Login key ~/.ssh/id_ed25519 is on a 256-bit curve",
+      "severity": "low",
+      "wave": "next",
+      "usage": "authentication",
+      "asset_ids": [
+        "ssh-user-key:2ad7a8abdc26"
+      ],
+      "location": {
+        "path": "~/.ssh/id_ed25519.pub"
+      },
+      "evidence": [
+        "ssh-ed25519 SHA256:842kvKD+iKSXzot/ExMdI8llvrcked1yEZMNgRpCxRo alex@build-07"
+      ],
+      "why": "The NSA advisory lists EdDSA and elliptic curves other than P-384 and P-521 among the algorithms to find and replace, and OpenSSH's development branch now generates ECDSA P-384 keys by default. No official source has reported an attack on these curves, and a login key cannot be attacked from recorded traffic, so this can follow a schedule.",
+      "fix": {
+        "summary": "Generate a P-384 key, add it everywhere the old one is accepted, then retire the old one.",
+        "steps": [
+          {
+            "text": "Generate the new key. This OpenSSH cannot make ssh-mldsa44-ed25519 keys yet; see the OpenSSH finding.",
+            "command": "ssh-keygen -t ecdsa -b 384 -f ~/.ssh/id_ecdsa_p384"
+          },
+          {
+            "text": "Add ~/.ssh/id_ecdsa_p384.pub to every server and service that has the old key, and test a login with only the new key.",
+            "command": "ssh -i ~/.ssh/id_ecdsa_p384 -o IdentitiesOnly=yes bastion.example.internal true"
+          },
+          {
+            "text": "Remove the old public key from those places, then move the old key pair out of ~/.ssh."
+          }
+        ],
+        "breaks": [
+          "Some services accept only Ed25519 and RSA keys. Keep the old key for those and write down which they are."
+        ],
+        "verify": "ssh-keygen -l -f ~/.ssh/id_ecdsa_p384.pub"
+      },
+      "sources": [
+        "nsa-csa-2026-12",
+        "openssh-master-keygen",
+        "openssh-pq-signatures"
+      ],
+      "tags": [
+        "ssh",
+        "user-key"
+      ]
+    },
+    {
+      "id": "b8c8df477249",
+      "rule_id": "SSH-KEY-003",
+      "title": "A key on a 256-bit curve can log in to this account",
+      "severity": "low",
+      "wave": "next",
+      "usage": "authentication",
+      "asset_ids": [
+        "ssh-authorized-key:cc8882428c2d"
+      ],
+      "location": {
+        "path": "~/.ssh/authorized_keys",
+        "line": 5
+      },
+      "evidence": [
+        "ecdsa-sha2-nistp256 SHA256:M83eJoy5KrAJstC8CzDA3Gs2Zq3ocJ3Gh+CmAGuX684 deploy@ci.example.internal"
+      ],
+      "why": "The NSA advisory lists EdDSA and elliptic curves other than P-384 and P-521 among the algorithms to find and replace, and OpenSSH's development branch now generates ECDSA P-384 keys by default. No official source has reported an attack on these curves, and a login key cannot be attacked from recorded traffic, so this can follow a schedule.",
+      "fix": {
+        "summary": "Ask the key's owner for a P-384 replacement, add it, then remove this line.",
+        "verify": "ssh-keygen -l -f ~/.ssh/authorized_keys"
+      },
+      "sources": [
+        "nsa-csa-2026-12",
+        "openssh-master-keygen"
+      ],
+      "tags": [
+        "ssh",
+        "authorized-keys"
+      ]
+    },
+    {
+      "id": "28a1ba7de060",
+      "rule_id": "SSH-KEY-003",
+      "title": "A key on a 256-bit curve can log in to this account",
+      "severity": "low",
+      "wave": "next",
+      "usage": "authentication",
+      "asset_ids": [
+        "ssh-authorized-key:0f8dcee9bbcf"
+      ],
+      "location": {
+        "path": "~/.ssh/authorized_keys",
+        "line": 6
+      },
+      "evidence": [
+        "ssh-ed25519 SHA256:842kvKD+iKSXzot/ExMdI8llvrcked1yEZMNgRpCxRo alex@build-07"
+      ],
+      "why": "The NSA advisory lists EdDSA and elliptic curves other than P-384 and P-521 among the algorithms to find and replace, and OpenSSH's development branch now generates ECDSA P-384 keys by default. No official source has reported an attack on these curves, and a login key cannot be attacked from recorded traffic, so this can follow a schedule.",
+      "fix": {
+        "summary": "Ask the key's owner for a P-384 replacement, add it, then remove this line.",
+        "verify": "ssh-keygen -l -f ~/.ssh/authorized_keys"
+      },
+      "sources": [
+        "nsa-csa-2026-12",
+        "openssh-master-keygen"
+      ],
+      "tags": [
+        "ssh",
+        "authorized-keys"
+      ]
+    },
+    {
+      "id": "c9cfddb1ce4e",
+      "rule_id": "PGP-ENC-001",
+      "title": "OpenPGP encryption subkey uses Curve25519",
+      "severity": "medium",
+      "wave": "plan",
+      "usage": "encryption",
+      "asset_ids": [
+        "pgp-key:091c9ec41c26"
+      ],
+      "location": {
+        "path": "~/.gnupg/pubring.kbx",
+        "detail": "subkey AFE6A474D901542D"
+      },
+      "evidence": [
+        "ssb cv25519/AFE6A474D901542D created 2023-03-14, usage E"
+      ],
+      "why": "Mail and files encrypted to this subkey can be kept and decrypted later if Curve25519 is solved, the same exposure as a recorded key exchange. Post-quantum OpenPGP exists in two formats that do not read each other: RFC 9980, and the LibrePGP format that GnuPG 2.5 generates. A new key only helps once the people who write to you can encrypt to it.",
+      "fix": {
+        "summary": "Find out which format your correspondents can use, then issue a new encryption key and publish it.",
+        "steps": [
+          {
+            "text": "Check the installed version. Post-quantum keys need GnuPG 2.5 or later.",
+            "command": "gpg --version | head -n 1"
+          },
+          {
+            "text": "Ask the people who encrypt to you which OpenPGP software and version they use before generating anything."
+          }
+        ],
+        "breaks": [
+          "Senders whose software does not know the new key format cannot encrypt to it. Keep the Curve25519 subkey valid until they have moved."
+        ]
+      },
+      "sources": [
+        "rfc-9980"
+      ],
+      "tags": [
+        "openpgp",
+        "encryption"
+      ]
+    },
+    {
+      "id": "ba69e4e4283e",
+      "rule_id": "SW-OPENSSL-001",
+      "title": "OpenSSL 3.0.13 cannot offer X25519MLKEM768",
+      "severity": "medium",
+      "wave": "plan",
+      "asset_ids": [
+        "software:787213716572",
+        "software:bb050fb4e525"
+      ],
+      "location": {
+        "path": "/usr/bin/openssl"
+      },
+      "evidence": [
+        "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+        "nginx 1.24.0 runs with OpenSSL 3.0.13"
+      ],
+      "why": "ML-KEM and the hybrid TLS groups arrived in OpenSSL 3.5. Programs on this machine that use the system library, nginx among them, cannot agree on a post-quantum key share until it is upgraded, whatever their configuration says.",
+      "fix": {
+        "summary": "Move to a release of the operating system that ships OpenSSL 3.5 or later.",
+        "steps": [
+          {
+            "text": "See which version the installed release offers.",
+            "command": "apt-cache policy openssl"
+          },
+          {
+            "text": "Schedule the release upgrade, then apply the nginx change from the TLS finding."
+          }
+        ],
+        "breaks": [
+          "A release upgrade changes much more than OpenSSL. Test it like any other."
+        ],
+        "verify": "openssl list -tls-groups | grep -i mlkem"
+      },
+      "sources": [
+        "rfc-10024",
+        "nsa-csa-2026-12-tls"
+      ],
+      "tags": [
+        "software",
+        "tls"
+      ]
+    },
+    {
+      "id": "e07d185cb859",
+      "rule_id": "HW-KEY-001",
+      "title": "YubiKey 5 NFC with firmware 5.4.3 cannot hold a P-384 FIDO2 credential",
+      "severity": "low",
+      "wave": "plan",
+      "usage": "authentication",
+      "asset_ids": [
+        "hardware-key:566806329641"
+      ],
+      "location": {
+        "detail": "reported by ykman info"
+      },
+      "evidence": [
+        "YubiKey 5 NFC, firmware 5.4.3"
+      ],
+      "why": "FIDO2 credentials on this firmware are P-256 or Ed25519. P-384 credentials need firmware 5.6 or later, and YubiKey firmware cannot be updated. The key still does what it was bought for: the private keys cannot be copied off it.",
+      "fix": {
+        "summary": "Keep using the key. Put a replacement with newer firmware in the plan for your next hardware purchase.",
+        "steps": [
+          {
+            "text": "Record the device and its firmware version in the migration plan, with an owner."
+          }
+        ]
+      },
+      "sources": [
+        "yubico-fido",
+        "yubico-firmware"
+      ],
+      "tags": [
+        "hardware",
+        "fido2"
+      ]
+    },
+    {
+      "id": "4c822a4c2ed4",
+      "rule_id": "SW-OPENSSH-001",
+      "title": "OpenSSH 9.6p1 predates mlkem768x25519-sha256 and ssh-mldsa44-ed25519",
+      "severity": "low",
+      "wave": "plan",
+      "asset_ids": [
+        "software:7efe8c271d5f"
+      ],
+      "location": {
+        "path": "/usr/bin/ssh"
+      },
+      "evidence": [
+        "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024"
+      ],
+      "why": "This OpenSSH has one hybrid key exchange, sntrup761x25519-sha512@openssh.com, which the fixes in this report use. The ML-KEM hybrid became the default in OpenSSH 10.0, and the hybrid post-quantum key type ssh-mldsa44-ed25519 was enabled in 10.6. Until the package is upgraded, P-384 is the largest elliptic-curve key type commonly accepted that this machine can generate.",
+      "fix": {
+        "summary": "Upgrade OpenSSH to 10.6 or later when your distribution offers it.",
+        "steps": [
+          {
+            "text": "See which version the installed release offers.",
+            "command": "apt-cache policy openssh-client openssh-server"
+          }
+        ],
+        "verify": "ssh -Q key | grep mldsa"
+      },
+      "sources": [
+        "openssh-10.0",
+        "openssh-10.6"
+      ],
+      "tags": [
+        "software",
+        "ssh"
+      ]
+    },
+    {
+      "id": "a301b2a064fd",
+      "rule_id": "PGP-SIG-001",
+      "title": "OpenPGP signing key is Ed25519",
+      "severity": "info",
+      "wave": "watch",
+      "usage": "signing",
+      "asset_ids": [
+        "pgp-key:645948fa6575"
+      ],
+      "location": {
+        "path": "~/.gnupg/pubring.kbx",
+        "detail": "primary key 5F9752525C0FBCB5"
+      },
+      "evidence": [
+        "sec ed25519/5F9752525C0FBCB5 created 2023-03-14, usage SC"
+      ],
+      "why": "Listed for the inventory. RFC 9980 defines composite ML-DSA signatures for OpenPGP, but the software that checks your signatures has to support them before a new key is of use. There is nothing to change today.",
+      "sources": [
+        "rfc-9980"
+      ],
+      "tags": [
+        "openpgp",
+        "signing"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "software:7efe8c271d5f",
+      "kind": "software",
+      "name": "openssh-client",
+      "location": {
+        "path": "/usr/bin/ssh"
+      },
+      "algorithms": [
+        {
+          "raw": "sntrup761x25519-sha512@openssh.com",
+          "scheme": "ssh-kex",
+          "role": "supported"
+        },
+        {
+          "raw": "curve25519-sha256",
+          "scheme": "ssh-kex",
+          "role": "supported"
+        },
+        {
+          "raw": "ecdh-sha2-nistp256",
+          "scheme": "ssh-kex",
+          "role": "supported"
+        },
+        {
+          "raw": "ecdh-sha2-nistp384",
+          "scheme": "ssh-kex",
+          "role": "supported"
+        },
+        {
+          "raw": "diffie-hellman-group14-sha256",
+          "scheme": "ssh-kex",
+          "role": "supported"
+        },
+        {
+          "raw": "ssh-ed25519",
+          "scheme": "ssh-key",
+          "role": "supported"
+        },
+        {
+          "raw": "ecdsa-sha2-nistp256",
+          "scheme": "ssh-key",
+          "role": "supported"
+        },
+        {
+          "raw": "ecdsa-sha2-nistp384",
+          "scheme": "ssh-key",
+          "role": "supported"
+        },
+        {
+          "raw": "ssh-rsa",
+          "scheme": "ssh-key",
+          "role": "supported"
+        }
+      ],
+      "attrs": {
+        "name": "openssh-client",
+        "path": "/usr/bin/ssh",
+        "raw": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024",
+        "ssl_library": "OpenSSL 3.0.13",
+        "vendor_patch": "Ubuntu-3ubuntu13.20",
+        "version": "9.6p1",
+        "version_major": "9",
+        "version_minor": "6"
+      },
+      "scanner": "system"
+    },
+    {
+      "id": "software:787213716572",
+      "kind": "software",
+      "name": "openssl",
+      "location": {
+        "path": "/usr/bin/openssl"
+      },
+      "algorithms": [
+        {
+          "raw": "RSA",
+          "scheme": "generic",
+          "role": "supported"
+        },
+        {
+          "raw": "ECDSA",
+          "scheme": "generic",
+          "role": "supported"
+        },
+        {
+          "raw": "ED25519",
+          "scheme": "generic",
+          "role": "supported"
+        },
+        {
+          "raw": "X25519",
+          "scheme": "generic",
+          "role": "supported"
+        }
+      ],
+      "attrs": {
+        "flavor": "openssl",
+        "kem_list": "listed",
+        "name": "openssl",
+        "path": "/usr/bin/openssl",
+        "providers": "default",
+        "raw": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+        "signature_list": "listed",
+        "ssl_library": "OpenSSL 3.0.13",
+        "tls_group_list": "unavailable",
+        "version": "3.0.13",
+        "version_major": "3",
+        "version_minor": "0"
+      },
+      "scanner": "system"
+    },
+    {
+      "id": "software:bb050fb4e525",
+      "kind": "software",
+      "name": "nginx",
+      "location": {
+        "path": "/usr/sbin/nginx"
+      },
+      "attrs": {
+        "flavor": "nginx",
+        "name": "nginx",
+        "path": "/usr/sbin/nginx",
+        "raw": "nginx version: nginx/1.24.0 (Ubuntu)",
+        "ssl_library": "OpenSSL 3.0.13",
+        "ssl_library_built": "OpenSSL 3.0.13",
+        "version": "1.24.0",
+        "version_major": "1",
+        "version_minor": "24"
+      },
+      "scanner": "system"
+    },
+    {
+      "id": "hardware-key:566806329641",
+      "kind": "hardware-key",
+      "name": "YubiKey 5 NFC",
+      "usage": "authentication",
+      "location": {
+        "detail": "reported by ykman info"
+      },
+      "attrs": {
+        "applications": "Yubico OTP, FIDO U2F, FIDO2, OATH, PIV, OpenPGP",
+        "firmware": "5.4.3",
+        "firmware_major": "5",
+        "firmware_minor": "4",
+        "form_factor": "Keychain (USB-A)",
+        "interfaces": "OTP, FIDO, CCID",
+        "model": "YubiKey 5 NFC",
+        "nfc": "enabled",
+        "source": "ykman info",
+        "vendor": "Yubico"
+      },
+      "scanner": "system"
+    },
+    {
+      "id": "ssh-client-config:1024b49cc9ce",
+      "kind": "ssh-client-config",
+      "name": "Host bastion.example.internal",
+      "usage": "key-exchange",
+      "location": {
+        "path": "~/.ssh/config",
+        "line": 14,
+        "detail": "Host bastion.example.internal"
+      },
+      "algorithms": [
+        {
+          "raw": "curve25519-sha256",
+          "scheme": "ssh-kex",
+          "role": "configured"
+        },
+        {
+          "raw": "ecdh-sha2-nistp256",
+          "scheme": "ssh-kex",
+          "role": "configured"
+        },
+        {
+          "raw": "curve25519-sha256",
+          "scheme": "ssh-kex",
+          "role": "effective"
+        },
+        {
+          "raw": "ecdh-sha2-nistp256",
+          "scheme": "ssh-kex",
+          "role": "effective"
+        }
+      ],
+      "attrs": {
+        "host": "bastion.example.internal",
+        "kex_source": "~/.ssh/config:14"
+      },
+      "scanner": "ssh"
+    },
+    {
+      "id": "ssh-client-config:e26c54b602fa",
+      "kind": "ssh-client-config",
+      "name": "Host *",
+      "usage": "key-exchange",
+      "location": {
+        "path": "~/.ssh/config",
+        "detail": "Host *"
+      },
+      "algorithms": [
+        {
+          "raw": "sntrup761x25519-sha512@openssh.com",
+          "scheme": "ssh-kex",
+          "role": "effective"
+        },
+        {
+          "raw": "curve25519-sha256",
+          "scheme": "ssh-kex",
+          "role": "effective"
+        },
+        {
+          "raw": "curve25519-sha256@libssh.org",
+          "scheme": "ssh-kex",
+          "role": "effective"
+        },
+        {
+          "raw": "ecdh-sha2-nistp256",
+          "scheme": "ssh-kex",
+          "role": "effective"
+        },
+        {
+          "raw": "ecdh-sha2-nistp384",
+          "scheme": "ssh-kex",
+          "role": "effective"
+        }
+      ],
+      "attrs": {
+        "host": "*",
+        "kex_source": "default"
+      },
+      "scanner": "ssh"
+    },
+    {
+      "id": "ssh-user-key:2ad7a8abdc26",
+      "kind": "ssh-user-key",
+      "name": "~/.ssh/id_ed25519.pub",
+      "usage": "authentication",
+      "location": {
+        "path": "~/.ssh/id_ed25519.pub"
+      },
+      "algorithms": [
+        {
+          "raw": "ssh-ed25519",
+          "scheme": "ssh-key",
+          "role": "key"
+        }
+      ],
+      "attrs": {
+        "comment": "alex@build-07",
+        "fingerprint": "SHA256:842kvKD+iKSXzot/ExMdI8llvrcked1yEZMNgRpCxRo",
+        "private_key": "present, passphrase protected"
+      },
+      "scanner": "ssh"
+    },
+    {
+      "id": "ssh-authorized-key:7e43c8597b83",
+      "kind": "ssh-authorized-key",
+      "name": "~/.ssh/authorized_keys:3",
+      "usage": "authentication",
+      "location": {
+        "path": "~/.ssh/authorized_keys",
+        "line": 3
+      },
+      "algorithms": [
+        {
+          "raw": "ssh-rsa",
+          "scheme": "ssh-key",
+          "role": "key",
+          "bits": 1024
+        }
+      ],
+      "attrs": {
+        "comment": "backup@nas.example.internal",
+        "fingerprint": "SHA256:3rxaiHnpvZA20N430ggMqEWK0dktCDuN+yFHYWhnpUs"
+      },
+      "scanner": "ssh"
+    },
+    {
+      "id": "ssh-authorized-key:cc8882428c2d",
+      "kind": "ssh-authorized-key",
+      "name": "~/.ssh/authorized_keys:5",
+      "usage": "authentication",
+      "location": {
+        "path": "~/.ssh/authorized_keys",
+        "line": 5
+      },
+      "algorithms": [
+        {
+          "raw": "ecdsa-sha2-nistp256",
+          "scheme": "ssh-key",
+          "role": "key"
+        }
+      ],
+      "attrs": {
+        "comment": "deploy@ci.example.internal",
+        "fingerprint": "SHA256:M83eJoy5KrAJstC8CzDA3Gs2Zq3ocJ3Gh+CmAGuX684"
+      },
+      "scanner": "ssh"
+    },
+    {
+      "id": "ssh-authorized-key:0f8dcee9bbcf",
+      "kind": "ssh-authorized-key",
+      "name": "~/.ssh/authorized_keys:6",
+      "usage": "authentication",
+      "location": {
+        "path": "~/.ssh/authorized_keys",
+        "line": 6
+      },
+      "algorithms": [
+        {
+          "raw": "ssh-ed25519",
+          "scheme": "ssh-key",
+          "role": "key"
+        }
+      ],
+      "attrs": {
+        "comment": "alex@build-07",
+        "fingerprint": "SHA256:842kvKD+iKSXzot/ExMdI8llvrcked1yEZMNgRpCxRo"
+      },
+      "scanner": "ssh"
+    },
+    {
+      "id": "ssh-server-config:58ae3c9c964e",
+      "kind": "ssh-server-config",
+      "name": "/etc/ssh/sshd_config",
+      "usage": "key-exchange",
+      "location": {
+        "path": "/etc/ssh/sshd_config",
+        "line": 31
+      },
+      "algorithms": [
+        {
+          "raw": "curve25519-sha256",
+          "scheme": "ssh-kex",
+          "role": "effective"
+        },
+        {
+          "raw": "ecdh-sha2-nistp256",
+          "scheme": "ssh-kex",
+          "role": "effective"
+        },
+        {
+          "raw": "diffie-hellman-group14-sha256",
+          "scheme": "ssh-kex",
+          "role": "effective"
+        },
+        {
+          "raw": "chacha20-poly1305@openssh.com",
+          "scheme": "ssh-cipher",
+          "role": "effective"
+        },
+        {
+          "raw": "aes256-gcm@openssh.com",
+          "scheme": "ssh-cipher",
+          "role": "effective"
+        },
+        {
+          "raw": "aes128-gcm@openssh.com",
+          "scheme": "ssh-cipher",
+          "role": "effective"
+        }
+      ],
+      "attrs": {
+        "kex_source": "/etc/ssh/sshd_config:31",
+        "source": "sshd -T"
+      },
+      "scanner": "ssh"
+    },
+    {
+      "id": "ssh-host-key:3c0186c4feb4",
+      "kind": "ssh-host-key",
+      "name": "/etc/ssh/ssh_host_ecdsa_key.pub",
+      "usage": "authentication",
+      "location": {
+        "path": "/etc/ssh/ssh_host_ecdsa_key.pub"
+      },
+      "algorithms": [
+        {
+          "raw": "ecdsa-sha2-nistp256",
+          "scheme": "ssh-key",
+          "role": "key"
+        }
+      ],
+      "attrs": {
+        "fingerprint": "SHA256:DTYEJgeshE2AKl0v7dEgIP6aOE3lpXTeA+4FTJed+3s"
+      },
+      "scanner": "ssh"
+    },
+    {
+      "id": "ssh-endpoint:2cd410807a75",
+      "kind": "ssh-endpoint",
+      "name": "git.example.com:22",
+      "usage": "key-exchange",
+      "location": {
+        "host": "git.example.com:22"
+      },
+      "algorithms": [
+        {
+          "raw": "curve25519-sha256",
+          "scheme": "ssh-kex",
+          "role": "offered"
+        },
+        {
+          "raw": "ecdh-sha2-nistp256",
+          "scheme": "ssh-kex",
+          "role": "offered"
+        },
+        {
+          "raw": "diffie-hellman-group14-sha1",
+          "scheme": "ssh-kex",
+          "role": "offered"
+        },
+        {
+          "raw": "diffie-hellman-group1-sha1",
+          "scheme": "ssh-kex",
+          "role": "offered"
+        },
+        {
+          "raw": "ssh-ed25519",
+          "scheme": "ssh-key",
+          "role": "offered"
+        },
+        {
+          "raw": "rsa-sha2-512",
+          "scheme": "ssh-key",
+          "role": "offered"
+        },
+        {
+          "raw": "ssh-rsa",
+          "scheme": "ssh-key",
+          "role": "offered"
+        }
+      ],
+      "attrs": {
+        "address": "203.0.113.24",
+        "banner": "SSH-2.0-OpenSSH_7.4"
+      },
+      "scanner": "ssh-probe"
+    },
+    {
+      "id": "tls-endpoint:1e0ed8e6d39d",
+      "kind": "tls-endpoint",
+      "name": "www.example.com:443",
+      "usage": "key-exchange",
+      "location": {
+        "host": "www.example.com:443"
+      },
+      "algorithms": [
+        {
+          "raw": "TLS 1.3",
+          "scheme": "tls-version",
+          "role": "negotiated"
+        },
+        {
+          "raw": "X25519",
+          "scheme": "tls-group",
+          "role": "negotiated"
+        },
+        {
+          "raw": "TLS_AES_128_GCM_SHA256",
+          "scheme": "tls-cipher",
+          "role": "negotiated"
+        },
+        {
+          "raw": "ecdsa_secp256r1_sha256",
+          "scheme": "tls-sig",
+          "role": "negotiated"
+        },
+        {
+          "raw": "secp256r1",
+          "scheme": "tls-group",
+          "role": "supported"
+        },
+        {
+          "raw": "secp384r1",
+          "scheme": "tls-group",
+          "role": "supported"
+        },
+        {
+          "raw": "X25519MLKEM768",
+          "scheme": "tls-group",
+          "role": "rejected"
+        }
+      ],
+      "attrs": {
+        "address": "203.0.113.10",
+        "alpn": "h2",
+        "server_name": "www.example.com"
+      },
+      "scanner": "tls"
+    },
+    {
+      "id": "certificate:2b1e25ad33a6",
+      "kind": "certificate",
+      "name": "www.example.com",
+      "usage": "authentication",
+      "location": {
+        "host": "www.example.com:443",
+        "detail": "leaf"
+      },
+      "algorithms": [
+        {
+          "raw": "ECDSA-P256",
+          "scheme": "x509-key",
+          "role": "key"
+        },
+        {
+          "raw": "ECDSA-SHA256",
+          "scheme": "x509-sig",
+          "role": "signature"
+        }
+      ],
+      "attrs": {
+        "days_left": "41",
+        "is_ca": "false",
+        "issuer": "CN=Example Trust E7,O=Example Trust Services,C=US",
+        "key_oid": "1.2.840.10045.2.1",
+        "not_after": "2027-01-17T08:11:41Z",
+        "not_before": "2026-10-19T08:11:42Z",
+        "san_count": "2",
+        "self_signed": "false",
+        "serial": "83b62c65fbc2d63891924367fc24d50c",
+        "sha256": "64c01cbb110c7d83757f14021f83d7b19bb74f0c370c51f87cb39ea307572b7d",
+        "sig_by": "ECDSA-P256",
+        "sig_oid": "1.2.840.10045.4.3.2",
+        "spki_sha256": "0b42219cc70861178ca96fc643d65067778a63bfd856d2aa0a285f2a319bdd3e",
+        "subject": "CN=www.example.com"
+      },
+      "scanner": "tls"
+    },
+    {
+      "id": "certificate:a253000f0edc",
+      "kind": "certificate",
+      "name": "Example Trust E7",
+      "usage": "signing",
+      "location": {
+        "host": "www.example.com:443",
+        "detail": "intermediate 1"
+      },
+      "algorithms": [
+        {
+          "raw": "ECDSA-P256",
+          "scheme": "x509-key",
+          "role": "key"
+        },
+        {
+          "raw": "ECDSA-SHA384",
+          "scheme": "x509-sig",
+          "role": "signature"
+        }
+      ],
+      "attrs": {
+        "days_left": "96",
+        "is_ca": "true",
+        "issuer": "CN=Example Trust Root X2,O=Example Trust Services,C=US",
+        "key_oid": "1.2.840.10045.2.1",
+        "not_after": "2027-03-12T23:59:59Z",
+        "not_before": "2024-03-13T00:00:00Z",
+        "self_signed": "false",
+        "serial": "5dcff1f111e368b0237311b54fa93a6b",
+        "sha256": "2a475d24de587b953a0a6628f38ecfab0b80549fee18a10eae999e18ed929d19",
+        "sig_by": "ECDSA-P384",
+        "sig_oid": "1.2.840.10045.4.3.3",
+        "spki_sha256": "ece2f6e95f4067213b2d8893390dd1f42bd9613d1f5a05b4da576b4452abf316",
+        "subject": "CN=Example Trust E7,O=Example Trust Services,C=US"
+      },
+      "scanner": "tls"
+    },
+    {
+      "id": "git-signing:40714ec713bf",
+      "kind": "git-signing",
+      "name": "git signing (global)",
+      "usage": "signing",
+      "location": {
+        "path": "~/.gitconfig",
+        "detail": "global"
+      },
+      "algorithms": [
+        {
+          "raw": "ssh-ed25519",
+          "scheme": "ssh-key",
+          "role": "key"
+        }
+      ],
+      "attrs": {
+        "commit_gpgsign": "true",
+        "format": "ssh",
+        "scope": "global",
+        "signing_key": "~/.ssh/id_ed25519.pub",
+        "tag_gpgsign": "true"
+      },
+      "scanner": "git"
+    },
+    {
+      "id": "pgp-key:645948fa6575",
+      "kind": "pgp-key",
+      "name": "Alex Example <alex@example.com>",
+      "usage": "signing",
+      "location": {
+        "path": "~/.gnupg/pubring.kbx",
+        "detail": "primary key 5F9752525C0FBCB5"
+      },
+      "algorithms": [
+        {
+          "raw": "eddsa-ed25519",
+          "scheme": "pgp-key",
+          "role": "key"
+        }
+      ],
+      "attrs": {
+        "algo_id": "22",
+        "capabilities": "sc",
+        "created": "2023-03-14T10:02:11Z",
+        "curve": "ed25519",
+        "fingerprint": "C6767D68B73B354AED6E08315F9752525C0FBCB5",
+        "keyid": "5F9752525C0FBCB5",
+        "role": "primary",
+        "secret": "present",
+        "uid": "Alex Example <alex@example.com>"
+      },
+      "scanner": "gpg"
+    },
+    {
+      "id": "pgp-key:091c9ec41c26",
+      "kind": "pgp-key",
+      "name": "Alex Example <alex@example.com> (encryption subkey)",
+      "usage": "encryption",
+      "location": {
+        "path": "~/.gnupg/pubring.kbx",
+        "detail": "subkey AFE6A474D901542D"
+      },
+      "algorithms": [
+        {
+          "raw": "ecdh-cv25519",
+          "scheme": "pgp-key",
+          "role": "key"
+        }
+      ],
+      "attrs": {
+        "algo_id": "18",
+        "capabilities": "e",
+        "created": "2023-03-14T10:02:11Z",
+        "curve": "cv25519",
+        "fingerprint": "D9B56D07F93F6912CAF3D49EAFE6A474D901542D",
+        "keyid": "AFE6A474D901542D",
+        "primary_fingerprint": "C6767D68B73B354AED6E08315F9752525C0FBCB5",
+        "primary_keyid": "5F9752525C0FBCB5",
+        "role": "subkey",
+        "secret": "present"
+      },
+      "scanner": "gpg"
+    },
+    {
+      "id": "wireguard-peer:23ca21694180",
+      "kind": "wireguard-peer",
+      "name": "wg0 peer VlxQQ5tw",
+      "usage": "key-exchange",
+      "location": {
+        "path": "/etc/wireguard/wg0.conf",
+        "line": 9,
+        "detail": "peer 1"
+      },
+      "algorithms": [
+        {
+          "raw": "noise-ik",
+          "scheme": "wireguard",
+          "role": "effective"
+        }
+      ],
+      "attrs": {
+        "allowed_ips": "10.44.0.0/24, 2001:db8:44::/64",
+        "endpoint": "vpn.example.com:51820",
+        "interface": "wg0",
+        "preshared_key": "absent",
+        "public_key": "VlxQQ5tw6BdhaOfXkr5Zgqwpy8BGrtIWPgXgLs4VfSY="
+      },
+      "scanner": "wireguard"
+    },
+    {
+      "id": "code-reference:860d8d573eda",
+      "kind": "code-reference",
+      "name": "services/api/internal/auth/token.go:42",
+      "usage": "signing",
+      "location": {
+        "path": "services/api/internal/auth/token.go",
+        "line": 42
+      },
+      "algorithms": [
+        {
+          "raw": "ES256",
+          "scheme": "jose",
+          "role": "referenced"
+        }
+      ],
+      "attrs": {
+        "language": "go",
+        "match": "jwt.SigningMethodES256"
+      },
+      "scanner": "code"
+    }
+  ],
+  "sources": {
+    "chrome-2026-12": {
+      "id": "chrome-2026-12",
+      "title": "Keeping HTTPS Connections Safe in Chrome",
+      "publisher": "Google",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "published": "2026-12-03",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1). Websites whose certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome."
+    },
+    "chrome-2026-12-operators": {
+      "id": "chrome-2026-12-operators",
+      "title": "Keeping HTTPS Connections Safe in Chrome (advice to website operators)",
+      "publisher": "Google",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "published": "2026-12-03",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "We strongly encourage website operators to migrate their own server's keys away from ECDSA P-256, and to adopt hybrid ML-KEM key agreement (X25519MLKEM768) to ensure your website's traffic is secure from emerging attacks."
+    },
+    "letsencrypt-2026-12": {
+      "id": "letsencrypt-2026-12",
+      "title": "Cryptographic Algorithm Plans and Recommendations",
+      "publisher": "Let's Encrypt (ISRG)",
+      "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms",
+      "published": "2026-12-03",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "We recommend that all ACME clients requesting ECDSA certificates default to requesting 384 bit certificates. [...] We recommend that all ACME clients requesting RSA certificates default to requesting 3072 bit certificates."
+    },
+    "nist-sp-800-131a": {
+      "id": "nist-sp-800-131a",
+      "title": "SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+      "publisher": "U.S. National Institute of Standards and Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+      "published": "2019-03-21",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "The use of SHA-1 for digital signature generation is disallowed (except where specifically allowed in NIST protocol-specific guidance) [...] len(n) < 2048 Disallowed"
+    },
+    "nsa-csa-2026-12": {
+      "id": "nsa-csa-2026-12",
+      "title": "Immediate Actions to Push Toward Post-Quantum (Cybersecurity Advisory PP-26-4956, version 1.0)",
+      "publisher": "U.S. National Security Agency",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "Record which algorithms each system uses for key establishment, signatures, and certificates, particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)."
+    },
+    "nsa-csa-2026-12-tls": {
+      "id": "nsa-csa-2026-12-tls",
+      "title": "Immediate Actions to Push Toward Post-Quantum, action 2: Move TLS services to TLS 1.3 with approved crypto profiles",
+      "publisher": "U.S. National Security Agency",
+      "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "Enabling PQC settings where available; otherwise configure to the strongest approved classical options. [...] If needing a hybrid key exchange, configure according to IETF RFC 10024 specifications. [...] Removing all weaker elliptic-curve and deprecated DH options (e.g., IKE groups 22-24) from cipher suite and key exchange preferences."
+    },
+    "openssh-10.0": {
+      "id": "openssh-10.0",
+      "title": "OpenSSH 10.0 release notes",
+      "publisher": "OpenSSH project",
+      "url": "https://www.openssh.org/txt/release-10.0",
+      "published": "2025-04-09",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "the hybrid post-quantum algorithm mlkem768x25519-sha256 is now used by default for key agreement."
+    },
+    "openssh-10.6": {
+      "id": "openssh-10.6",
+      "title": "OpenSSH 10.6 release notes",
+      "publisher": "OpenSSH project",
+      "url": "https://www.openssh.org/txt/release-10.6",
+      "published": "2026-10-06",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm."
+    },
+    "openssh-master-keygen": {
+      "id": "openssh-master-keygen",
+      "title": "openssh-portable commit 5b63da24: switch default key type generated to ECDSA NISTP384 (development branch, not yet in a release)",
+      "publisher": "OpenSSH project",
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "published": "2026-12-05",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "upstream: switch default key type generated to ECDSA NISTP384"
+    },
+    "openssh-pq": {
+      "id": "openssh-pq",
+      "title": "OpenSSH: Post-Quantum Cryptography",
+      "publisher": "OpenSSH project",
+      "url": "https://www.openssh.org/pq.html",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "OpenSSH supports a number of cryptographic key agreement algorithms considered to be safe against attacks from quantum computers. We recommend that all SSH connections use these algorithms."
+    },
+    "openssh-pq-signatures": {
+      "id": "openssh-pq-signatures",
+      "title": "OpenSSH: Post-Quantum Cryptography (FAQ on signature algorithms)",
+      "publisher": "OpenSSH project",
+      "url": "https://www.openssh.org/pq.html",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "However, there is no risk to existing traffic in this situation (i.e. there is no analogous \"store now, decrypt later\"). The only urgency for signature algorithms is ensuring that all classical signature keys are retired in advance of cryptographically-relevant computers becoming a reality."
+    },
+    "rfc-10024": {
+      "id": "rfc-10024",
+      "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc10024.txt",
+      "published": "2026-08",
+      "accessed": "2026-12-06",
+      "class": "official"
+    },
+    "rfc-9142": {
+      "id": "rfc-9142",
+      "title": "RFC 9142: Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc9142.txt",
+      "published": "2022-01",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "The 1024-bit MODP group used by diffie-hellman-group1-sha1 is too small for the symmetric ciphers used in SSH."
+    },
+    "rfc-9964": {
+      "id": "rfc-9964",
+      "title": "RFC 9964: ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc9964.txt",
+      "published": "2026-05",
+      "accessed": "2026-12-06",
+      "class": "official"
+    },
+    "rfc-9980": {
+      "id": "rfc-9980",
+      "title": "RFC 9980: Post-Quantum Cryptography in OpenPGP",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc9980.txt",
+      "published": "2026-06",
+      "accessed": "2026-12-06",
+      "class": "official"
+    },
+    "wireguard-2026-12": {
+      "id": "wireguard-2026-12",
+      "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth (WireGuard mailing list)",
+      "publisher": "Jason A. Donenfeld, WireGuard project",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "published": "2026-12-02",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "WireGuard has a 256-bit pre-shared key option. If you have the ability to use this, and you're worried about the implications of the various advances being made, you might consider using it."
+    },
+    "wireguard-limitations": {
+      "id": "wireguard-limitations",
+      "title": "WireGuard: Known Limitations",
+      "publisher": "WireGuard project",
+      "url": "https://www.wireguard.com/known-limitations/",
+      "accessed": "2026-12-06",
+      "class": "official",
+      "quote": "WireGuard is not, by default, post-quantum secure. However, the pre-shared key parameter can be used to add a layer of post-quantum secrecy."
+    },
+    "yubico-fido": {
+      "id": "yubico-fido",
+      "title": "YubiKey Technical Manual: FIDO2, extensions available per firmware version",
+      "publisher": "Yubico",
+      "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-fido.html",
+      "accessed": "2026-12-06",
+      "class": "vendor"
+    },
+    "yubico-firmware": {
+      "id": "yubico-firmware",
+      "title": "YubiKey Technical Manual: Firmware Overview",
+      "publisher": "Yubico",
+      "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-firmware-overview.html",
+      "accessed": "2026-12-06",
+      "class": "vendor",
+      "quote": "Once programmed, YubiKeys cannot be updated to another version."
+    }
+  }
+}

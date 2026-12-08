@@ -1,0 +1,52 @@
+HA-Proxy version 2.0.33-0ubuntu0.1 2023/10/31 - https://haproxy.org/
+Build options :
+  TARGET  = linux-glibc
+  CPU     = generic
+  CC      = gcc
+  CFLAGS  = -O2 -g -O2 -fdebug-prefix-map=/build/haproxy-uozvBo/haproxy-2.0.33=. -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2 -fno-strict-aliasing -Wdeclaration-after-statement -fwrapv -Wno-address-of-packed-member -Wno-unused-label -Wno-sign-compare -Wno-unused-parameter -Wno-old-style-declaration -Wno-ignored-qualifiers -Wno-clobbered -Wno-missing-field-initializers -Wno-implicit-fallthrough -Wno-stringop-overflow -Wno-cast-function-type -Wtype-limits -Wshift-negative-value -Wshift-overflow=2 -Wduplicated-cond -Wnull-dereference
+  OPTIONS = USE_PCRE2=1 USE_PCRE2_JIT=1 USE_OPENSSL=1 USE_LUA=1 USE_ZLIB=1 USE_SYSTEMD=1
+
+Feature list : -51DEGREES +ACCEPT4 -CLOSEFROM +CPU_AFFINITY +CRYPT_H -DEVICEATLAS +DL +EPOLL -EVPORTS +FUTEX +GETADDRINFO -KQUEUE +LIBCRYPT +LINUX_SPLICE +LINUX_TPROXY +LUA -MY_ACCEPT4 -MY_EPOLL -MY_SPLICE +NETFILTER +NS -OBSOLETE_LINKER +OPENSSL -PCRE +PCRE2 +PCRE2_JIT -PCRE_JIT +POLL +PRCTL -PRIVATE_CACHE -PTHREAD_PSHARED -REGPARM +RT -SLZ -STATIC_PCRE -STATIC_PCRE2 +SYSTEMD +TFO +THREAD +THREAD_DUMP +TPROXY -VSYSCALL -WURFL +ZLIB
+
+Default settings :
+  bufsize = 16384, maxrewrite = 1024, maxpollevents = 200
+
+Built with multi-threading support (MAX_THREADS=64, default=10).
+Built with OpenSSL version : OpenSSL 1.1.1f  31 Mar 2020
+Running on OpenSSL version : OpenSSL 1.1.1f  31 Mar 2020
+OpenSSL library supports TLS extensions : yes
+OpenSSL library supports SNI : yes
+OpenSSL library supports : TLSv1.0 TLSv1.1 TLSv1.2 TLSv1.3
+Built with Lua version : Lua 5.3.3
+Built with network namespace support.
+Built with transparent proxy support using: IP_TRANSPARENT IPV6_TRANSPARENT IP_FREEBIND
+Built with zlib version : 1.2.11
+Running on zlib version : 1.2.11
+Compression algorithms supported : identity("identity"), deflate("deflate"), raw-deflate("deflate"), gzip("gzip")
+Built with PCRE2 version : 10.34 2019-11-21
+PCRE2 library supports JIT : yes
+Encrypted password support via crypt(3): yes
+Built with the Prometheus exporter as a service
+
+Available polling systems :
+      epoll : pref=300,  test result OK
+       poll : pref=200,  test result OK
+     select : pref=150,  test result OK
+Total: 3 (3 usable), will use epoll.
+
+Available multiplexer protocols :
+(protocols marked as <default> cannot be specified using 'proto' keyword)
+              h2 : mode=HTX        side=FE|BE     mux=H2
+              h2 : mode=HTTP       side=FE        mux=H2
+       <default> : mode=HTX        side=FE|BE     mux=H1
+       <default> : mode=TCP|HTTP   side=FE|BE     mux=PASS
+
+Available services :
+	prometheus-exporter
+
+Available filters :
+	[SPOE] spoe
+	[COMP] compression
+	[CACHE] cache
+	[TRACE] trace
+

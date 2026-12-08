@@ -1,0 +1,40 @@
+kexdoctor demo: Print a sample report for a fictional machine.
+
+Usage:
+  kexdoctor demo [--format F]
+
+Renders a report that is built into the program, so that you can see every
+output format before scanning anything. The machine, its host names and its
+key fingerprints do not exist. The sources it cites are real documents.
+
+Output:
+      --format F          Report format: text, json, markdown, html, sarif or
+                          cbom. Default: text.
+  -o, --output FILE       Write the report to FILE instead of standard output.
+                          The file replaces an existing one in a single step
+                          and is readable by you only (mode 0600), because a
+                          report describes your systems. "-" is standard
+                          output.
+  -v, --verbose           Add the inventory of everything found and what each
+                          scanner did.
+      --redact            Make the report easier to share: home directory
+                          paths become ~, the hostname is dropped,
+                          fingerprints and public keys are shortened.
+  -q, --quiet             No progress line and no notes on standard error.
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor demo
+      The sample report as text.
+  kexdoctor demo --format html -o sample.html
+      The same as one HTML page.
+  kexdoctor demo --format json -o sample.json
+      A JSON report to try 'kexdoctor report' on.

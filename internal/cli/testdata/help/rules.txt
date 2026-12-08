@@ -1,0 +1,28 @@
+kexdoctor rules: List every rule: what it checks and reads, its sources.
+
+Usage:
+  kexdoctor rules [--json | --markdown]
+
+A rule is one check with a stable ID. It reads the assets a scan found, asks
+the selected policy about the algorithms involved, and writes a finding with
+the evidence and a fix. 'kexdoctor explain RULE-ID' shows one rule with its
+sources quoted.
+
+Flags:
+      --json              Print JSON (schema kexdoctor.rules/v1).
+      --markdown          Print Markdown, as published on the website.
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor rules
+      The rule reference as text.
+  kexdoctor rules --json
+      The same for other programs.

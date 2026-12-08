@@ -1,0 +1,85 @@
+kexdoctor remote: Scan other machines over your own ssh. Installs nothing.
+
+Usage:
+  kexdoctor remote [--sudo] [-p PORT] [flags] [user@]host...
+
+Runs a read-only shell script on each machine through the ssh program and the
+keys you already use, and scans what it prints as if it were this machine.
+Nothing is copied to the other machine, nothing is installed or stored there,
+and no setting is changed. 'kexdoctor collect-script' prints the script so
+that you, or the machine's administrator, can read it first.
+
+The script gathers public facts: versions and supported algorithms of ssh,
+sshd and openssl, the SSH configuration files, host public keys,
+authorized_keys, certificate files, and WireGuard configuration with every key
+replaced by "(set)". It never reads a private key and does not collect
+known_hosts.
+
+ssh runs with BatchMode, so it never asks for a password or passphrase: use a
+key in your agent. A host is written as host or user@host, as you would give
+it to ssh. Give the port with -p. Each machine gets its own report.
+
+What to look at:
+      --sudo              Run the collector as root with 'sudo -n', which
+                          fails instead of asking for a password. Root can
+                          read sshd's effective settings, WireGuard
+                          configuration and every account's authorized_keys.
+  -p, --port PORT         SSH port. Default: what your ssh configuration says,
+                          else 22.
+      --timeout DURATION  Limit for connecting to each machine. Default: 10s.
+      --ssh-option KEY=VALUE
+                          Pass an option to ssh as '-o KEY=VALUE', for example
+                          ProxyJump=bastion.example.internal. Repeat for
+                          several.
+
+Policy and filters:
+      --policy ID         Policy to judge by: baseline, cnsa-2.0, kex-only or
+                          nsa-2026-12. Default: baseline, or KEXDOCTOR_POLICY
+                          from the environment. 'kexdoctor policies' describes
+                          them.
+      --fail-on SEVERITY  Exit with status 2 when a finding of this severity
+                          or higher remains: info, low, medium, high or
+                          critical. Default: findings never change the exit
+                          status.
+      --min-severity SEVERITY
+                          Leave out findings below this severity.
+      --ignore RULE-ID    Leave out the findings of a rule. Repeat for several
+                          rules, or separate them with commas.
+      --baseline FILE     Leave out findings that are already in FILE, an
+                          earlier report in JSON format. The number left out
+                          is printed on standard error.
+
+Output:
+      --format F          Report format: text, json, markdown, html, sarif or
+                          cbom. Default: text.
+  -o, --output FILE       Write the report to FILE instead of standard output.
+                          The file replaces an existing one in a single step
+                          and is readable by you only (mode 0600), because a
+                          report describes your systems. "-" is standard
+                          output.
+  -v, --verbose           Add the inventory of everything found and what each
+                          scanner did.
+      --redact            Make the report easier to share: home directory
+                          paths become ~, the hostname is dropped,
+                          fingerprints and public keys are shortened.
+  -q, --quiet             No progress line and no notes on standard error.
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+      --output-dir DIR    Write one report per machine into DIR, named after
+                          the machine, each readable by you only (mode 0600).
+                          Needed for several machines in any format but text.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor remote server.example.internal
+      Scan one machine as your own user.
+  kexdoctor remote --sudo admin@server.example.internal
+      Also read what only root can read.
+  kexdoctor remote -p 2222 a.example.com b.example.com --output-dir reports
+      Two machines on another port, one report file each.

@@ -1,0 +1,16 @@
+# The oldest supported revision, 2024-11-05, has no tool titles, annotations,
+# output schemas or structuredContent. The same server leaves them out, and
+# structured results travel as text.
+
+> {"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"old-client","version":"0.9"}}}
+< {"jsonrpc":"2.0","id":0,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"kexdoctor","version":"0.1.0"},"instructions":"Run scan first; explain takes a finding id from its output."}}
+> {"jsonrpc":"2.0","method":"notifications/initialized"}
+> {"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}
+< {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"scan","description":"Lists cryptography on this machine that the selected policy wants migrated.","inputSchema":{"type":"object","properties":{"policy":{"type":"string","description":"Policy id, for example cnsa-2.0."}},"additionalProperties":false}},{"name":"explain","description":"Explains one finding.","inputSchema":{"type":"object","properties":{"id":{"type":"string"}},"required":["id"]}}]}}
+> {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"scan","arguments":{}}}
+< {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"2 findings under policy default"},{"type":"text","text":"{\"findings\":2}"}]}}
+
+# A client that asks for a revision the server does not know is offered the
+# newest one that uses initialize.
+> {"jsonrpc":"2.0","id":3,"method":"initialize","params":{"protocolVersion":"2031-01-01","capabilities":{},"clientInfo":{"name":"future-client","version":"9"}}}
+< {"jsonrpc":"2.0","id":3,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"kexdoctor","title":"kexdoctor","version":"0.1.0"},"instructions":"Run scan first; explain takes a finding id from its output."}}

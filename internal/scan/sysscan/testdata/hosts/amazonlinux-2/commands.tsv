@@ -1,0 +1,23 @@
+ssh-V	0	/usr/bin/ssh	ssh -V
+sshd-V	1	/usr/sbin/sshd	sshd -V
+ssh-Q-kex	0	/usr/bin/ssh	ssh -Q kex
+ssh-Q-key	0	/usr/bin/ssh	ssh -Q key
+ssh-Q-sig	255	/usr/bin/ssh	ssh -Q sig
+ssh-Q-cipher	0	/usr/bin/ssh	ssh -Q cipher
+ssh-Q-mac	0	/usr/bin/ssh	ssh -Q mac
+openssl-version	0	/usr/bin/openssl	openssl version
+openssl-list-kem	0	/usr/bin/openssl	openssl list -kem-algorithms
+openssl-list-sig	0	/usr/bin/openssl	openssl list -signature-algorithms
+openssl-list-groups	0	/usr/bin/openssl	openssl list -tls-groups
+gnutls-cli	0	/usr/bin/gnutls-cli	gnutls-cli --version
+curl-V	0	/usr/bin/curl	curl -V
+git-version	0	/usr/bin/git	git --version
+gpg-version	0	/usr/bin/gpg	gpg --version
+ipsec-version	0	/usr/sbin/ipsec	ipsec --version
+httpd-v	0	/usr/sbin/httpd	httpd -v
+haproxy-vv	0	/usr/sbin/haproxy	haproxy -vv
+python-version	0	/usr/bin/python3	python3 --version
+python-ssl	0	/usr/bin/python3	python3 -c import ssl;print(ssl.OPENSSL_VERSION)
+java-version	0	/usr/bin/java	java -version
+go-version	0	/usr/bin/go	go version
+uname-sr	0	/usr/bin/uname	uname -sr

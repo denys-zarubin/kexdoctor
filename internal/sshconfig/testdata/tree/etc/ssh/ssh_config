@@ -1,0 +1,7 @@
+# System-wide client configuration of the fixture machine.
+Include /etc/ssh/ssh_config.d/*
+
+Host *
+    SendEnv LANG LC_*
+    HashKnownHosts yes
+    User system-default

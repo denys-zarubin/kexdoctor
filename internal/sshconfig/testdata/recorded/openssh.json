@@ -1,0 +1,4575 @@
+{
+  "version": "OpenSSH_10.5p1, LibreSSL 3.3.6",
+  "lists": [
+    {
+      "keyword": "kexalgorithms",
+      "query": "kex",
+      "defaults": [
+        "mlkem768x25519-sha256",
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com",
+        "curve25519-sha256",
+        "curve25519-sha256@libssh.org",
+        "ecdh-sha2-nistp256",
+        "ecdh-sha2-nistp384",
+        "ecdh-sha2-nistp521",
+        "diffie-hellman-group-exchange-sha256",
+        "diffie-hellman-group16-sha512",
+        "diffie-hellman-group18-sha512",
+        "diffie-hellman-group14-sha256"
+      ],
+      "supported": [
+        "diffie-hellman-group1-sha1",
+        "diffie-hellman-group14-sha1",
+        "diffie-hellman-group14-sha256",
+        "diffie-hellman-group16-sha512",
+        "diffie-hellman-group18-sha512",
+        "diffie-hellman-group-exchange-sha1",
+        "diffie-hellman-group-exchange-sha256",
+        "ecdh-sha2-nistp256",
+        "ecdh-sha2-nistp384",
+        "ecdh-sha2-nistp521",
+        "mlkem768nistp256-sha256",
+        "curve25519-sha256",
+        "curve25519-sha256@libssh.org",
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com",
+        "mlkem768x25519-sha256"
+      ],
+      "cases": [
+        {
+          "spec": "-curve25519*",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "+diffie-hellman-group1-sha1",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256",
+            "diffie-hellman-group1-sha1"
+          ]
+        },
+        {
+          "spec": "+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256",
+            "diffie-hellman-group1-sha1",
+            "diffie-hellman-group14-sha1"
+          ]
+        },
+        {
+          "spec": "^ecdh-sha2-nistp521",
+          "want": [
+            "ecdh-sha2-nistp521",
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "^ecdh-sha2-nistp521,diffie-hellman-group1-sha1",
+          "want": [
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group1-sha1",
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "curve25519-sha256,ecdh-sha2-nistp256",
+          "want": [
+            "curve25519-sha256",
+            "ecdh-sha2-nistp256"
+          ]
+        },
+        {
+          "spec": "curve25519-sha256,curve25519-sha256",
+          "want": [
+            "curve25519-sha256"
+          ]
+        },
+        {
+          "spec": "+curve25519-sha256",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "-nonexistent",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "-*",
+          "want": []
+        },
+        {
+          "spec": "-ecdh-*,diffie-hellman-group1?-sha512",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "-ecdh-sha2-nistp256,-ecdh-sha2-nistp384",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "curve25519*",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "+diffie-hellman-group1-*",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "^diffie*",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "bogus",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "+bogus",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "-!curve*",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "-curve25519*,!curve25519-sha256",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "-!curve25519-sha256,curve25519*",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "+",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "-",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "^",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "curve25519-sha256,",
+          "want": [
+            "curve25519-sha256"
+          ]
+        },
+        {
+          "spec": ",curve25519-sha256",
+          "want": [
+            "curve25519-sha256"
+          ]
+        },
+        {
+          "spec": "-curve25519-sha256,,ecdh-sha2-nistp256",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "+ecdh-sha2-nistp256,diffie-hellman-group1-sha1,ecdh-sha2-nistp256",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256",
+            "diffie-hellman-group1-sha1"
+          ]
+        },
+        {
+          "spec": "+diffie-hellman-group1-sha1,,diffie-hellman-group14-sha1",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256",
+            "diffie-hellman-group1-sha1"
+          ]
+        },
+        {
+          "spec": "^diffie-hellman-group1-sha1,,diffie-hellman-group14-sha1",
+          "want": [
+            "diffie-hellman-group1-sha1",
+            "diffie-hellman-group14-sha1",
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "curve25519-sha256,,bogus",
+          "want": [
+            "curve25519-sha256"
+          ]
+        },
+        {
+          "spec": "-CURVE25519*",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "-?lkem*",
+          "want": [
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "-*sha512*",
+          "want": [
+            "mlkem768x25519-sha256",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "-**25519**",
+          "want": [
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "mlkem768x25519-sha256",
+          "want": [
+            "mlkem768x25519-sha256"
+          ]
+        },
+        {
+          "spec": "^mlkem768x25519-sha256",
+          "want": [
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "^curve25519-sha256,mlkem768x25519-sha256",
+          "want": [
+            "curve25519-sha256",
+            "mlkem768x25519-sha256",
+            "sntrup761x25519-sha512",
+            "sntrup761x25519-sha512@openssh.com",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        },
+        {
+          "spec": "-sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com",
+          "want": [
+            "mlkem768x25519-sha256",
+            "curve25519-sha256",
+            "curve25519-sha256@libssh.org",
+            "ecdh-sha2-nistp256",
+            "ecdh-sha2-nistp384",
+            "ecdh-sha2-nistp521",
+            "diffie-hellman-group-exchange-sha256",
+            "diffie-hellman-group16-sha512",
+            "diffie-hellman-group18-sha512",
+            "diffie-hellman-group14-sha256"
+          ]
+        }
+      ]
+    },
+    {
+      "keyword": "ciphers",
+      "query": "cipher",
+      "defaults": [
+        "chacha20-poly1305@openssh.com",
+        "aes128-gcm@openssh.com",
+        "aes256-gcm@openssh.com",
+        "aes128-ctr",
+        "aes192-ctr",
+        "aes256-ctr"
+      ],
+      "supported": [
+        "3des-cbc",
+        "aes128-cbc",
+        "aes192-cbc",
+        "aes256-cbc",
+        "aes128-ctr",
+        "aes192-ctr",
+        "aes256-ctr",
+        "aes128-gcm@openssh.com",
+        "aes256-gcm@openssh.com",
+        "chacha20-poly1305@openssh.com"
+      ],
+      "cases": [
+        {
+          "spec": "-aes*-ctr",
+          "want": [
+            "chacha20-poly1305@openssh.com",
+            "aes128-gcm@openssh.com",
+            "aes256-gcm@openssh.com"
+          ]
+        },
+        {
+          "spec": "+aes256-cbc",
+          "want": [
+            "chacha20-poly1305@openssh.com",
+            "aes128-gcm@openssh.com",
+            "aes256-gcm@openssh.com",
+            "aes128-ctr",
+            "aes192-ctr",
+            "aes256-ctr",
+            "aes256-cbc"
+          ]
+        },
+        {
+          "spec": "^aes256-gcm@openssh.com",
+          "want": [
+            "aes256-gcm@openssh.com",
+            "chacha20-poly1305@openssh.com",
+            "aes128-gcm@openssh.com",
+            "aes128-ctr",
+            "aes192-ctr",
+            "aes256-ctr"
+          ]
+        },
+        {
+          "spec": "aes256-gcm@openssh.com,chacha20-poly1305@openssh.com",
+          "want": [
+            "aes256-gcm@openssh.com",
+            "chacha20-poly1305@openssh.com"
+          ]
+        },
+        {
+          "spec": "aes*",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "+3des*",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "-chacha20*,aes128*",
+          "want": [
+            "aes256-gcm@openssh.com",
+            "aes192-ctr",
+            "aes256-ctr"
+          ]
+        },
+        {
+          "spec": "^aes128-gcm@openssh.com,aes256-gcm@openssh.com",
+          "want": [
+            "aes128-gcm@openssh.com",
+            "aes256-gcm@openssh.com",
+            "chacha20-poly1305@openssh.com",
+            "aes128-ctr",
+            "aes192-ctr",
+            "aes256-ctr"
+          ]
+        },
+        {
+          "spec": "+3des-cbc,aes128-cbc",
+          "want": [
+            "chacha20-poly1305@openssh.com",
+            "aes128-gcm@openssh.com",
+            "aes256-gcm@openssh.com",
+            "aes128-ctr",
+            "aes192-ctr",
+            "aes256-ctr",
+            "3des-cbc",
+            "aes128-cbc"
+          ]
+        },
+        {
+          "spec": "-*",
+          "want": []
+        },
+        {
+          "spec": "nope",
+          "want": [],
+          "rejected": true
+        }
+      ]
+    },
+    {
+      "keyword": "macs",
+      "query": "mac",
+      "defaults": [
+        "umac-64-etm@openssh.com",
+        "umac-128-etm@openssh.com",
+        "hmac-sha2-256-etm@openssh.com",
+        "hmac-sha2-512-etm@openssh.com",
+        "hmac-sha1-etm@openssh.com",
+        "umac-64@openssh.com",
+        "umac-128@openssh.com",
+        "hmac-sha2-256",
+        "hmac-sha2-512",
+        "hmac-sha1"
+      ],
+      "supported": [
+        "hmac-sha1",
+        "hmac-sha1-96",
+        "hmac-sha2-256",
+        "hmac-sha2-512",
+        "hmac-md5",
+        "hmac-md5-96",
+        "umac-64@openssh.com",
+        "umac-128@openssh.com",
+        "hmac-sha1-etm@openssh.com",
+        "hmac-sha1-96-etm@openssh.com",
+        "hmac-sha2-256-etm@openssh.com",
+        "hmac-sha2-512-etm@openssh.com",
+        "hmac-md5-etm@openssh.com",
+        "hmac-md5-96-etm@openssh.com",
+        "umac-64-etm@openssh.com",
+        "umac-128-etm@openssh.com"
+      ],
+      "cases": [
+        {
+          "spec": "-*sha1*,umac-64*",
+          "want": [
+            "umac-128-etm@openssh.com",
+            "hmac-sha2-256-etm@openssh.com",
+            "hmac-sha2-512-etm@openssh.com",
+            "umac-128@openssh.com",
+            "hmac-sha2-256",
+            "hmac-sha2-512"
+          ]
+        },
+        {
+          "spec": "+hmac-md5",
+          "want": [
+            "umac-64-etm@openssh.com",
+            "umac-128-etm@openssh.com",
+            "hmac-sha2-256-etm@openssh.com",
+            "hmac-sha2-512-etm@openssh.com",
+            "hmac-sha1-etm@openssh.com",
+            "umac-64@openssh.com",
+            "umac-128@openssh.com",
+            "hmac-sha2-256",
+            "hmac-sha2-512",
+            "hmac-sha1",
+            "hmac-md5"
+          ]
+        },
+        {
+          "spec": "^hmac-sha2-512",
+          "want": [
+            "hmac-sha2-512",
+            "umac-64-etm@openssh.com",
+            "umac-128-etm@openssh.com",
+            "hmac-sha2-256-etm@openssh.com",
+            "hmac-sha2-512-etm@openssh.com",
+            "hmac-sha1-etm@openssh.com",
+            "umac-64@openssh.com",
+            "umac-128@openssh.com",
+            "hmac-sha2-256",
+            "hmac-sha1"
+          ]
+        },
+        {
+          "spec": "hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com",
+          "want": [
+            "hmac-sha2-512-etm@openssh.com",
+            "hmac-sha2-256-etm@openssh.com"
+          ]
+        },
+        {
+          "spec": "hmac-sha2-*",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "^hmac-sha2-256-etm@openssh.com,hmac-sha2-256",
+          "want": [
+            "hmac-sha2-256-etm@openssh.com",
+            "hmac-sha2-256",
+            "umac-64-etm@openssh.com",
+            "umac-128-etm@openssh.com",
+            "hmac-sha2-512-etm@openssh.com",
+            "hmac-sha1-etm@openssh.com",
+            "umac-64@openssh.com",
+            "umac-128@openssh.com",
+            "hmac-sha2-512",
+            "hmac-sha1"
+          ]
+        },
+        {
+          "spec": "-*@openssh.com",
+          "want": [
+            "hmac-sha2-256",
+            "hmac-sha2-512",
+            "hmac-sha1"
+          ]
+        }
+      ]
+    },
+    {
+      "keyword": "hostkeyalgorithms",
+      "query": "HostKeyAlgorithms",
+      "defaults": [
+        "ssh-ed25519-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+        "sk-ssh-ed25519-cert-v01@openssh.com",
+        "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "rsa-sha2-512-cert-v01@openssh.com",
+        "rsa-sha2-256-cert-v01@openssh.com",
+        "ssh-ed25519",
+        "ecdsa-sha2-nistp256",
+        "ecdsa-sha2-nistp384",
+        "ecdsa-sha2-nistp521",
+        "sk-ssh-ed25519@openssh.com",
+        "sk-ecdsa-sha2-nistp256@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+        "rsa-sha2-512",
+        "rsa-sha2-256"
+      ],
+      "supported": [
+        "ssh-ed25519",
+        "ssh-ed25519-cert-v01@openssh.com",
+        "sk-ssh-ed25519@openssh.com",
+        "sk-ssh-ed25519-cert-v01@openssh.com",
+        "ssh-mldsa44-ed25519@openssh.com",
+        "ssh-mldsa44-ed25519-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp256",
+        "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp384",
+        "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp521",
+        "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+        "sk-ecdsa-sha2-nistp256@openssh.com",
+        "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "ssh-rsa",
+        "ssh-rsa-cert-v01@openssh.com",
+        "rsa-sha2-256",
+        "rsa-sha2-256-cert-v01@openssh.com",
+        "rsa-sha2-512",
+        "rsa-sha2-512-cert-v01@openssh.com"
+      ],
+      "cases": [
+        {
+          "spec": "ssh-ed25519*",
+          "want": [
+            "ssh-ed25519",
+            "ssh-ed25519-cert-v01@openssh.com"
+          ]
+        },
+        {
+          "spec": "+ssh-rsa",
+          "want": [
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256",
+            "ssh-rsa"
+          ]
+        },
+        {
+          "spec": "+ssh-rsa*",
+          "want": [
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256",
+            "ssh-rsa",
+            "ssh-rsa-cert-v01@openssh.com"
+          ]
+        },
+        {
+          "spec": "^rsa-sha2-*",
+          "want": [
+            "rsa-sha2-256",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com"
+          ]
+        },
+        {
+          "spec": "-*cert*",
+          "want": [
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256"
+          ]
+        },
+        {
+          "spec": "-ecdsa-*,sk-ecdsa-*,webauthn*",
+          "want": [
+            "ssh-ed25519-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "sk-ssh-ed25519@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256"
+          ]
+        },
+        {
+          "spec": "ssh-ed25519,bogus",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "rsa-sha2-256,ssh-ed25519",
+          "want": [
+            "rsa-sha2-256",
+            "ssh-ed25519"
+          ]
+        },
+        {
+          "spec": "*",
+          "want": [
+            "ssh-ed25519",
+            "ssh-ed25519-cert-v01@openssh.com",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "ssh-mldsa44-ed25519@openssh.com",
+            "ssh-mldsa44-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ssh-rsa",
+            "ssh-rsa-cert-v01@openssh.com",
+            "rsa-sha2-256",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-512-cert-v01@openssh.com"
+          ]
+        },
+        {
+          "spec": "ssh-*,!ssh-rsa",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "+ssh-mldsa44-ed25519@openssh.com",
+          "want": [
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256",
+            "ssh-mldsa44-ed25519@openssh.com"
+          ]
+        },
+        {
+          "spec": "ssh-ed25519",
+          "want": [
+            "ssh-ed25519"
+          ]
+        },
+        {
+          "spec": "+*",
+          "want": [
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256",
+            "ssh-mldsa44-ed25519@openssh.com",
+            "ssh-mldsa44-ed25519-cert-v01@openssh.com",
+            "ssh-rsa",
+            "ssh-rsa-cert-v01@openssh.com"
+          ]
+        },
+        {
+          "spec": "^*cert*",
+          "want": [
+            "ssh-ed25519-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "ssh-mldsa44-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ssh-rsa-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256"
+          ]
+        },
+        {
+          "spec": "nothing*",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "+nothing*",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "-ssh-ed25519,ssh-ed25519-cert-v01@openssh.com",
+          "want": [
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256"
+          ]
+        },
+        {
+          "spec": "ssh-ed25519,ssh-ed25519",
+          "want": [
+            "ssh-ed25519"
+          ]
+        },
+        {
+          "spec": "*ed25519,ssh-ed25519",
+          "want": [
+            "ssh-ed25519"
+          ]
+        }
+      ]
+    },
+    {
+      "keyword": "pubkeyacceptedalgorithms",
+      "query": "PubkeyAcceptedAlgorithms",
+      "defaults": [
+        "ssh-ed25519-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+        "sk-ssh-ed25519-cert-v01@openssh.com",
+        "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "rsa-sha2-512-cert-v01@openssh.com",
+        "rsa-sha2-256-cert-v01@openssh.com",
+        "ssh-ed25519",
+        "ecdsa-sha2-nistp256",
+        "ecdsa-sha2-nistp384",
+        "ecdsa-sha2-nistp521",
+        "sk-ssh-ed25519@openssh.com",
+        "sk-ecdsa-sha2-nistp256@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+        "rsa-sha2-512",
+        "rsa-sha2-256"
+      ],
+      "supported": [
+        "ssh-ed25519",
+        "ssh-ed25519-cert-v01@openssh.com",
+        "sk-ssh-ed25519@openssh.com",
+        "sk-ssh-ed25519-cert-v01@openssh.com",
+        "ssh-mldsa44-ed25519@openssh.com",
+        "ssh-mldsa44-ed25519-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp256",
+        "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp384",
+        "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp521",
+        "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+        "sk-ecdsa-sha2-nistp256@openssh.com",
+        "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "ssh-rsa",
+        "ssh-rsa-cert-v01@openssh.com",
+        "rsa-sha2-256",
+        "rsa-sha2-256-cert-v01@openssh.com",
+        "rsa-sha2-512",
+        "rsa-sha2-512-cert-v01@openssh.com"
+      ],
+      "cases": [
+        {
+          "spec": "+ssh-rsa",
+          "want": [
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256",
+            "ssh-rsa"
+          ]
+        },
+        {
+          "spec": "-rsa-*",
+          "want": [
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com"
+          ]
+        },
+        {
+          "spec": "^ssh-mldsa44*",
+          "want": [
+            "ssh-mldsa44-ed25519@openssh.com",
+            "ssh-mldsa44-ed25519-cert-v01@openssh.com",
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256"
+          ]
+        },
+        {
+          "spec": "ssh-ed25519,sk-ssh-ed25519@openssh.com",
+          "want": [
+            "ssh-ed25519",
+            "sk-ssh-ed25519@openssh.com"
+          ]
+        },
+        {
+          "spec": "*ed25519*",
+          "want": [
+            "ssh-ed25519",
+            "ssh-ed25519-cert-v01@openssh.com",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "ssh-mldsa44-ed25519@openssh.com",
+            "ssh-mldsa44-ed25519-cert-v01@openssh.com"
+          ]
+        },
+        {
+          "spec": "+!ssh-rsa",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "-ssh-rsa",
+          "want": [
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256"
+          ]
+        },
+        {
+          "spec": "^ssh-ed25519",
+          "want": [
+            "ssh-ed25519",
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256"
+          ]
+        }
+      ]
+    },
+    {
+      "keyword": "hostbasedacceptedalgorithms",
+      "query": "HostbasedAcceptedAlgorithms",
+      "defaults": [
+        "ssh-ed25519-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+        "sk-ssh-ed25519-cert-v01@openssh.com",
+        "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "rsa-sha2-512-cert-v01@openssh.com",
+        "rsa-sha2-256-cert-v01@openssh.com",
+        "ssh-ed25519",
+        "ecdsa-sha2-nistp256",
+        "ecdsa-sha2-nistp384",
+        "ecdsa-sha2-nistp521",
+        "sk-ssh-ed25519@openssh.com",
+        "sk-ecdsa-sha2-nistp256@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+        "rsa-sha2-512",
+        "rsa-sha2-256"
+      ],
+      "supported": [
+        "ssh-ed25519",
+        "ssh-ed25519-cert-v01@openssh.com",
+        "sk-ssh-ed25519@openssh.com",
+        "sk-ssh-ed25519-cert-v01@openssh.com",
+        "ssh-mldsa44-ed25519@openssh.com",
+        "ssh-mldsa44-ed25519-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp256",
+        "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp384",
+        "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+        "ecdsa-sha2-nistp521",
+        "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+        "sk-ecdsa-sha2-nistp256@openssh.com",
+        "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+        "ssh-rsa",
+        "ssh-rsa-cert-v01@openssh.com",
+        "rsa-sha2-256",
+        "rsa-sha2-256-cert-v01@openssh.com",
+        "rsa-sha2-512",
+        "rsa-sha2-512-cert-v01@openssh.com"
+      ],
+      "cases": [
+        {
+          "spec": "-*cert*",
+          "want": [
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256"
+          ]
+        },
+        {
+          "spec": "+ssh-rsa",
+          "want": [
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256",
+            "ssh-rsa"
+          ]
+        },
+        {
+          "spec": "^ssh-rsa",
+          "want": [
+            "ssh-rsa",
+            "ssh-ed25519-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+            "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+            "sk-ssh-ed25519-cert-v01@openssh.com",
+            "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+            "rsa-sha2-512-cert-v01@openssh.com",
+            "rsa-sha2-256-cert-v01@openssh.com",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256"
+          ]
+        },
+        {
+          "spec": "ssh-ed25519",
+          "want": [
+            "ssh-ed25519"
+          ]
+        }
+      ]
+    },
+    {
+      "keyword": "casignaturealgorithms",
+      "query": "sig",
+      "defaults": [
+        "ssh-ed25519",
+        "ecdsa-sha2-nistp256",
+        "ecdsa-sha2-nistp384",
+        "ecdsa-sha2-nistp521",
+        "sk-ssh-ed25519@openssh.com",
+        "sk-ecdsa-sha2-nistp256@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+        "rsa-sha2-512",
+        "rsa-sha2-256"
+      ],
+      "supported": [
+        "ssh-ed25519",
+        "sk-ssh-ed25519@openssh.com",
+        "ssh-mldsa44-ed25519@openssh.com",
+        "ecdsa-sha2-nistp256",
+        "ecdsa-sha2-nistp384",
+        "ecdsa-sha2-nistp521",
+        "sk-ecdsa-sha2-nistp256@openssh.com",
+        "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+        "ssh-rsa",
+        "rsa-sha2-256",
+        "rsa-sha2-512"
+      ],
+      "cases": [
+        {
+          "spec": "+ssh-rsa",
+          "want": [
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256",
+            "ssh-rsa"
+          ]
+        },
+        {
+          "spec": "-rsa-*",
+          "want": [
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com"
+          ]
+        },
+        {
+          "spec": "^rsa-sha2-256",
+          "want": [
+            "rsa-sha2-256",
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512"
+          ]
+        },
+        {
+          "spec": "ssh-ed25519",
+          "want": [
+            "ssh-ed25519"
+          ]
+        },
+        {
+          "spec": "ssh-ed25519*",
+          "want": [
+            "ssh-ed25519"
+          ]
+        },
+        {
+          "spec": "ssh-ed25519-cert-v01@openssh.com",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "*cert*",
+          "want": [],
+          "rejected": true
+        },
+        {
+          "spec": "+*",
+          "want": [
+            "ssh-ed25519",
+            "ecdsa-sha2-nistp256",
+            "ecdsa-sha2-nistp384",
+            "ecdsa-sha2-nistp521",
+            "sk-ssh-ed25519@openssh.com",
+            "sk-ecdsa-sha2-nistp256@openssh.com",
+            "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+            "rsa-sha2-512",
+            "rsa-sha2-256",
+            "ssh-mldsa44-ed25519@openssh.com",
+            "ssh-rsa"
+          ]
+        },
+        {
+          "spec": "-*",
+          "want": []
+        }
+      ]
+    }
+  ],
+  "client": [
+    {
+      "name": "lex/plain",
+      "files": {
+        "config": "Port 2201\n"
+      },
+      "host": "x",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2201"
+        ]
+      }
+    },
+    {
+      "name": "lex/equals",
+      "files": {
+        "config": "Port=2202\n"
+      },
+      "host": "x",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2202"
+        ]
+      }
+    },
+    {
+      "name": "lex/spaced-equals",
+      "files": {
+        "config": "Port = 2203\n"
+      },
+      "host": "x",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2203"
+        ]
+      }
+    },
+    {
+      "name": "lex/tab-equals",
+      "files": {
+        "config": "User\t=\tbob\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "bob"
+        ]
+      }
+    },
+    {
+      "name": "lex/quoted",
+      "files": {
+        "config": "Port \"2205\"\n"
+      },
+      "host": "x",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2205"
+        ]
+      }
+    },
+    {
+      "name": "lex/trailing-comment",
+      "files": {
+        "config": "Port 2206 # c\n"
+      },
+      "host": "x",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2206"
+        ]
+      }
+    },
+    {
+      "name": "lex/hash-inside-word",
+      "files": {
+        "config": "User bob#c\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "bob#c"
+        ]
+      }
+    },
+    {
+      "name": "lex/crlf",
+      "files": {
+        "config": "Port 2209\r\nUser al\r\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "2209"
+        ],
+        "user": [
+          "al"
+        ]
+      }
+    },
+    {
+      "name": "lex/keyword-case",
+      "files": {
+        "config": "pOrT 2210\n"
+      },
+      "host": "x",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2210"
+        ]
+      }
+    },
+    {
+      "name": "lex/leading-blanks",
+      "files": {
+        "config": "\t  Port\t2211\n"
+      },
+      "host": "x",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2211"
+        ]
+      }
+    },
+    {
+      "name": "lex/double-quotes-space",
+      "files": {
+        "config": "User \"a b\"\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "a b"
+        ]
+      }
+    },
+    {
+      "name": "lex/single-quotes-space",
+      "files": {
+        "config": "User 'a b'\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "a b"
+        ]
+      }
+    },
+    {
+      "name": "lex/hash-in-quotes",
+      "files": {
+        "config": "User \"a#b\" # c\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "a#b"
+        ]
+      }
+    },
+    {
+      "name": "lex/quoted-keyword",
+      "files": {
+        "config": "\"User\" bob\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "bob"
+        ]
+      }
+    },
+    {
+      "name": "lex/escaped-space",
+      "files": {
+        "config": "User a\\ b\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "a b"
+        ]
+      }
+    },
+    {
+      "name": "lex/escaped-quote",
+      "files": {
+        "config": "User a\\\"b\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "a\"b"
+        ]
+      }
+    },
+    {
+      "name": "lex/form-feed-at-end",
+      "files": {
+        "config": "User bob\f\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "bob"
+        ]
+      }
+    },
+    {
+      "name": "lex/quotes-mid-word",
+      "files": {
+        "config": "User a\"b c\"d\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "ab cd"
+        ]
+      }
+    },
+    {
+      "name": "lex/indented-comment",
+      "files": {
+        "config": "   # hello\nUser z\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "z"
+        ]
+      }
+    },
+    {
+      "name": "lex/equals-quoted",
+      "files": {
+        "config": "User=\"q r\"\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "q r"
+        ]
+      }
+    },
+    {
+      "name": "lex/equals-quoted-comment",
+      "files": {
+        "config": "User = \"q r\" #c\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "q r"
+        ]
+      }
+    },
+    {
+      "name": "lex/no-final-newline",
+      "files": {
+        "config": "User nonl"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "nonl"
+        ]
+      }
+    },
+    {
+      "name": "lex/leading-equals",
+      "files": {
+        "config": "=Port 2222\n"
+      },
+      "host": "x",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2222"
+        ]
+      }
+    },
+    {
+      "name": "lex/leading-blank-equals",
+      "files": {
+        "config": "  = Port 2222\n"
+      },
+      "host": "x",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2222"
+        ]
+      }
+    },
+    {
+      "name": "lex/nul-ends-line",
+      "files": {
+        "config": "Port 2222\u0000 junk\nUser afternul\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "2222"
+        ],
+        "user": [
+          "afternul"
+        ]
+      }
+    },
+    {
+      "name": "lex/backslash-n-literal",
+      "files": {
+        "config": "User a\\nb\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "a\\nb"
+        ]
+      }
+    },
+    {
+      "name": "lex/backslash-backslash",
+      "files": {
+        "config": "User ab\\\\\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "ab\\"
+        ]
+      }
+    },
+    {
+      "name": "lex/escaped-space-in-quotes",
+      "files": {
+        "config": "User \"a\\ b\"\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "a\\ b"
+        ]
+      }
+    },
+    {
+      "name": "lex/apostrophe-in-double",
+      "files": {
+        "config": "User \"it's\"\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "it's"
+        ]
+      }
+    },
+    {
+      "name": "lex/hash-after-quote",
+      "files": {
+        "config": "User \"a\"#b\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "a#b"
+        ]
+      }
+    },
+    {
+      "name": "lex/comment-after-quote",
+      "files": {
+        "config": "User \"a\" #b\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "a"
+        ]
+      }
+    },
+    {
+      "name": "lex/cr-inside-argument",
+      "files": {
+        "config": "User a\rb\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "a\rb"
+        ]
+      }
+    },
+    {
+      "name": "lex/tab-separated-args",
+      "files": {
+        "config": "SendEnv\tA\tB\n"
+      },
+      "host": "x",
+      "keys": [
+        "sendenv"
+      ],
+      "want": {
+        "sendenv": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    {
+      "name": "lex/unclosed-quote-in-keyword-is-skipped",
+      "files": {
+        "config": "\"User bob\nPort 2222\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "2222"
+        ]
+      },
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "lex/reject-unbalanced-quote",
+      "files": {
+        "config": "User \"ab\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: invalid quotes\r"
+    },
+    {
+      "name": "lex/reject-no-argument",
+      "files": {
+        "config": "User\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: no argument after keyword \"user\"\r"
+    },
+    {
+      "name": "lex/reject-equals-no-argument",
+      "files": {
+        "config": "User=\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: no argument after keyword \"user\"\r"
+    },
+    {
+      "name": "lex/reject-only-comment",
+      "files": {
+        "config": "User   # c\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: Missing argument.\r"
+    },
+    {
+      "name": "lex/reject-lone-form-feed",
+      "files": {
+        "config": "\f\nUser ff\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: no argument after keyword \"\\014\"\r"
+    },
+    {
+      "name": "lex/reject-unbalanced-quote-in-command",
+      "files": {
+        "config": "ProxyCommand echo \"unterminated\n"
+      },
+      "host": "x",
+      "keys": [
+        "proxycommand"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: invalid quotes\r"
+    },
+    {
+      "name": "lex/reject-apostrophe-in-command",
+      "files": {
+        "config": "LocalCommand echo it's\n"
+      },
+      "host": "x",
+      "keys": [
+        "localcommand"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: invalid quotes\r"
+    },
+    {
+      "name": "raw/proxycommand",
+      "files": {
+        "config": "ProxyCommand ssh -W %h:%p \"bastion host\"  # not a comment\n"
+      },
+      "host": "x",
+      "keys": [
+        "proxycommand"
+      ],
+      "want": {
+        "proxycommand": [
+          "ssh -W %h:%p \"bastion host\"  # not a comment"
+        ]
+      }
+    },
+    {
+      "name": "raw/proxycommand-equals",
+      "files": {
+        "config": "ProxyCommand = nc %h %p\n"
+      },
+      "host": "x",
+      "keys": [
+        "proxycommand"
+      ],
+      "want": {
+        "proxycommand": [
+          "nc %h %p"
+        ]
+      }
+    },
+    {
+      "name": "raw/proxycommand-double-equals",
+      "files": {
+        "config": "ProxyCommand == nc %h %p\n"
+      },
+      "host": "x",
+      "keys": [
+        "proxycommand"
+      ],
+      "want": {
+        "proxycommand": [
+          "nc %h %p"
+        ]
+      }
+    },
+    {
+      "name": "raw/localcommand",
+      "files": {
+        "config": "LocalCommand echo \"hi there\" # c\n"
+      },
+      "host": "x",
+      "keys": [
+        "localcommand"
+      ],
+      "want": {
+        "localcommand": [
+          "echo \"hi there\" # c"
+        ]
+      }
+    },
+    {
+      "name": "raw/remotecommand",
+      "files": {
+        "config": "RemoteCommand tmux new -A -s 'main' # c\n"
+      },
+      "host": "x",
+      "keys": [
+        "remotecommand"
+      ],
+      "want": {
+        "remotecommand": [
+          "tmux new -A -s 'main' # c"
+        ]
+      }
+    },
+    {
+      "name": "raw/knownhostscommand",
+      "files": {
+        "config": "KnownHostsCommand /bin/echo \"a b\" #c\n"
+      },
+      "host": "x",
+      "keys": [
+        "knownhostscommand"
+      ],
+      "want": {
+        "knownhostscommand": [
+          "/bin/echo \"a b\" #c"
+        ]
+      }
+    },
+    {
+      "name": "raw/versionaddendum",
+      "files": {
+        "config": "VersionAddendum foo  bar #c\n"
+      },
+      "host": "x",
+      "keys": [
+        "versionaddendum"
+      ],
+      "want": {
+        "versionaddendum": [
+          "foo  bar #c"
+        ]
+      }
+    },
+    {
+      "name": "combine/first-wins",
+      "files": {
+        "config": "KexAlgorithms curve25519-sha256\nKexAlgorithms ecdh-sha2-nistp256\n"
+      },
+      "host": "x",
+      "keys": [
+        "kexalgorithms"
+      ],
+      "want": {
+        "kexalgorithms": [
+          "curve25519-sha256"
+        ]
+      }
+    },
+    {
+      "name": "combine/identityfile",
+      "files": {
+        "config": "IdentityFile ~/.ssh/a\nIdentityFile ~/.ssh/b\nIdentityFile ~/.ssh/a\n"
+      },
+      "host": "x",
+      "keys": [
+        "identityfile"
+      ],
+      "want": {
+        "identityfile": [
+          "~/.ssh/a",
+          "~/.ssh/b"
+        ]
+      }
+    },
+    {
+      "name": "combine/identityfile-none",
+      "files": {
+        "config": "IdentityFile none\nIdentityFile ~/.ssh/k\n"
+      },
+      "host": "x",
+      "keys": [
+        "identityfile"
+      ],
+      "want": {
+        "identityfile": [
+          "none",
+          "~/.ssh/k"
+        ]
+      }
+    },
+    {
+      "name": "combine/certificatefile",
+      "files": {
+        "config": "CertificateFile ~/.ssh/a\nCertificateFile ~/.ssh/b\nCertificateFile ~/.ssh/a\n"
+      },
+      "host": "x",
+      "keys": [
+        "certificatefile"
+      ],
+      "want": {
+        "certificatefile": [
+          "~/.ssh/a",
+          "~/.ssh/b"
+        ]
+      }
+    },
+    {
+      "name": "combine/sendenv",
+      "files": {
+        "config": "SendEnv LANG LC_*\nSendEnv FOO\nSendEnv -LC_*\nSendEnv BAR LANG\n"
+      },
+      "host": "x",
+      "keys": [
+        "sendenv"
+      ],
+      "want": {
+        "sendenv": [
+          "LANG",
+          "FOO",
+          "BAR",
+          "LANG"
+        ]
+      }
+    },
+    {
+      "name": "combine/sendenv-remove-all",
+      "files": {
+        "config": "SendEnv A B\nSendEnv -*\n"
+      },
+      "host": "x",
+      "keys": [
+        "sendenv"
+      ],
+      "default": [
+        "sendenv"
+      ]
+    },
+    {
+      "name": "combine/setenv-first-line",
+      "files": {
+        "config": "SetEnv A=1 B=2\nSetEnv C=3\n"
+      },
+      "host": "x",
+      "keys": [
+        "setenv"
+      ],
+      "want": {
+        "setenv": [
+          "A=1",
+          "B=2"
+        ]
+      }
+    },
+    {
+      "name": "combine/dynamicforward",
+      "files": {
+        "config": "DynamicForward 1080\nDynamicForward 1081\nDynamicForward 1080\n"
+      },
+      "host": "x",
+      "keys": [
+        "dynamicforward"
+      ],
+      "want": {
+        "dynamicforward": [
+          "1080",
+          "1081"
+        ]
+      }
+    },
+    {
+      "name": "combine/userknownhostsfile",
+      "files": {
+        "config": "UserKnownHostsFile /a /b\nUserKnownHostsFile /c\n"
+      },
+      "host": "x",
+      "keys": [
+        "userknownhostsfile"
+      ],
+      "want": {
+        "userknownhostsfile": [
+          "/a /b"
+        ]
+      }
+    },
+    {
+      "name": "combine/globalknownhostsfile",
+      "files": {
+        "config": "GlobalKnownHostsFile /a /b\nGlobalKnownHostsFile /c\n"
+      },
+      "host": "x",
+      "keys": [
+        "globalknownhostsfile"
+      ],
+      "want": {
+        "globalknownhostsfile": [
+          "/a /b"
+        ]
+      }
+    },
+    {
+      "name": "combine/canonicaldomains",
+      "files": {
+        "config": "CanonicalDomains a.test b.test\nCanonicalDomains c.test\n"
+      },
+      "host": "x",
+      "keys": [
+        "canonicaldomains"
+      ],
+      "want": {
+        "canonicaldomains": [
+          "a.test b.test"
+        ]
+      }
+    },
+    {
+      "name": "combine/proxyjump",
+      "files": {
+        "config": "ProxyJump a,b\nProxyJump c\n"
+      },
+      "host": "x",
+      "keys": [
+        "proxyjump"
+      ],
+      "want": {
+        "proxyjump": [
+          "a,b"
+        ]
+      }
+    },
+    {
+      "name": "combine/permitremoteopen",
+      "files": {
+        "config": "PermitRemoteOpen a:1 b:2\nPermitRemoteOpen c:3\n"
+      },
+      "host": "x",
+      "keys": [
+        "permitremoteopen"
+      ],
+      "want": {
+        "permitremoteopen": [
+          "a:1 b:2"
+        ]
+      }
+    },
+    {
+      "name": "alias/pubkeyacceptedkeytypes",
+      "files": {
+        "config": "PubkeyAcceptedKeyTypes ssh-ed25519\nPubkeyAcceptedAlgorithms rsa-sha2-512\n"
+      },
+      "host": "x",
+      "keys": [
+        "pubkeyacceptedalgorithms"
+      ],
+      "want": {
+        "pubkeyacceptedalgorithms": [
+          "ssh-ed25519"
+        ]
+      }
+    },
+    {
+      "name": "alias/pubkeyacceptedkeytypes-second",
+      "files": {
+        "config": "PubkeyAcceptedAlgorithms rsa-sha2-512\nPubkeyAcceptedKeyTypes ssh-ed25519\n"
+      },
+      "host": "x",
+      "keys": [
+        "pubkeyacceptedalgorithms"
+      ],
+      "want": {
+        "pubkeyacceptedalgorithms": [
+          "rsa-sha2-512"
+        ]
+      }
+    },
+    {
+      "name": "alias/hostbasedkeytypes",
+      "files": {
+        "config": "HostbasedKeyTypes ssh-ed25519\nHostbasedAcceptedAlgorithms rsa-sha2-512\n"
+      },
+      "host": "x",
+      "keys": [
+        "hostbasedacceptedalgorithms"
+      ],
+      "want": {
+        "hostbasedacceptedalgorithms": [
+          "ssh-ed25519"
+        ]
+      }
+    },
+    {
+      "name": "alias/identityfile2",
+      "files": {
+        "config": "IdentityFile2 ~/.ssh/old\nIdentityFile ~/.ssh/new\n"
+      },
+      "host": "x",
+      "keys": [
+        "identityfile"
+      ],
+      "want": {
+        "identityfile": [
+          "~/.ssh/old",
+          "~/.ssh/new"
+        ]
+      }
+    },
+    {
+      "name": "alias/challengeresponse",
+      "files": {
+        "config": "ChallengeResponseAuthentication no\nKbdInteractiveAuthentication yes\n"
+      },
+      "host": "x",
+      "keys": [
+        "kbdinteractiveauthentication"
+      ],
+      "want": {
+        "kbdinteractiveauthentication": [
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "alias/keepalive",
+      "files": {
+        "config": "KeepAlive no\nTCPKeepAlive yes\n"
+      },
+      "host": "x",
+      "keys": [
+        "tcpkeepalive"
+      ],
+      "want": {
+        "tcpkeepalive": [
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "alias/smartcarddevice",
+      "files": {
+        "config": "SmartcardDevice /tmp/a\nPKCS11Provider /tmp/b\n"
+      },
+      "host": "x",
+      "keys": [
+        "pkcs11provider"
+      ],
+      "want": {
+        "pkcs11provider": [
+          "/tmp/a"
+        ]
+      }
+    },
+    {
+      "name": "host/case-pattern-lower-arg-upper",
+      "files": {
+        "config": "Host foo\n  User matched\n"
+      },
+      "host": "FOO",
+      "keys": [
+        "hostname",
+        "user"
+      ],
+      "default": [
+        "hostname",
+        "user"
+      ]
+    },
+    {
+      "name": "host/case-pattern-upper-arg-lower",
+      "files": {
+        "config": "Host FOO\n  User matched\n"
+      },
+      "host": "foo",
+      "keys": [
+        "hostname",
+        "user"
+      ],
+      "default": [
+        "hostname",
+        "user"
+      ]
+    },
+    {
+      "name": "host/case-both-upper",
+      "files": {
+        "config": "Host FOO\n  User matched\n"
+      },
+      "host": "FOO",
+      "keys": [
+        "hostname",
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      },
+      "default": [
+        "hostname"
+      ]
+    },
+    {
+      "name": "host/negation-after",
+      "files": {
+        "config": "Host * !bar\n  User matched\n"
+      },
+      "host": "bar",
+      "keys": [
+        "user"
+      ],
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "host/negation-before",
+      "files": {
+        "config": "Host !bar *\n  User matched\n"
+      },
+      "host": "bar",
+      "keys": [
+        "user"
+      ],
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "host/negation-other-host",
+      "files": {
+        "config": "Host !bar *\n  User matched\n"
+      },
+      "host": "baz",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "host/negation-alone",
+      "files": {
+        "config": "Host !bar\n  User matched\n"
+      },
+      "host": "baz",
+      "keys": [
+        "user"
+      ],
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "host/negation-cancels-own-line",
+      "files": {
+        "config": "Host a !a\n Port 5\n"
+      },
+      "host": "a",
+      "keys": [
+        "port"
+      ],
+      "default": [
+        "port"
+      ]
+    },
+    {
+      "name": "host/comma-is-not-a-separator",
+      "files": {
+        "config": "Host a,b\n  User matched\n"
+      },
+      "host": "a",
+      "keys": [
+        "user"
+      ],
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "host/quoted-pattern",
+      "files": {
+        "config": "Host \"a\" b\n  User matched\n"
+      },
+      "host": "a",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "host/equals",
+      "files": {
+        "config": "Host=a\n  User matched\n"
+      },
+      "host": "a",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "host/comment-is-not-a-pattern",
+      "files": {
+        "config": "Host a # b\n  User matched\n"
+      },
+      "host": "b",
+      "keys": [
+        "user"
+      ],
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "host/second-pattern",
+      "files": {
+        "config": "Host a b c\n  User matched\n"
+      },
+      "host": "b",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "host/question-mark",
+      "files": {
+        "config": "Host web?\n Port 5\n"
+      },
+      "host": "web1",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "5"
+        ]
+      }
+    },
+    {
+      "name": "host/question-mark-needs-one",
+      "files": {
+        "config": "Host web?\n Port 5\n"
+      },
+      "host": "web10",
+      "keys": [
+        "port"
+      ],
+      "default": [
+        "port"
+      ]
+    },
+    {
+      "name": "host/brackets-are-literal",
+      "files": {
+        "config": "Host web[12]\n Port 5\n"
+      },
+      "host": "web1",
+      "keys": [
+        "port"
+      ],
+      "default": [
+        "port"
+      ]
+    },
+    {
+      "name": "host/hash-in-pattern",
+      "files": {
+        "config": "Host a#b\n Port 5\n"
+      },
+      "host": "a#b",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "5"
+        ]
+      }
+    },
+    {
+      "name": "host/star-first",
+      "files": {
+        "config": "Host *\n  User star\nHost db\n  User db\n  Port 5\n"
+      },
+      "host": "db",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "5"
+        ],
+        "user": [
+          "star"
+        ]
+      }
+    },
+    {
+      "name": "host/specific-first",
+      "files": {
+        "config": "Host db\n  User db\nHost *\n  User star\n  Port 5\n"
+      },
+      "host": "db",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "5"
+        ],
+        "user": [
+          "db"
+        ]
+      }
+    },
+    {
+      "name": "host/global-then-host",
+      "files": {
+        "config": "User top\nHost db\n  User db\n  Port 5\n"
+      },
+      "host": "db",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "5"
+        ],
+        "user": [
+          "top"
+        ]
+      }
+    },
+    {
+      "name": "host/suffix-wildcard",
+      "files": {
+        "config": "Host *.example.com\n  User corp\nHost *\n  User star\n"
+      },
+      "host": "a.example.com",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "corp"
+        ]
+      }
+    },
+    {
+      "name": "host/suffix-wildcard-miss",
+      "files": {
+        "config": "Host *.example.com\n  User corp\nHost *\n  User star\n"
+      },
+      "host": "example.com",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "star"
+        ]
+      }
+    },
+    {
+      "name": "host/reject-no-pattern",
+      "files": {
+        "config": "Host\n Port 5\n"
+      },
+      "host": "a",
+      "keys": [
+        "port"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: no argument after keyword \"host\"\r"
+    },
+    {
+      "name": "host/reject-empty-pattern",
+      "files": {
+        "config": "Host \"\"\n Port 5\n"
+      },
+      "host": "a",
+      "keys": [
+        "port"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: keyword host empty argument\r"
+    },
+    {
+      "name": "host/hostname-lowercased",
+      "files": {
+        "config": "Host a\n  HostName A.Example.COM\n"
+      },
+      "host": "a",
+      "keys": [
+        "hostname"
+      ],
+      "want": {
+        "hostname": [
+          "a.example.com"
+        ]
+      }
+    },
+    {
+      "name": "host/hostname-token",
+      "files": {
+        "config": "HostName %h.example.com\n"
+      },
+      "host": "Web1",
+      "keys": [
+        "hostname"
+      ],
+      "want": {
+        "hostname": [
+          "web1.example.com"
+        ]
+      }
+    },
+    {
+      "name": "host/hostname-percent",
+      "files": {
+        "config": "HostName %h%%x\n"
+      },
+      "host": "a",
+      "keys": [
+        "hostname"
+      ],
+      "want": {
+        "hostname": [
+          "a%x"
+        ]
+      }
+    },
+    {
+      "name": "match/host-sees-hostname",
+      "files": {
+        "config": "Host al\n  HostName real.test\nMatch host real.test\n  User matched\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "user"
+      ],
+      "want": {
+        "hostname": [
+          "real.test"
+        ],
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/host-sees-expanded-hostname",
+      "files": {
+        "config": "Host al\n  HostName %h.real.test\nMatch host al.real.test\n  User matched\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "user"
+      ],
+      "want": {
+        "hostname": [
+          "al.real.test"
+        ],
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/host-before-hostname",
+      "files": {
+        "config": "Match host real.test\n  User early\nHost al\n  HostName real.test\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "user"
+      ],
+      "want": {
+        "hostname": [
+          "real.test"
+        ]
+      },
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "match/host-ignores-case-pattern",
+      "files": {
+        "config": "Match host FOO\n  User matched\n"
+      },
+      "host": "foo",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/host-ignores-case-arg",
+      "files": {
+        "config": "Match host foo\n  User matched\n"
+      },
+      "host": "FOO",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/originalhost",
+      "files": {
+        "config": "Host al\n  HostName real.test\nMatch originalhost al\n  User matched\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/originalhost-ignores-case",
+      "files": {
+        "config": "Match originalhost foo\n  User matched\n"
+      },
+      "host": "FOO",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/host-list-negated-hit",
+      "files": {
+        "config": "Match host *.test,!bad.test\n  User matched\n"
+      },
+      "host": "bad.test",
+      "keys": [
+        "user"
+      ],
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "match/host-list-negated-miss",
+      "files": {
+        "config": "Match host *.test,!bad.test\n  User matched\n"
+      },
+      "host": "ok.test",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/not-host",
+      "files": {
+        "config": "Match !host a\n  User matched\n"
+      },
+      "host": "b",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/not-host-hit",
+      "files": {
+        "config": "Match !host a\n  User matched\n"
+      },
+      "host": "a",
+      "keys": [
+        "user"
+      ],
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "match/host-attached",
+      "files": {
+        "config": "Match host=a\n  User matched\n"
+      },
+      "host": "a",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/all",
+      "files": {
+        "config": "Host a\n  Port 1\nMatch all\n  User matched\n"
+      },
+      "host": "b",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      },
+      "default": [
+        "port"
+      ]
+    },
+    {
+      "name": "match/all-upper",
+      "files": {
+        "config": "MATCH ALL\n  User matched\n"
+      },
+      "host": "b",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/criterion-upper",
+      "files": {
+        "config": "Match HOST b\n  User matched\n"
+      },
+      "host": "b",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/all-with-comment",
+      "files": {
+        "config": "Match all # c\n User nf\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "nf"
+        ]
+      }
+    },
+    {
+      "name": "match/host-and-originalhost",
+      "files": {
+        "config": "Host al\n HostName r.test\nMatch host r.test originalhost al\n  User matched\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "match/host-and-originalhost-miss",
+      "files": {
+        "config": "Host al\n HostName r.test\nMatch host r.test originalhost zz\n  User matched\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "match/host-then-all",
+      "files": {
+        "config": "Match host al all\n User nf\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "nf"
+        ]
+      }
+    },
+    {
+      "name": "match/host-then-all-miss",
+      "files": {
+        "config": "Match host al all\n User nf\n"
+      },
+      "host": "zz",
+      "keys": [
+        "user"
+      ],
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "match/quoted-list-keeps-space",
+      "files": {
+        "config": "Match host \"a, b\"\n Port 5\n"
+      },
+      "host": "b",
+      "keys": [
+        "port"
+      ],
+      "default": [
+        "port"
+      ]
+    },
+    {
+      "name": "match/all-restores-global",
+      "files": {
+        "config": "Host zz\n Port 5\nMatch all\nUser everyone\n"
+      },
+      "host": "a",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "user": [
+          "everyone"
+        ]
+      },
+      "default": [
+        "port"
+      ]
+    },
+    {
+      "name": "match/reject-all-then-more",
+      "files": {
+        "config": "Match all host x\n User nf\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: 'all' cannot be combined with other Match attributes\r"
+    },
+    {
+      "name": "match/reject-unknown-criterion",
+      "files": {
+        "config": "Match bogus x\n User nf\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "Unsupported Match attribute bogus\r"
+    },
+    {
+      "name": "match/reject-missing-argument",
+      "files": {
+        "config": "Match host\n User nf\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: missing argument for Match 'host'\r"
+    },
+    {
+      "name": "match/reject-two-arguments",
+      "files": {
+        "config": "Match host a b\n Port 5\n"
+      },
+      "host": "b",
+      "keys": [
+        "port"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: missing argument for Match 'b'\r"
+    },
+    {
+      "name": "final/all-comes-last",
+      "files": {
+        "config": "Match final all\n  User matched\nHost *\n User first\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "first"
+        ]
+      }
+    },
+    {
+      "name": "final/alone",
+      "files": {
+        "config": "Match final\n Port 5\n"
+      },
+      "host": "al",
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "5"
+        ]
+      }
+    },
+    {
+      "name": "final/host-sees-hostname",
+      "files": {
+        "config": "Host al\n HostName R.test\nMatch final host r.test\n  User matched\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "user"
+      ],
+      "want": {
+        "hostname": [
+          "r.test"
+        ],
+        "user": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "name": "final/host-block-for-hostname",
+      "files": {
+        "config": "Host al\n HostName real.test\nHost real.test\n Port 2222\nMatch final all\n User f\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "port",
+        "user"
+      ],
+      "want": {
+        "hostname": [
+          "real.test"
+        ],
+        "port": [
+          "2222"
+        ],
+        "user": [
+          "f"
+        ]
+      }
+    },
+    {
+      "name": "final/no-pass-no-hostname-block",
+      "files": {
+        "config": "Host al\n HostName real.test\nHost real.test\n Port 2222\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "port",
+        "user"
+      ],
+      "want": {
+        "hostname": [
+          "real.test"
+        ]
+      },
+      "default": [
+        "port",
+        "user"
+      ]
+    },
+    {
+      "name": "final/alias-block-not-read-again",
+      "files": {
+        "config": "Match final all\n User f\nHost al\n HostName real.test\n IdentityFile ~/x\n Port 2\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "identityfile",
+        "port",
+        "user"
+      ],
+      "want": {
+        "hostname": [
+          "real.test"
+        ],
+        "identityfile": [
+          "~/x"
+        ],
+        "port": [
+          "2"
+        ],
+        "user": [
+          "f"
+        ]
+      }
+    },
+    {
+      "name": "final/not-final",
+      "files": {
+        "config": "Match !final all\n User nf\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "nf"
+        ]
+      }
+    },
+    {
+      "name": "final/not-final-host",
+      "files": {
+        "config": "Match !final host al\n User nf\n"
+      },
+      "host": "al",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "nf"
+        ]
+      }
+    },
+    {
+      "name": "final/host-lowercased",
+      "files": {
+        "config": "Host Web1\n Port 1\n User first\nHost web1\n Compression yes\nMatch final all\n"
+      },
+      "host": "Web1",
+      "keys": [
+        "compression",
+        "port",
+        "user"
+      ],
+      "want": {
+        "compression": [
+          "yes"
+        ],
+        "port": [
+          "1"
+        ],
+        "user": [
+          "first"
+        ]
+      }
+    },
+    {
+      "name": "final/match-host-late",
+      "files": {
+        "config": "Match final host real.test\n User late\nHost al\n HostName real.test\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "user"
+      ],
+      "want": {
+        "hostname": [
+          "real.test"
+        ],
+        "user": [
+          "late"
+        ]
+      }
+    },
+    {
+      "name": "final/hostname-not-replaced",
+      "files": {
+        "config": "Host al\n HostName one.test\nHost one.test\n HostName two.test\n Port 5\nMatch final all\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "port"
+      ],
+      "want": {
+        "hostname": [
+          "one.test"
+        ],
+        "port": [
+          "5"
+        ]
+      }
+    },
+    {
+      "name": "final/originalhost",
+      "files": {
+        "config": "Host al\n HostName one.test\nMatch final originalhost al\n Port 5\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "port"
+      ],
+      "want": {
+        "hostname": [
+          "one.test"
+        ],
+        "port": [
+          "5"
+        ]
+      }
+    },
+    {
+      "name": "final/sendenv-repeats",
+      "files": {
+        "config": "SendEnv A\nMatch final all\n User f\n"
+      },
+      "host": "al",
+      "keys": [
+        "sendenv",
+        "user"
+      ],
+      "want": {
+        "sendenv": [
+          "A",
+          "A"
+        ],
+        "user": [
+          "f"
+        ]
+      }
+    },
+    {
+      "name": "final/forwards-do-not-repeat",
+      "files": {
+        "config": "DynamicForward 1080\nMatch final all\n User f\n"
+      },
+      "host": "al",
+      "keys": [
+        "dynamicforward",
+        "user"
+      ],
+      "want": {
+        "dynamicforward": [
+          "1080"
+        ],
+        "user": [
+          "f"
+        ]
+      }
+    },
+    {
+      "name": "final/identityfile-does-not-repeat",
+      "files": {
+        "config": "IdentityFile ~/.ssh/a\nMatch final all\n User f\n"
+      },
+      "host": "al",
+      "keys": [
+        "identityfile",
+        "user"
+      ],
+      "want": {
+        "identityfile": [
+          "~/.ssh/a"
+        ],
+        "user": [
+          "f"
+        ]
+      }
+    },
+    {
+      "name": "final/canonicalize-rereads",
+      "files": {
+        "config": "CanonicalizeHostname yes\nHost al\n HostName real\nHost real\n Port 2222\nMatch final all\n Compression yes\n"
+      },
+      "host": "al",
+      "keys": [
+        "compression",
+        "hostname",
+        "port"
+      ],
+      "want": {
+        "compression": [
+          "yes"
+        ],
+        "hostname": [
+          "real"
+        ],
+        "port": [
+          "2222"
+        ]
+      }
+    },
+    {
+      "name": "final/canonicalize-alone-rereads",
+      "files": {
+        "config": "CanonicalizeHostname yes\nHost al\n HostName real\nHost real\n Port 2222\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "port"
+      ],
+      "want": {
+        "hostname": [
+          "real"
+        ],
+        "port": [
+          "2222"
+        ]
+      }
+    },
+    {
+      "name": "include/host-does-not-leak",
+      "files": {
+        "a.conf": "Host other\n  User fromother\n",
+        "config": "Include {{DIR}}/a.conf\nPort 2222\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "2222"
+        ]
+      },
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "include/inside-matching-host",
+      "files": {
+        "b.conf": "User incuser\nHost zzz\n Port 99\n",
+        "config": "Host x\n  Include {{DIR}}/b.conf\n  Port 2222\nHost *\n User star\n Port 1\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "2222"
+        ],
+        "user": [
+          "incuser"
+        ]
+      }
+    },
+    {
+      "name": "include/inside-other-host",
+      "files": {
+        "b.conf": "User incuser\nHost zzz\n Port 99\n",
+        "config": "Host y\n  Include {{DIR}}/b.conf\n  Port 2222\nHost *\n User star\n Port 1\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "1"
+        ],
+        "user": [
+          "star"
+        ]
+      }
+    },
+    {
+      "name": "include/inactive-file-cannot-match",
+      "files": {
+        "c.conf": "Host *\n User innerstar\nMatch all\n Port 77\n",
+        "config": "Host y\n  Include {{DIR}}/c.conf\nHost *\n User outer\n Port 1\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "1"
+        ],
+        "user": [
+          "outer"
+        ]
+      }
+    },
+    {
+      "name": "include/inner-host-narrows",
+      "files": {
+        "config": "Host x\n  Include {{DIR}}/e.conf\n  Port 2222\n",
+        "e.conf": "Host nomatch\n User inner\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "2222"
+        ]
+      },
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "include/inner-host-both-match",
+      "files": {
+        "config": "Host x\n  Include {{DIR}}/e.conf\n  Port 2222\n",
+        "e.conf": "Compression yes\nHost x\n User inner\n"
+      },
+      "host": "x",
+      "keys": [
+        "compression",
+        "port",
+        "user"
+      ],
+      "want": {
+        "compression": [
+          "yes"
+        ],
+        "port": [
+          "2222"
+        ],
+        "user": [
+          "inner"
+        ]
+      }
+    },
+    {
+      "name": "include/glob-order-and-missing",
+      "files": {
+        "config": "Include {{DIR}}/missing.conf {{DIR}}/d/*.conf\n",
+        "d/10-a.conf": "User first\n",
+        "d/20-b.conf": "User second\nPort 20\n",
+        "d/30-c.conf": "Port 30\nCompression yes\n"
+      },
+      "host": "x",
+      "keys": [
+        "compression",
+        "port",
+        "user"
+      ],
+      "want": {
+        "compression": [
+          "yes"
+        ],
+        "port": [
+          "20"
+        ],
+        "user": [
+          "first"
+        ]
+      }
+    },
+    {
+      "name": "include/glob-class-and-question",
+      "files": {
+        "config": "Include {{DIR}}/d/[12]0-?.conf\n",
+        "d/10-a.conf": "User first\n",
+        "d/20-b.conf": "User second\nPort 20\n",
+        "d/30-c.conf": "Port 30\nCompression yes\n"
+      },
+      "host": "x",
+      "keys": [
+        "compression",
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "20"
+        ],
+        "user": [
+          "first"
+        ]
+      },
+      "default": [
+        "compression"
+      ]
+    },
+    {
+      "name": "include/glob-skips-dot-files",
+      "files": {
+        "config": "Include {{DIR}}/d/*\n",
+        "d/.hidden": "User hidden\n",
+        "d/visible": "Port 2222\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "2222"
+        ]
+      },
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "include/quoted-path",
+      "files": {
+        "a.conf": "User first\n",
+        "config": "Include \"{{DIR}}/a.conf\"\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "first"
+        ]
+      }
+    },
+    {
+      "name": "include/equals",
+      "files": {
+        "a.conf": "User first\n",
+        "config": "Include={{DIR}}/a.conf\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "first"
+        ]
+      }
+    },
+    {
+      "name": "include/directory-reads-nothing",
+      "files": {
+        "config": "Include {{DIR}}/d\nUser u\n",
+        "d/10-a.conf": "User first\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "u"
+        ]
+      }
+    },
+    {
+      "name": "include/under-star-then-rest",
+      "files": {
+        "a.conf": "Host other\n  User fromother\n",
+        "config": "Host *\nInclude {{DIR}}/a.conf\nPort 2222\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "2222"
+        ]
+      },
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "include/match-final-inside-inactive-file",
+      "files": {
+        "config": "Host y\n  Include {{DIR}}/f.conf\nMatch final all\n  Port 2222\n",
+        "f.conf": "Match final all\n  User never\n"
+      },
+      "host": "x",
+      "keys": [
+        "port",
+        "user"
+      ],
+      "want": {
+        "port": [
+          "2222"
+        ]
+      },
+      "default": [
+        "user"
+      ]
+    },
+    {
+      "name": "include/final-requested-from-inactive-file",
+      "files": {
+        "config": "Host y\n  Include {{DIR}}/f.conf\nHost al\n  HostName real.test\nHost real.test\n  Port 2222\n",
+        "f.conf": "Match final all\n  User never\n"
+      },
+      "host": "al",
+      "keys": [
+        "hostname",
+        "port"
+      ],
+      "want": {
+        "hostname": [
+          "real.test"
+        ],
+        "port": [
+          "2222"
+        ]
+      }
+    },
+    {
+      "name": "include/reject-self",
+      "files": {
+        "config": "Include {{DIR}}/self.conf\n",
+        "self.conf": "Include {{DIR}}/self.conf\nUser selfuser\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "Too many recursive configuration includes"
+    },
+    {
+      "name": "include/reject-empty-argument",
+      "files": {
+        "config": "Include \"\"\nUser u\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: keyword include empty argument\r"
+    },
+    {
+      "name": "include/reject-no-argument",
+      "files": {
+        "config": "Include\nUser u\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: no argument after keyword \"include\"\r"
+    },
+    {
+      "name": "include/depth-16-is-read",
+      "files": {
+        "chain1.conf": "Include {{DIR}}/chain2.conf\n",
+        "chain10.conf": "Include {{DIR}}/chain11.conf\n",
+        "chain11.conf": "Include {{DIR}}/chain12.conf\n",
+        "chain12.conf": "Include {{DIR}}/chain13.conf\n",
+        "chain13.conf": "Include {{DIR}}/chain14.conf\n",
+        "chain14.conf": "Include {{DIR}}/chain15.conf\n",
+        "chain15.conf": "Include {{DIR}}/chain16.conf\n",
+        "chain16.conf": "User depth16\n",
+        "chain2.conf": "Include {{DIR}}/chain3.conf\n",
+        "chain3.conf": "Include {{DIR}}/chain4.conf\n",
+        "chain4.conf": "Include {{DIR}}/chain5.conf\n",
+        "chain5.conf": "Include {{DIR}}/chain6.conf\n",
+        "chain6.conf": "Include {{DIR}}/chain7.conf\n",
+        "chain7.conf": "Include {{DIR}}/chain8.conf\n",
+        "chain8.conf": "Include {{DIR}}/chain9.conf\n",
+        "chain9.conf": "Include {{DIR}}/chain10.conf\n",
+        "config": "Include {{DIR}}/chain1.conf\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "want": {
+        "user": [
+          "depth16"
+        ]
+      }
+    },
+    {
+      "name": "include/reject-depth-17",
+      "files": {
+        "chain1.conf": "Include {{DIR}}/chain2.conf\n",
+        "chain10.conf": "Include {{DIR}}/chain11.conf\n",
+        "chain11.conf": "Include {{DIR}}/chain12.conf\n",
+        "chain12.conf": "Include {{DIR}}/chain13.conf\n",
+        "chain13.conf": "Include {{DIR}}/chain14.conf\n",
+        "chain14.conf": "Include {{DIR}}/chain15.conf\n",
+        "chain15.conf": "Include {{DIR}}/chain16.conf\n",
+        "chain16.conf": "Include {{DIR}}/chain17.conf\n",
+        "chain17.conf": "User depth17\n",
+        "chain2.conf": "Include {{DIR}}/chain3.conf\n",
+        "chain3.conf": "Include {{DIR}}/chain4.conf\n",
+        "chain4.conf": "Include {{DIR}}/chain5.conf\n",
+        "chain5.conf": "Include {{DIR}}/chain6.conf\n",
+        "chain6.conf": "Include {{DIR}}/chain7.conf\n",
+        "chain7.conf": "Include {{DIR}}/chain8.conf\n",
+        "chain8.conf": "Include {{DIR}}/chain9.conf\n",
+        "chain9.conf": "Include {{DIR}}/chain10.conf\n",
+        "config": "Include {{DIR}}/chain1.conf\n"
+      },
+      "host": "x",
+      "keys": [
+        "user"
+      ],
+      "rejected": true,
+      "message": "Too many recursive configuration includes"
+    }
+  ],
+  "server": [
+    {
+      "name": "lex/first-wins",
+      "files": {
+        "config": "PasswordAuthentication no\nPasswordAuthentication yes\n"
+      },
+      "keys": [
+        "passwordauthentication"
+      ],
+      "want": {
+        "passwordauthentication": [
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "lex/equals-forms",
+      "files": {
+        "config": "PasswordAuthentication=no\nPermitRootLogin = no\nMaxAuthTries\t=\t3\n"
+      },
+      "keys": [
+        "maxauthtries",
+        "passwordauthentication",
+        "permitrootlogin"
+      ],
+      "want": {
+        "maxauthtries": [
+          "3"
+        ],
+        "passwordauthentication": [
+          "no"
+        ],
+        "permitrootlogin": [
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "lex/quotes-and-comment",
+      "files": {
+        "config": "Banner \"/etc/my banner\" # c\n"
+      },
+      "keys": [
+        "banner"
+      ],
+      "want": {
+        "banner": [
+          "/etc/my banner"
+        ]
+      }
+    },
+    {
+      "name": "lex/crlf",
+      "files": {
+        "config": "PasswordAuthentication no\r\nPermitRootLogin no\r\n"
+      },
+      "keys": [
+        "passwordauthentication",
+        "permitrootlogin"
+      ],
+      "want": {
+        "passwordauthentication": [
+          "no"
+        ],
+        "permitrootlogin": [
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "lex/reject-no-argument",
+      "files": {
+        "config": "PasswordAuthentication\n"
+      },
+      "keys": [
+        "passwordauthentication"
+      ],
+      "rejected": true,
+      "message": "{{DIR}}/config line 1: no argument after keyword \"PasswordAuthentication\"\r"
+    },
+    {
+      "name": "raw/forcecommand",
+      "files": {
+        "config": "ForceCommand /bin/echo \"a b\"  # not a comment\n"
+      },
+      "keys": [
+        "forcecommand"
+      ],
+      "want": {
+        "forcecommand": [
+          "/bin/echo \"a b\"  # not a comment"
+        ]
+      }
+    },
+    {
+      "name": "raw/authorizedkeyscommand",
+      "files": {
+        "config": "AuthorizedKeysCommand /usr/bin/x \"%u\" #c\nAuthorizedKeysCommandUser nobody\n"
+      },
+      "keys": [
+        "authorizedkeyscommand"
+      ],
+      "want": {
+        "authorizedkeyscommand": [
+          "/usr/bin/x \"%u\" #c"
+        ]
+      }
+    },
+    {
+      "name": "raw/versionaddendum",
+      "files": {
+        "config": "VersionAddendum foo  bar #c\n"
+      },
+      "keys": [
+        "versionaddendum"
+      ],
+      "want": {
+        "versionaddendum": [
+          "foo  bar #c"
+        ]
+      }
+    },
+    {
+      "name": "combine/hostkey",
+      "files": {
+        "config": "HostKey /etc/ssh/a\nHostKey /etc/ssh/b\nHostKey /etc/ssh/a\n"
+      },
+      "keys": [
+        "hostkey"
+      ],
+      "want": {
+        "hostkey": [
+          "/etc/ssh/a",
+          "/etc/ssh/b",
+          "/etc/ssh/a"
+        ]
+      }
+    },
+    {
+      "name": "combine/hostcertificate",
+      "files": {
+        "config": "HostCertificate /etc/ssh/a\nHostCertificate /etc/ssh/b\n"
+      },
+      "keys": [
+        "hostcertificate"
+      ],
+      "want": {
+        "hostcertificate": [
+          "/etc/ssh/a",
+          "/etc/ssh/b"
+        ]
+      }
+    },
+    {
+      "name": "combine/port",
+      "files": {
+        "config": "Port 2222\nPort 2223\n"
+      },
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2222",
+          "2223"
+        ]
+      }
+    },
+    {
+      "name": "combine/acceptenv",
+      "files": {
+        "config": "AcceptEnv LANG LC_*\nAcceptEnv FOO\n"
+      },
+      "keys": [
+        "acceptenv"
+      ],
+      "want": {
+        "acceptenv": [
+          "LANG",
+          "LC_*",
+          "FOO"
+        ]
+      }
+    },
+    {
+      "name": "combine/allow-deny",
+      "files": {
+        "config": "AllowUsers a b\nAllowUsers c\nDenyUsers x\nDenyUsers y\nAllowGroups g1\nAllowGroups g2\nDenyGroups d1\nDenyGroups d2\n"
+      },
+      "keys": [
+        "allowgroups",
+        "allowusers",
+        "denygroups",
+        "denyusers"
+      ],
+      "want": {
+        "allowgroups": [
+          "g1",
+          "g2"
+        ],
+        "allowusers": [
+          "a",
+          "b",
+          "c"
+        ],
+        "denygroups": [
+          "d1",
+          "d2"
+        ],
+        "denyusers": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "name": "combine/subsystem",
+      "files": {
+        "config": "Subsystem sftp /usr/libexec/sftp-server -l INFO\nSubsystem foo /bin/foo\nSubsystem sftp internal-sftp\n"
+      },
+      "keys": [
+        "subsystem"
+      ],
+      "want": {
+        "subsystem": [
+          "sftp /usr/libexec/sftp-server -l INFO",
+          "foo /bin/foo"
+        ]
+      }
+    },
+    {
+      "name": "combine/setenv-first-line",
+      "files": {
+        "config": "SetEnv A=1 B=2\nSetEnv C=3\n"
+      },
+      "keys": [
+        "setenv"
+      ],
+      "want": {
+        "setenv": [
+          "A=1",
+          "B=2"
+        ]
+      }
+    },
+    {
+      "name": "combine/authorizedkeysfile",
+      "files": {
+        "config": "AuthorizedKeysFile .ssh/a .ssh/b\nAuthorizedKeysFile .ssh/c\n"
+      },
+      "keys": [
+        "authorizedkeysfile"
+      ],
+      "want": {
+        "authorizedkeysfile": [
+          ".ssh/a .ssh/b"
+        ]
+      }
+    },
+    {
+      "name": "combine/authenticationmethods",
+      "files": {
+        "config": "AuthenticationMethods publickey,password publickey\nAuthenticationMethods password\n"
+      },
+      "keys": [
+        "authenticationmethods"
+      ],
+      "want": {
+        "authenticationmethods": [
+          "publickey,password publickey"
+        ]
+      }
+    },
+    {
+      "name": "combine/permitopen",
+      "files": {
+        "config": "PermitOpen a:1 b:2\nPermitOpen c:3\n"
+      },
+      "keys": [
+        "permitopen"
+      ],
+      "want": {
+        "permitopen": [
+          "a:1 b:2"
+        ]
+      }
+    },
+    {
+      "name": "combine/explicit-lists",
+      "files": {
+        "config": "Ciphers aes256-gcm@openssh.com\nCiphers aes128-ctr\nHostKeyAlgorithms ssh-ed25519\nHostKeyAlgorithms rsa-sha2-512\n"
+      },
+      "keys": [
+        "ciphers",
+        "hostkeyalgorithms"
+      ],
+      "want": {
+        "ciphers": [
+          "aes256-gcm@openssh.com"
+        ],
+        "hostkeyalgorithms": [
+          "ssh-ed25519"
+        ]
+      }
+    },
+    {
+      "name": "combine/trustedusercakeys",
+      "files": {
+        "config": "TrustedUserCAKeys /etc/ssh/ca.pub\nRevokedKeys /etc/ssh/revoked\nRequiredRSASize 3072\n"
+      },
+      "keys": [
+        "requiredrsasize",
+        "revokedkeys",
+        "trustedusercakeys"
+      ],
+      "want": {
+        "requiredrsasize": [
+          "3072"
+        ],
+        "revokedkeys": [
+          "/etc/ssh/revoked"
+        ],
+        "trustedusercakeys": [
+          "/etc/ssh/ca.pub"
+        ]
+      }
+    },
+    {
+      "name": "alias/keytypes",
+      "files": {
+        "config": "PubkeyAcceptedKeyTypes ssh-ed25519\nPubkeyAcceptedAlgorithms rsa-sha2-512\nHostbasedAcceptedKeyTypes ssh-ed25519\nHostbasedAcceptedAlgorithms rsa-sha2-512\n"
+      },
+      "keys": [
+        "hostbasedacceptedalgorithms",
+        "pubkeyacceptedalgorithms"
+      ],
+      "want": {
+        "hostbasedacceptedalgorithms": [
+          "ssh-ed25519"
+        ],
+        "pubkeyacceptedalgorithms": [
+          "ssh-ed25519"
+        ]
+      }
+    },
+    {
+      "name": "alias/challengeresponse",
+      "files": {
+        "config": "ChallengeResponseAuthentication no\nKbdInteractiveAuthentication yes\nKeepAlive no\nTCPKeepAlive yes\n"
+      },
+      "keys": [
+        "kbdinteractiveauthentication",
+        "tcpkeepalive"
+      ],
+      "want": {
+        "kbdinteractiveauthentication": [
+          "no"
+        ],
+        "tcpkeepalive": [
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "match/global-is-outside",
+      "files": {
+        "config": "PasswordAuthentication no\nMatch User bob\n  PasswordAuthentication yes\n  X11Forwarding no\nMatch all\nX11Forwarding yes\nPermitRootLogin no\n"
+      },
+      "keys": [
+        "passwordauthentication",
+        "permitrootlogin",
+        "x11forwarding"
+      ],
+      "want": {
+        "passwordauthentication": [
+          "no"
+        ],
+        "permitrootlogin": [
+          "no"
+        ],
+        "x11forwarding": [
+          "yes"
+        ]
+      }
+    },
+    {
+      "name": "match/lines-after-belong-to-block",
+      "files": {
+        "config": "PasswordAuthentication no\nMatch User bob\n  PasswordAuthentication yes\nPermitRootLogin no\n"
+      },
+      "keys": [
+        "passwordauthentication",
+        "permitrootlogin"
+      ],
+      "want": {
+        "passwordauthentication": [
+          "no"
+        ]
+      },
+      "default": [
+        "permitrootlogin"
+      ]
+    },
+    {
+      "name": "match/all-upper",
+      "files": {
+        "config": "Match User bob\n  X11Forwarding yes\nMATCH ALL\nPermitRootLogin no\n"
+      },
+      "keys": [
+        "permitrootlogin"
+      ],
+      "want": {
+        "permitrootlogin": [
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "include/match-does-not-leak",
+      "files": {
+        "config": "Include {{DIR}}/d/*.conf\nPasswordAuthentication no\nPermitRootLogin no\n",
+        "d/10.conf": "Match User bob\n  PasswordAuthentication yes\n"
+      },
+      "keys": [
+        "passwordauthentication",
+        "permitrootlogin"
+      ],
+      "want": {
+        "passwordauthentication": [
+          "no"
+        ],
+        "permitrootlogin": [
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "include/drop-in-first-wins",
+      "files": {
+        "config": "Include {{DIR}}/d/*.conf\nPasswordAuthentication yes\nPermitRootLogin yes\n",
+        "d/10.conf": "PasswordAuthentication no\n",
+        "d/20.conf": "PasswordAuthentication yes\nPermitRootLogin no\n"
+      },
+      "keys": [
+        "passwordauthentication",
+        "permitrootlogin"
+      ],
+      "want": {
+        "passwordauthentication": [
+          "no"
+        ],
+        "permitrootlogin": [
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "include/main-first-wins",
+      "files": {
+        "config": "PasswordAuthentication no\nPermitRootLogin yes\nInclude {{DIR}}/d/*.conf\n",
+        "d/10.conf": "PasswordAuthentication yes\n",
+        "d/20.conf": "PermitRootLogin no\n"
+      },
+      "keys": [
+        "passwordauthentication",
+        "permitrootlogin"
+      ],
+      "want": {
+        "passwordauthentication": [
+          "no"
+        ],
+        "permitrootlogin": [
+          "yes"
+        ]
+      }
+    },
+    {
+      "name": "include/inside-match-is-conditional",
+      "files": {
+        "config": "Match User bob\n  Include {{DIR}}/d/20.conf\nMatch all\nPermitRootLogin yes\n",
+        "d/20.conf": "PasswordAuthentication no\nPermitRootLogin no\n"
+      },
+      "keys": [
+        "passwordauthentication",
+        "permitrootlogin"
+      ],
+      "want": {
+        "permitrootlogin": [
+          "yes"
+        ]
+      },
+      "default": [
+        "passwordauthentication"
+      ]
+    },
+    {
+      "name": "include/match-all-inside-conditional-file",
+      "files": {
+        "config": "Match User bob\n  Include {{DIR}}/d/20.conf\n",
+        "d/20.conf": "Match all\nPasswordAuthentication no\n"
+      },
+      "keys": [
+        "passwordauthentication"
+      ],
+      "default": [
+        "passwordauthentication"
+      ]
+    },
+    {
+      "name": "include/missing",
+      "files": {
+        "config": "Include {{DIR}}/nope.conf {{DIR}}/nope/*.conf\nPermitRootLogin no\n"
+      },
+      "keys": [
+        "permitrootlogin"
+      ],
+      "want": {
+        "permitrootlogin": [
+          "no"
+        ]
+      }
+    },
+    {
+      "name": "include/port-accumulates-in-order",
+      "files": {
+        "config": "Include {{DIR}}/d/*.conf\nPort 2202\n",
+        "d/10.conf": "Port 2200\n",
+        "d/20.conf": "Port 2201\n"
+      },
+      "keys": [
+        "port"
+      ],
+      "want": {
+        "port": [
+          "2200",
+          "2201",
+          "2202"
+        ]
+      }
+    },
+    {
+      "name": "include/reject-self",
+      "files": {
+        "config": "Include {{DIR}}/self.conf\n",
+        "self.conf": "Include {{DIR}}/self.conf\n"
+      },
+      "keys": [
+        "permitrootlogin"
+      ],
+      "rejected": true,
+      "message": "Too many recursive configuration includes"
+    }
+  ]
+}

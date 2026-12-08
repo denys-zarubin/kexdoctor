@@ -1,0 +1,31 @@
+ssh-V	0	/usr/bin/ssh	ssh -V
+sshd-V	1	/usr/sbin/sshd	sshd -V
+ssh-Q-kex	0	/usr/bin/ssh	ssh -Q kex
+ssh-Q-key	0	/usr/bin/ssh	ssh -Q key
+ssh-Q-sig	0	/usr/bin/ssh	ssh -Q sig
+ssh-Q-cipher	0	/usr/bin/ssh	ssh -Q cipher
+ssh-Q-mac	0	/usr/bin/ssh	ssh -Q mac
+openssl-version	0	/usr/bin/openssl	openssl version
+openssl-list-kem	1	/usr/bin/openssl	openssl list -kem-algorithms
+openssl-list-sig	1	/usr/bin/openssl	openssl list -signature-algorithms
+openssl-list-groups	1	/usr/bin/openssl	openssl list -tls-groups
+gnutls-cli	0	/usr/bin/gnutls-cli	gnutls-cli --version
+curl-V	0	/usr/bin/curl	curl -V
+git-version	0	/usr/bin/git	git --version
+gpg-version	0	/usr/bin/gpg	gpg --version
+wg-version	0	/usr/bin/wg	wg --version
+openvpn-version	1	/usr/sbin/openvpn	openvpn --version
+ipsec-version	0	/usr/sbin/ipsec	ipsec --version
+swanctl-version	2	/usr/sbin/swanctl	swanctl --version
+nginx-V	0	/usr/sbin/nginx	nginx -V
+apache2-v	0	/usr/sbin/apache2	apache2 -v
+haproxy-vv	0	/usr/sbin/haproxy	haproxy -vv
+node-version	0	/usr/bin/node	node --version
+node-openssl	0	/usr/bin/node	node -p process.versions.openssl
+python-version	0	/usr/bin/python3	python3 --version
+python-ssl	0	/usr/bin/python3	python3 -c import ssl;print(ssl.OPENSSL_VERSION)
+java-version	0	/usr/bin/java	java -version
+go-version	0	/usr/bin/go	go version
+uname-sr	0	/usr/bin/uname	uname -sr
+ykman-info	1	/usr/bin/ykman	ykman info
+ykman-list	1	/usr/bin/ykman	ykman list

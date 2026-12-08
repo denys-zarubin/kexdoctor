@@ -1,0 +1,30 @@
+kexdoctor sources: List every published source the policies and rules cite.
+
+Usage:
+  kexdoctor sources [--json]
+
+Prints each source with its title, publisher, date of publication, the date
+the maintainers last read it, its link and the passage that is quoted. A
+source is classed as official (the party concerned speaking for itself),
+vendor, or expert.
+
+The list is part of the program. Nothing is downloaded, so a source may have
+changed since the date shown. Open the link to check.
+
+Flags:
+      --json              Print JSON (schema kexdoctor.sources/v1).
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor sources
+      The source list as text.
+  kexdoctor sources --json
+      The same for other programs.

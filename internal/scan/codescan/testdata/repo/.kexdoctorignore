@@ -1,0 +1,3 @@
+# generated and archived code
+legacy/
+*.gen.go

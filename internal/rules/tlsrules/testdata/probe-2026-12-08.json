@@ -1,0 +1,888 @@
+[
+ {
+  "id": "tls-endpoint:5a6926e79927",
+  "kind": "tls-endpoint",
+  "name": "github.com:443",
+  "usage": "key-exchange",
+  "location": {
+   "host": "github.com:443"
+  },
+  "algorithms": [
+   {
+    "raw": "TLS 1.3",
+    "scheme": "tls-version",
+    "role": "negotiated"
+   },
+   {
+    "raw": "TLS 1.3",
+    "scheme": "tls-version",
+    "role": "supported"
+   },
+   {
+    "raw": "TLS 1.2",
+    "scheme": "tls-version",
+    "role": "supported"
+   },
+   {
+    "raw": "TLS 1.1",
+    "scheme": "tls-version",
+    "role": "rejected"
+   },
+   {
+    "raw": "x25519",
+    "scheme": "tls-group",
+    "role": "negotiated"
+   },
+   {
+    "raw": "x25519",
+    "scheme": "tls-group",
+    "role": "supported"
+   },
+   {
+    "raw": "secp256r1",
+    "scheme": "tls-group",
+    "role": "supported"
+   },
+   {
+    "raw": "X25519MLKEM768",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "SecP384r1MLKEM1024",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "SecP256r1MLKEM768",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "MLKEM1024",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "secp384r1",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "secp521r1",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "TLS_AES_128_GCM_SHA256",
+    "scheme": "tls-cipher",
+    "role": "negotiated"
+   }
+  ],
+  "attrs": {
+   "alpn": "h2",
+   "chain_length": "3",
+   "classical_fallback": "x25519",
+   "hello_retry": "false",
+   "ip": "20.169.109.160",
+   "leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+   "min_version": "TLS 1.2",
+   "sni": "github.com",
+   "target": "github.com",
+   "tls11_accepted": "false",
+   "tls12_accepted": "true",
+   "tls13": "true",
+   "verified": "true"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:b39616864d98",
+  "kind": "certificate",
+  "name": "github.com",
+  "usage": "authentication",
+  "location": {
+   "host": "github.com:443",
+   "detail": "leaf"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P256",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA256",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "leaf",
+   "days_left": "50",
+   "endpoint": "github.com:443",
+   "ext_key_usage": "serverAuth",
+   "is_ca": "false",
+   "issuer": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "digitalSignature",
+   "not_after": "2027-01-27T23:59:59Z",
+   "not_before": "2026-10-30T00:00:00Z",
+   "san_count": "2",
+   "self_signed": "false",
+   "serial": "3e1d6026b4b0aea279dca2efbbced82b",
+   "sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+   "sig_by": "ECDSA-P256",
+   "sig_by_sha256": "873f0ba80e3ac222656dfd04158cc15c2927d42d5d05f01dee4a47eb43a916df",
+   "sig_key_bits": "256",
+   "sig_oid": "1.2.840.10045.4.3.2",
+   "source": "server",
+   "spki_sha256": "f205969166bc01f033d2486d45846876cb3b89e40fa6ef1277b0e9a4af78795a",
+   "subject": "CN=github.com"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:7e2ecb1ab3ed",
+  "kind": "certificate",
+  "name": "Sectigo Public Server Authentication CA DV E36",
+  "usage": "signing",
+  "location": {
+   "host": "github.com:443",
+   "detail": "intermediate 1"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P256",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA384",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "intermediate 1",
+   "days_left": "3391",
+   "endpoint": "github.com:443",
+   "ext_key_usage": "serverAuth,clientAuth",
+   "is_ca": "true",
+   "issuer": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "digitalSignature,keyCertSign,cRLSign",
+   "not_after": "2036-03-21T23:59:59Z",
+   "not_before": "2021-03-22T00:00:00Z",
+   "san_count": "0",
+   "self_signed": "false",
+   "serial": "36e059ed888dd57aedd570b6727f9bda",
+   "sha256": "873f0ba80e3ac222656dfd04158cc15c2927d42d5d05f01dee4a47eb43a916df",
+   "sig_by": "ECDSA-P384",
+   "sig_by_sha256": "ea6b89ed6907a209ff9188676fb164e7aced894b8996dfbe5ce5bbcc22de4ddd",
+   "sig_key_bits": "384",
+   "sig_oid": "1.2.840.10045.4.3.3",
+   "source": "server",
+   "spki_sha256": "6526a0bc3ce396d2e47b05c406e0f1233a56fdda55c3526ebef99dd21864cdd6",
+   "subject": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:2d074cb1564c",
+  "kind": "certificate",
+  "name": "Sectigo Public Server Authentication Root E46",
+  "usage": "signing",
+  "location": {
+   "host": "github.com:443",
+   "detail": "intermediate 2"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P384",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA384",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "intermediate 2",
+   "days_left": "4059",
+   "endpoint": "github.com:443",
+   "ext_key_usage": "serverAuth,clientAuth",
+   "is_ca": "true",
+   "issuer": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "digitalSignature,keyCertSign,cRLSign",
+   "not_after": "2038-01-18T23:59:59Z",
+   "not_before": "2021-03-22T00:00:00Z",
+   "san_count": "0",
+   "self_signed": "false",
+   "serial": "1a9eafec6de8e19b5c193141b68d90dd",
+   "sha256": "ea6b89ed6907a209ff9188676fb164e7aced894b8996dfbe5ce5bbcc22de4ddd",
+   "sig_key_bits": "384",
+   "sig_oid": "1.2.840.10045.4.3.3",
+   "source": "server",
+   "spki_sha256": "b0b56335468561f5bb9fa12d801784a633a572705d34f32b643445dfa8b005d1",
+   "subject": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:1340d275daa6",
+  "kind": "certificate",
+  "name": "Sectigo Public Server Authentication Root E46",
+  "usage": "signing",
+  "location": {
+   "host": "github.com:443",
+   "detail": "root"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P384",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA384",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "root",
+   "days_left": "7043",
+   "endpoint": "github.com:443",
+   "is_ca": "true",
+   "issuer": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "digitalSignature,keyCertSign,cRLSign",
+   "not_after": "2046-03-21T23:59:59Z",
+   "not_before": "2021-03-22T00:00:00Z",
+   "san_count": "0",
+   "self_signed": "true",
+   "serial": "42f2ccda1b6937445f15fe752810b8f4",
+   "sha256": "c90f26f0fb1b4018b22227519b5ca2b53e2ca5b3be5cf18efe1bef47380c5383",
+   "sig_by": "ECDSA-P384",
+   "sig_by_sha256": "ea6b89ed6907a209ff9188676fb164e7aced894b8996dfbe5ce5bbcc22de4ddd",
+   "sig_key_bits": "384",
+   "sig_oid": "1.2.840.10045.4.3.3",
+   "source": "trust-store",
+   "spki_sha256": "b0b56335468561f5bb9fa12d801784a633a572705d34f32b643445dfa8b005d1",
+   "subject": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "tls-endpoint:d5e8e6663f4d",
+  "kind": "tls-endpoint",
+  "name": "cloudflare.com:443",
+  "usage": "key-exchange",
+  "location": {
+   "host": "cloudflare.com:443"
+  },
+  "algorithms": [
+   {
+    "raw": "TLS 1.3",
+    "scheme": "tls-version",
+    "role": "negotiated"
+   },
+   {
+    "raw": "TLS 1.3",
+    "scheme": "tls-version",
+    "role": "supported"
+   },
+   {
+    "raw": "TLS 1.2",
+    "scheme": "tls-version",
+    "role": "supported"
+   },
+   {
+    "raw": "TLS 1.1",
+    "scheme": "tls-version",
+    "role": "supported"
+   },
+   {
+    "raw": "TLS 1.0",
+    "scheme": "tls-version",
+    "role": "supported"
+   },
+   {
+    "raw": "X25519MLKEM768",
+    "scheme": "tls-group",
+    "role": "negotiated"
+   },
+   {
+    "raw": "X25519MLKEM768",
+    "scheme": "tls-group",
+    "role": "supported"
+   },
+   {
+    "raw": "x25519",
+    "scheme": "tls-group",
+    "role": "supported"
+   },
+   {
+    "raw": "secp384r1",
+    "scheme": "tls-group",
+    "role": "supported"
+   },
+   {
+    "raw": "secp256r1",
+    "scheme": "tls-group",
+    "role": "supported"
+   },
+   {
+    "raw": "secp521r1",
+    "scheme": "tls-group",
+    "role": "supported"
+   },
+   {
+    "raw": "SecP384r1MLKEM1024",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "SecP256r1MLKEM768",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "MLKEM1024",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "TLS_AES_128_GCM_SHA256",
+    "scheme": "tls-cipher",
+    "role": "negotiated"
+   }
+  ],
+  "attrs": {
+   "alpn": "h2",
+   "chain_length": "3",
+   "classical_fallback": "x25519",
+   "hello_retry": "false",
+   "ip": "104.16.132.229",
+   "leaf_sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9",
+   "min_version": "TLS 1.0",
+   "sni": "cloudflare.com",
+   "target": "cloudflare.com",
+   "tls10_accepted": "true",
+   "tls11_accepted": "true",
+   "tls12_accepted": "true",
+   "tls13": "true",
+   "verified": "true"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:314076cf6819",
+  "kind": "certificate",
+  "name": "cloudflare.com",
+  "usage": "authentication",
+  "location": {
+   "host": "cloudflare.com:443",
+   "detail": "leaf"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P256",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA256",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "leaf",
+   "days_left": "55",
+   "endpoint": "cloudflare.com:443",
+   "ext_key_usage": "serverAuth",
+   "is_ca": "false",
+   "issuer": "CN=WE1,O=Google Trust Services,C=US",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "digitalSignature",
+   "not_after": "2027-02-01T23:47:08Z",
+   "not_before": "2026-11-03T22:47:56Z",
+   "san_count": "5",
+   "self_signed": "false",
+   "serial": "385c2b2045c32937136c778fd85b1be6",
+   "sha256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9",
+   "sig_by": "ECDSA-P256",
+   "sig_by_sha256": "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+   "sig_key_bits": "256",
+   "sig_oid": "1.2.840.10045.4.3.2",
+   "source": "server",
+   "spki_sha256": "b9b3666dc28a03f73b2b669cf4cbab85ff5ca0235316da248ea838f5f5b1f926",
+   "subject": "CN=cloudflare.com"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:55086d204249",
+  "kind": "certificate",
+  "name": "WE1",
+  "usage": "signing",
+  "location": {
+   "host": "cloudflare.com:443",
+   "detail": "intermediate 1"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P256",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA384",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "intermediate 1",
+   "days_left": "804",
+   "endpoint": "cloudflare.com:443",
+   "ext_key_usage": "serverAuth,clientAuth",
+   "is_ca": "true",
+   "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "digitalSignature,keyCertSign,cRLSign",
+   "not_after": "2029-02-20T14:00:00Z",
+   "not_before": "2023-12-13T09:00:00Z",
+   "san_count": "0",
+   "self_signed": "false",
+   "serial": "7ff31977972c224a76155d13b6d685e3",
+   "sha256": "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+   "sig_by": "ECDSA-P384",
+   "sig_by_sha256": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+   "sig_key_bits": "384",
+   "sig_oid": "1.2.840.10045.4.3.3",
+   "source": "server",
+   "spki_sha256": "908769e8d34477cc2cba0632c88605b22d7294c0840f78596d247c645b1afc0e",
+   "subject": "CN=WE1,O=Google Trust Services,C=US"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:6e6b9dfda468",
+  "kind": "certificate",
+  "name": "GTS Root R4",
+  "usage": "signing",
+  "location": {
+   "host": "cloudflare.com:443",
+   "detail": "intermediate 2"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P384",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "SHA256-RSA",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "intermediate 2",
+   "days_left": "415",
+   "endpoint": "cloudflare.com:443",
+   "ext_key_usage": "serverAuth,clientAuth",
+   "is_ca": "true",
+   "issuer": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "digitalSignature,keyCertSign,cRLSign",
+   "not_after": "2028-01-28T00:00:42Z",
+   "not_before": "2023-11-15T03:43:21Z",
+   "san_count": "0",
+   "self_signed": "false",
+   "serial": "7fe530bf331343bedd821610493d8a1b",
+   "sha256": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+   "sig_key_bits": "2048",
+   "sig_oid": "1.2.840.113549.1.1.11",
+   "source": "server",
+   "spki_sha256": "9847e5653e5e9e847516e5cb818606aa7544a19be67fd7366d506988e8d84347",
+   "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:6c8d37f893ed",
+  "kind": "certificate",
+  "name": "GTS Root R4",
+  "usage": "signing",
+  "location": {
+   "host": "cloudflare.com:443",
+   "detail": "root"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P384",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA384",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "root",
+   "days_left": "3483",
+   "endpoint": "cloudflare.com:443",
+   "is_ca": "true",
+   "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "digitalSignature,keyCertSign,cRLSign",
+   "not_after": "2036-06-22T00:00:00Z",
+   "not_before": "2016-06-22T00:00:00Z",
+   "san_count": "0",
+   "self_signed": "true",
+   "serial": "203e5c068ef631a9c72905052",
+   "sha256": "349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556cd5e8031b3c7d",
+   "sig_by": "ECDSA-P384",
+   "sig_by_sha256": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+   "sig_key_bits": "384",
+   "sig_oid": "1.2.840.10045.4.3.3",
+   "source": "trust-store",
+   "spki_sha256": "9847e5653e5e9e847516e5cb818606aa7544a19be67fd7366d506988e8d84347",
+   "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "tls-endpoint:d2478aa6483d",
+  "kind": "tls-endpoint",
+  "name": "letsencrypt.org:443",
+  "usage": "key-exchange",
+  "location": {
+   "host": "letsencrypt.org:443"
+  },
+  "algorithms": [
+   {
+    "raw": "TLS 1.3",
+    "scheme": "tls-version",
+    "role": "negotiated"
+   },
+   {
+    "raw": "TLS 1.3",
+    "scheme": "tls-version",
+    "role": "supported"
+   },
+   {
+    "raw": "TLS 1.2",
+    "scheme": "tls-version",
+    "role": "supported"
+   },
+   {
+    "raw": "TLS 1.1",
+    "scheme": "tls-version",
+    "role": "rejected"
+   },
+   {
+    "raw": "X25519MLKEM768",
+    "scheme": "tls-group",
+    "role": "negotiated"
+   },
+   {
+    "raw": "X25519MLKEM768",
+    "scheme": "tls-group",
+    "role": "supported"
+   },
+   {
+    "raw": "x25519",
+    "scheme": "tls-group",
+    "role": "supported"
+   },
+   {
+    "raw": "secp256r1",
+    "scheme": "tls-group",
+    "role": "supported"
+   },
+   {
+    "raw": "SecP384r1MLKEM1024",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "SecP256r1MLKEM768",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "MLKEM1024",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "secp384r1",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "secp521r1",
+    "scheme": "tls-group",
+    "role": "rejected"
+   },
+   {
+    "raw": "TLS_AES_128_GCM_SHA256",
+    "scheme": "tls-cipher",
+    "role": "negotiated"
+   }
+  ],
+  "attrs": {
+   "alpn": "h2",
+   "chain_length": "4",
+   "classical_fallback": "x25519",
+   "hello_retry": "false",
+   "ip": "13.52.188.95",
+   "leaf_sha256": "26b1106ec3c81adb97dcd3ae8815e30b1d7a4d0570e100c1bfc4e16319c05374",
+   "min_version": "TLS 1.2",
+   "sni": "letsencrypt.org",
+   "target": "letsencrypt.org",
+   "tls11_accepted": "false",
+   "tls12_accepted": "true",
+   "tls13": "true",
+   "verified": "true"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:3eb45c42b142",
+  "kind": "certificate",
+  "name": "letsencrypt.org",
+  "usage": "authentication",
+  "location": {
+   "host": "letsencrypt.org:443",
+   "detail": "leaf"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P256",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA384",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "leaf",
+   "days_left": "89",
+   "endpoint": "letsencrypt.org:443",
+   "ext_key_usage": "serverAuth",
+   "is_ca": "false",
+   "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "digitalSignature",
+   "not_after": "2027-03-07T18:53:15Z",
+   "not_before": "2026-12-07T18:53:16Z",
+   "san_count": "12",
+   "self_signed": "false",
+   "serial": "6e93035053a49eed0159ca09dfed063959c",
+   "sha256": "26b1106ec3c81adb97dcd3ae8815e30b1d7a4d0570e100c1bfc4e16319c05374",
+   "sig_by": "ECDSA-P384",
+   "sig_by_sha256": "a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07",
+   "sig_key_bits": "384",
+   "sig_oid": "1.2.840.10045.4.3.3",
+   "source": "server",
+   "spki_sha256": "85066c594ccdab3709080198b1f5797695aa8952ee0ba66b077653ae2a0e9abd",
+   "subject": "CN=letsencrypt.org"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:856f300dbf02",
+  "kind": "certificate",
+  "name": "YE1",
+  "usage": "signing",
+  "location": {
+   "host": "letsencrypt.org:443",
+   "detail": "intermediate 1"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P384",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA384",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "intermediate 1",
+   "days_left": "634",
+   "endpoint": "letsencrypt.org:443",
+   "ext_key_usage": "serverAuth",
+   "is_ca": "true",
+   "issuer": "CN=Root YE,O=ISRG,C=US",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "digitalSignature,keyCertSign,cRLSign",
+   "not_after": "2028-09-02T23:59:59Z",
+   "not_before": "2025-09-03T00:00:00Z",
+   "san_count": "0",
+   "self_signed": "false",
+   "serial": "5ddd70dd31f801c85c186a7a04b80afe",
+   "sha256": "a2372d06431e9716365eeed47ec020351497d182fcc038e457e58168a03cac07",
+   "sig_by": "ECDSA-P384",
+   "sig_by_sha256": "0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0",
+   "sig_key_bits": "384",
+   "sig_oid": "1.2.840.10045.4.3.3",
+   "source": "server",
+   "spki_sha256": "6ebcefb4210b088654a38b03fea3d7d1c711b4fb1ddc363a45f9b1a4e53da01e",
+   "subject": "CN=YE1,O=Let's Encrypt,C=US"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:3fa27dcaf516",
+  "kind": "certificate",
+  "name": "Root YE",
+  "usage": "signing",
+  "location": {
+   "host": "letsencrypt.org:443",
+   "detail": "intermediate 2"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P384",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA384",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "intermediate 2",
+   "days_left": "2095",
+   "endpoint": "letsencrypt.org:443",
+   "ext_key_usage": "serverAuth",
+   "is_ca": "true",
+   "issuer": "CN=ISRG Root X2,O=Internet Security Research Group,C=US",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "keyCertSign,cRLSign",
+   "not_after": "2032-09-02T23:59:59Z",
+   "not_before": "2026-05-13T00:00:00Z",
+   "san_count": "0",
+   "self_signed": "false",
+   "serial": "872165fc34b6e5fba8add5b3705fb53a",
+   "sha256": "0fc0901cca2bae9e9fdbb02d50d02f1094f7b36672086991b9e897626dc485f0",
+   "sig_by": "ECDSA-P384",
+   "sig_by_sha256": "ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6",
+   "sig_key_bits": "384",
+   "sig_oid": "1.2.840.10045.4.3.3",
+   "source": "server",
+   "spki_sha256": "b0292ae545978e0fbb98abbd94c861605e5b18bb32ed523f50d5b7b5c71d47bc",
+   "subject": "CN=Root YE,O=ISRG,C=US"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:e16d7992f7eb",
+  "kind": "certificate",
+  "name": "ISRG Root X2",
+  "usage": "signing",
+  "location": {
+   "host": "letsencrypt.org:443",
+   "detail": "intermediate 3"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P384",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "SHA256-RSA",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "intermediate 3",
+   "days_left": "2095",
+   "endpoint": "letsencrypt.org:443",
+   "ext_key_usage": "serverAuth,clientAuth",
+   "is_ca": "true",
+   "issuer": "CN=ISRG Root X1,O=Internet Security Research Group,C=US",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "keyCertSign,cRLSign",
+   "not_after": "2032-09-02T23:59:59Z",
+   "not_before": "2026-05-13T00:00:00Z",
+   "san_count": "0",
+   "self_signed": "false",
+   "serial": "6c8f1dc727c7117f7baf853ac980f9cd",
+   "sha256": "ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6",
+   "sig_key_bits": "4096",
+   "sig_oid": "1.2.840.113549.1.1.11",
+   "source": "server",
+   "spki_sha256": "762195c225586ee6c0237456e2107dc54f1efc21f61a792ebd515913cce68332",
+   "subject": "CN=ISRG Root X2,O=Internet Security Research Group,C=US"
+  },
+  "scanner": "tls"
+ },
+ {
+  "id": "certificate:0dbe1743adc0",
+  "kind": "certificate",
+  "name": "ISRG Root X2",
+  "usage": "signing",
+  "location": {
+   "host": "letsencrypt.org:443",
+   "detail": "root"
+  },
+  "algorithms": [
+   {
+    "raw": "ECDSA-P384",
+    "scheme": "x509-key",
+    "role": "key"
+   },
+   {
+    "raw": "ECDSA-SHA384",
+    "scheme": "x509-sig",
+    "role": "signature"
+   }
+  ],
+  "attrs": {
+   "chain_position": "root",
+   "days_left": "5031",
+   "endpoint": "letsencrypt.org:443",
+   "is_ca": "true",
+   "issuer": "CN=ISRG Root X2,O=Internet Security Research Group,C=US",
+   "key_oid": "1.2.840.10045.2.1",
+   "key_usage": "keyCertSign,cRLSign",
+   "not_after": "2040-09-17T16:00:00Z",
+   "not_before": "2020-09-04T00:00:00Z",
+   "san_count": "0",
+   "self_signed": "true",
+   "serial": "41d29dd172eaeea780c12c6ce92f8752",
+   "sha256": "69729b8e15a86efc177a57afb7171dfc64add28c2fca8cf1507e34453ccb1470",
+   "sig_by": "ECDSA-P384",
+   "sig_by_sha256": "ee5f7abd6981bb0255632cd8f49283451b4b18844d12040b44ee00f07b8fe2c6",
+   "sig_key_bits": "384",
+   "sig_oid": "1.2.840.10045.4.3.3",
+   "source": "trust-store",
+   "spki_sha256": "762195c225586ee6c0237456e2107dc54f1efc21f61a792ebd515913cce68332",
+   "subject": "CN=ISRG Root X2,O=Internet Security Research Group,C=US"
+  },
+  "scanner": "tls"
+ }
+]

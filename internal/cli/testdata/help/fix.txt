@@ -1,0 +1,50 @@
+kexdoctor fix: Put post-quantum key exchange first for ssh, if you confirm.
+
+Usage:
+  kexdoctor fix [--dry-run] [--yes]
+  kexdoctor fix --undo
+
+The only command that changes anything. It changes one thing: the key exchange
+order of the ssh client for hosts without their own settings, by adding one
+marked block at the end of ~/.ssh/config. Lines you wrote are never edited.
+Everything else a scan finds stays advice in the report.
+
+It scans the SSH setup of this machine, prints what it would add as a diff
+together with the checks it made, and asks. On yes it writes a backup next to
+the file, replaces the file in one step, and runs 'ssh -G' with every ssh
+program on the machine to confirm that ssh still starts and now prefers a
+post-quantum key exchange. If that fails, the original file is put back.
+
+When there is nothing it can change with certainty, it says why and names the
+line to edit by hand.
+
+Flags:
+  -n, --dry-run           Show the plan and the diff, then stop. Nothing is
+                          written.
+  -y, --yes               Apply without asking. The plan and the diff are
+                          still printed.
+      --undo              Remove the block an earlier run added to
+                          ~/.ssh/config. The lines outside the block are left
+                          alone.
+      --policy ID         Policy to judge by: baseline, cnsa-2.0, kex-only or
+                          nsa-2026-12. Default: baseline, or KEXDOCTOR_POLICY
+                          from the environment. 'kexdoctor policies' describes
+                          them.
+  -q, --quiet             No progress line on standard error.
+      --no-color          Print without colors. Colors are used only when the
+                          output is a terminal; NO_COLOR and TERM=dumb also
+                          turn them off.
+      --width N           Wrap text at N columns. Default: COLUMNS if set,
+                          else 100.
+  -h, --help              Show this text.
+
+Flags may come before or after other arguments. A value is written as '--flag
+value' or '--flag=value'.
+
+Examples:
+  kexdoctor fix --dry-run
+      Show the plan and the diff. Nothing is written.
+  kexdoctor fix
+      Show the plan, ask, then apply.
+  kexdoctor fix --undo
+      Remove the block again.

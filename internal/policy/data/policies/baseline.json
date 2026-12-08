@@ -1,0 +1,42 @@
+{
+  "id": "baseline",
+  "title": "Baseline: what the vendors of your software now do",
+  "updated": "2026-12-06",
+  "description": "Post-quantum key exchange now; authentication and signing keys on 256-bit elliptic curves replaced on a schedule; certificate chains checked against the browser dates. This is the default.",
+  "stance": "Follows the actions that OpenSSH, Chrome, Mozilla, Microsoft and Let's Encrypt took in the first week of December 2026, and the NSA advisory where it agrees with them. Keys on 256-bit curves (P-256, Ed25519) are marked for replacement, not as broken: the NSA advisory lists them for review, OpenSSH's development branch moved its defaults to P-384, and no official source has named a broken algorithm. RSA of 2048 bits and more is left alone. If you want less, use kex-only; if you must follow the NSA advisory to the letter, use nsa-2026-12.",
+  "extends": "kex-only",
+  "params": {
+    "flag_signature_keys": "true",
+    "ssh_new_key_type": "ecdsa-sha2-nistp384",
+    "ssh_new_key_command": "ssh-keygen -t ecdsa -b 384",
+    "ssh_pq_key_type": "ssh-mldsa44-ed25519",
+    "tls_leaf_key": "ECDSA P-384 or RSA 3072",
+    "rsa_new_key_bits": "3072"
+  },
+  "rules": [
+    {
+      "id": "sig-curve-256",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": false, "curve_bits_max": 383 },
+      "status": "phase-out",
+      "reason": "Key on an elliptic curve smaller than P-384 (P-256, Ed25519, secp256k1). The NSA advisory lists these curves and EdDSA among algorithms to find and replace, OpenSSH's development branch now generates ECDSA P-384 keys by default and prefers them to Ed25519, and Let's Encrypt recommends 384-bit ECDSA for new certificates. No official source has said that these curves are broken, and a signature key is not exposed to record-now-decrypt-later.",
+      "sources": ["nsa-csa-2026-12", "openssh-master-keygen", "openssh-master-sigorder", "letsencrypt-2026-12", "openssh-pq-signatures"]
+    },
+    {
+      "id": "sig-rsa-2048",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": false, "family": ["RSA"], "bits_min": 2048, "bits_max": 3071 },
+      "status": "acceptable",
+      "reason": "RSA key between 2048 and 3071 bits. Accepted everywhere and tolerated by the NSA advisory for legacy roots. For new keys, the advisory and Let's Encrypt recommend 3072 bits or more.",
+      "sources": ["nsa-csa-2026-12-roots", "letsencrypt-2026-12"]
+    },
+    {
+      "id": "sig-classical-interim",
+      "usage": ["authentication", "signing"],
+      "match": { "post_quantum": false, "class": ["signature"], "known": true },
+      "status": "acceptable",
+      "reason": "Classical signature key of a size the NSA advisory, Chrome and Let's Encrypt name as the interim choice (P-384 or larger, RSA 3072 or larger). It is not post-quantum and will need replacing again when post-quantum signatures are available for this use.",
+      "sources": ["nsa-csa-2026-12-roots", "chrome-ccadb-2026-12", "letsencrypt-2026-12"]
+    }
+  ]
+}

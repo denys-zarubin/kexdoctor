@@ -1,0 +1,70 @@
+{
+ "banner": "SSH-2.0-OpenSSH_9.9",
+ "kex_algorithms": [
+  "mlkem768x25519-sha256",
+  "mlkem768nistp256-sha256",
+  "mlkem1024nistp384-sha384",
+  "curve25519-sha256",
+  "curve25519-sha256@libssh.org",
+  "ecdh-sha2-nistp256",
+  "ecdh-sha2-nistp384",
+  "ecdh-sha2-nistp521",
+  "diffie-hellman-group-exchange-sha256",
+  "diffie-hellman-group14-sha256",
+  "diffie-hellman-group16-sha512",
+  "diffie-hellman-group18-sha512",
+  "ext-info-s",
+  "kex-strict-s-v00@openssh.com"
+ ],
+ "server_host_key_algorithms": [
+  "rsa-sha2-512",
+  "rsa-sha2-256",
+  "ecdsa-sha2-nistp256",
+  "ssh-ed25519"
+ ],
+ "encryption_algorithms_client_to_server": [
+  "aes256-gcm@openssh.com",
+  "chacha20-poly1305@openssh.com",
+  "aes256-ctr",
+  "aes128-gcm@openssh.com",
+  "aes128-ctr"
+ ],
+ "encryption_algorithms_server_to_client": [
+  "aes256-gcm@openssh.com",
+  "chacha20-poly1305@openssh.com",
+  "aes256-ctr",
+  "aes128-gcm@openssh.com",
+  "aes128-ctr"
+ ],
+ "mac_algorithms_client_to_server": [
+  "hmac-sha2-256-etm@openssh.com",
+  "hmac-sha1-etm@openssh.com",
+  "umac-128-etm@openssh.com",
+  "hmac-sha2-512-etm@openssh.com",
+  "hmac-sha2-256",
+  "hmac-sha1",
+  "umac-128@openssh.com",
+  "hmac-sha2-512"
+ ],
+ "mac_algorithms_server_to_client": [
+  "hmac-sha2-256-etm@openssh.com",
+  "hmac-sha1-etm@openssh.com",
+  "umac-128-etm@openssh.com",
+  "hmac-sha2-512-etm@openssh.com",
+  "hmac-sha2-256",
+  "hmac-sha1",
+  "umac-128@openssh.com",
+  "hmac-sha2-512"
+ ],
+ "compression_algorithms_client_to_server": [
+  "none",
+  "zlib@openssh.com"
+ ],
+ "compression_algorithms_server_to_client": [
+  "none",
+  "zlib@openssh.com"
+ ],
+ "languages_client_to_server": [],
+ "languages_server_to_client": [],
+ "first_kex_packet_follows": false
+}

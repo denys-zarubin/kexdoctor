@@ -1,0 +1,26 @@
+bin/setup:2	shell-openssl-req-newkey	generic	RSA	bits=4096	authentication	high	script	shell	"-newkey rsa:4096"
+cmd/server/main.go:13	go-ecdsa-generate	generic	ECDSA-P256	bits=0	signing	high	code	go	"ecdsa.GenerateKey(elliptic.P256()"
+cmd/server/main.go:14	go-rsa-generate	generic	RSA	bits=2048	signing	high	code	go	"rsa.GenerateKey(rand.Reader, 2048"
+cmd/server/main.go:22	go-tls-curve	tls-group	X25519MLKEM768	bits=0	key-exchange	high	code	go	"tls.X25519MLKEM768"
+cmd/server/main.go:22	go-tls-curve	tls-group	X25519	bits=0	key-exchange	high	code	go	"tls.X25519"
+cmd/server/main.go:22	go-tls-curve	tls-group	secp256r1	bits=0	key-exchange	high	code	go	"tls.CurveP256"
+config/app.json:3	jose-alg-config	jose	ES256	bits=0	authentication	high	config	json	"alg\": \"ES256"	list=1/1
+deploy/nginx.conf:3	nginx-ssl-protocols	tls-version	TLS 1.2	bits=0	key-exchange	high	config	nginx	"ssl_protocols TLSv1.2 TLSv1.3"	list=1/2
+deploy/nginx.conf:3	nginx-ssl-protocols	tls-version	TLS 1.3	bits=0	key-exchange	high	config	nginx	"ssl_protocols TLSv1.2 TLSv1.3"	list=2/2
+deploy/nginx.conf:4	nginx-ssl-ecdh-curve	tls-group	X25519MLKEM768	bits=0	key-exchange	high	config	nginx	"ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1"	list=1/3
+deploy/nginx.conf:4	nginx-ssl-ecdh-curve	tls-group	X25519	bits=0	key-exchange	high	config	nginx	"ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1"	list=2/3
+deploy/nginx.conf:4	nginx-ssl-ecdh-curve	tls-group	secp256r1	bits=0	key-exchange	high	config	nginx	"ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1"	list=3/3
+deploy/sshd_config.j2:3	ssh-kex-algorithms	ssh-kex	mlkem768x25519-sha256	bits=0	key-exchange	high	config	sshconfig	"KexAlgorithms mlkem768x25519-sha256,curve25519-sha256"	list=1/2
+deploy/sshd_config.j2:3	ssh-kex-algorithms	ssh-kex	curve25519-sha256	bits=0	key-exchange	high	config	sshconfig	"KexAlgorithms mlkem768x25519-sha256,curve25519-sha256"	list=2/2
+deploy/sshd_config.j2:4	ssh-host-key-algorithms	ssh-sig	ssh-ed25519	bits=0	authentication	high	config	sshconfig	"HostKeyAlgorithms ssh-ed25519,rsa-sha2-512"	list=1/2
+deploy/sshd_config.j2:4	ssh-host-key-algorithms	ssh-sig	rsa-sha2-512	bits=0	authentication	high	config	sshconfig	"HostKeyAlgorithms ssh-ed25519,rsa-sha2-512"	list=2/2
+deploy/sshd_config.j2:5	ssh-host-key-file	ssh-key	ssh-ed25519	bits=0	authentication	low	config	sshconfig	"HostKey /etc/ssh/ssh_host_ed25519_key"
+infra/main.tf:2	terraform-tls-private-key	generic	ECDSA-P384	bits=0	authentication	high	iac	terraform	"algorithm = \"ECDSA\""
+infra/main.tf:8	aws-elb-ssl-policy	generic	ELBSecurityPolicy-TLS13-1-2-2021-06	bits=0	key-exchange	high	iac	terraform	"ssl_policy = \"ELBSecurityPolicy-TLS13-1-2-2021-06"
+k8s/cert.yaml:8	k8s-cert-manager-private-key	generic	ECDSA-P256	bits=0	authentication	high	iac	yaml	"algorithm: ECDSA"
+scripts/gen-keys.sh:4	shell-openssl-genrsa	generic	RSA	bits=2048	authentication	high	script	shell	"openssl genrsa ... 2048"
+scripts/gen-keys.sh:5	shell-openssl-ecparam	generic	ECDSA-P256	bits=0	authentication	high	script	shell	"openssl ecparam -name prime256v1"
+scripts/gen-keys.sh:7	shell-ssh-keygen	ssh-key	ssh-rsa	bits=4096	authentication	high	script	shell	"ssh-keygen ... -t rsa -b 4096"
+scripts/gen-keys.sh:9	shell-ssh-keygen	ssh-key	ssh-ed25519	bits=0	authentication	high	script	shell	"ssh-keygen -t ed25519"
+web/auth.ts:4	jose-alg-code	jose	RS256	bits=0	authentication	high	code	typescript	"algorithm: \"RS256\""	list=1/1
+web/auth.ts:8	js-webcrypto-key-agreement	generic	ECDH-P256	bits=0	key-exchange	high	code	typescript	"name: \"ECDH\" ... namedCurve: \"P-256\""

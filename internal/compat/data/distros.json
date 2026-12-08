@@ -1,0 +1,475 @@
+[
+  {
+    "distro": "ubuntu",
+    "release": "20.04",
+    "codename": "focal",
+    "openssh": "8.2p1",
+    "openssl": "1.1.1f",
+    "pq_kex": [],
+    "first_kex": "curve25519-sha256",
+    "pq_kex_default_first": false,
+    "mldsa_keys": false,
+    "notes": [
+      "ssh -Q kex lists only the withdrawn draft sntrup4591761x25519-sha512@tinyssh.org, which is not in the default list and which current servers do not offer."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the ubuntu:20.04 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/ubuntu-20.04/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "ubuntu",
+    "release": "22.04",
+    "codename": "jammy",
+    "openssh": "8.9p1",
+    "openssl": "3.0.2",
+    "pq_kex": [
+      "sntrup761x25519-sha512@openssh.com"
+    ],
+    "first_kex": "curve25519-sha256",
+    "pq_kex_default_first": false,
+    "mldsa_keys": false,
+    "notes": [
+      "sntrup761x25519-sha512@openssh.com is the sixth entry of the default list, after curve25519 and ECDH, so the stock client does not pick it unless KexAlgorithms is changed."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the ubuntu:22.04 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/ubuntu-22.04/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "ubuntu",
+    "release": "24.04",
+    "codename": "noble",
+    "openssh": "9.6p1",
+    "openssl": "3.0.13",
+    "pq_kex": [
+      "sntrup761x25519-sha512@openssh.com"
+    ],
+    "first_kex": "sntrup761x25519-sha512@openssh.com",
+    "pq_kex_default_first": true,
+    "mldsa_keys": false,
+    "notes": [
+      "No ML-KEM key exchange; servers that offer only mlkem768x25519-sha256 get a classical key exchange from this client."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the ubuntu:24.04 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/ubuntu-24.04/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "ubuntu",
+    "release": "25.10",
+    "codename": "questing",
+    "openssh": "10.0p2",
+    "openssl": "3.5.3",
+    "pq_kex": [
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "mlkem768x25519-sha256",
+    "pq_kex_default_first": true,
+    "mldsa_keys": false,
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the ubuntu:25.10 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/ubuntu-25.10/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "ubuntu",
+    "release": "26.04",
+    "codename": "resolute",
+    "openssh": "10.2p1",
+    "openssl": "3.5.5",
+    "pq_kex": [
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "mlkem768x25519-sha256",
+    "pq_kex_default_first": true,
+    "mldsa_keys": false,
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the ubuntu:26.04 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/ubuntu-26.04/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "ubuntu",
+    "release": "26.10",
+    "codename": "stonking",
+    "openssh": "10.5p1",
+    "openssl": "4.0.3",
+    "pq_kex": [
+      "mlkem768nistp256-sha256",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "mlkem768x25519-sha256",
+    "pq_kex_default_first": true,
+    "mldsa_keys": false,
+    "notes": [
+      "ssh -Q key lists only the experimental name ssh-mldsa44-ed25519@openssh.com, which OpenSSH 10.6 rejects."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the ubuntu:26.10 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/ubuntu-26.10/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "debian",
+    "release": "11",
+    "codename": "bullseye",
+    "openssh": "8.4p1",
+    "openssl": "1.1.1w",
+    "pq_kex": [],
+    "first_kex": "curve25519-sha256",
+    "pq_kex_default_first": false,
+    "mldsa_keys": false,
+    "notes": [
+      "ssh -Q kex lists only the withdrawn draft sntrup4591761x25519-sha512@tinyssh.org, which is not in the default list and which current servers do not offer.",
+      "Measured with packages from archive.debian.org; the regular mirror no longer served them."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the debian:11 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/debian-11-archive-mirror/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "debian",
+    "release": "12",
+    "codename": "bookworm",
+    "openssh": "9.2p1",
+    "openssl": "3.0.22",
+    "pq_kex": [
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com"
+    ],
+    "first_kex": "sntrup761x25519-sha512",
+    "pq_kex_default_first": true,
+    "mldsa_keys": false,
+    "notes": [
+      "Debian patches the unsuffixed name sntrup761x25519-sha512 into 9.2p1; upstream has it from 9.9."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the debian:12 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/debian-12/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "debian",
+    "release": "13",
+    "codename": "trixie",
+    "openssh": "10.0p2",
+    "openssl": "3.5.10",
+    "pq_kex": [
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "mlkem768x25519-sha256",
+    "pq_kex_default_first": true,
+    "mldsa_keys": false,
+    "notes": [
+      "ssh -V prints OpenSSH_10.0p2 for the package version 1:10.0p1-7+deb13u4.",
+      "No WarnWeakCrypto option (upstream 10.1)."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the debian:13 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/debian-13/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "debian",
+    "release": "testing",
+    "codename": "forky",
+    "openssh": "10.6p2",
+    "openssl": "3.6.5",
+    "pq_kex": [
+      "mlkem768nistp256-sha256",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "mlkem768x25519-sha256",
+    "pq_kex_default_first": true,
+    "mldsa_keys": true,
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the debian:testing container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/debian-testing/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "alpine",
+    "release": "3.18",
+    "openssh": "9.3p2",
+    "openssl": "3.1.8",
+    "pq_kex": [
+      "sntrup761x25519-sha512@openssh.com"
+    ],
+    "first_kex": "sntrup761x25519-sha512@openssh.com",
+    "pq_kex_default_first": true,
+    "mldsa_keys": false,
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the alpine:3.18 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/alpine-3.18/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "alpine",
+    "release": "3.25",
+    "openssh": "10.6p2",
+    "openssl": "3.5.10",
+    "pq_kex": [
+      "mlkem768nistp256-sha256",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "mlkem768x25519-sha256",
+    "pq_kex_default_first": true,
+    "mldsa_keys": true,
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the alpine:latest container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/alpine-latest/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "alpine",
+    "release": "edge",
+    "openssh": "10.6p2",
+    "openssl": "3.5.10",
+    "pq_kex": [
+      "mlkem768nistp256-sha256",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "mlkem768x25519-sha256",
+    "pq_kex_default_first": true,
+    "mldsa_keys": true,
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the alpine:edge container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/alpine-edge/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "fedora",
+    "release": "45",
+    "openssh": "10.6p1",
+    "openssl": "4.0.3",
+    "pq_kex": [
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256",
+      "mlkem768nistp256-sha256",
+      "mlkem1024nistp384-sha384"
+    ],
+    "first_kex": "mlkem768x25519-sha256",
+    "pq_kex_default_first": true,
+    "mldsa_keys": true,
+    "notes": [
+      "The effective list under crypto-policy DEFAULT starts mlkem768x25519-sha256, mlkem768nistp256-sha256, mlkem1024nistp384-sha384 and has no sntrup761 entry.",
+      "mlkem1024nistp384-sha384 is a downstream patch; upstream OpenSSH does not have it."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the fedora:latest container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/fedora-latest/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "rocky",
+    "release": "8.10",
+    "openssh": "8.0p1",
+    "openssl": "1.1.1k",
+    "pq_kex": [],
+    "first_kex": "curve25519-sha256",
+    "pq_kex_default_first": false,
+    "mldsa_keys": false,
+    "notes": [
+      "ssh -Q kex lists only the withdrawn draft sntrup4591761x25519-sha512@tinyssh.org, which is not in the default list and which current servers do not offer."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the rockylinux:8 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/rockylinux-8/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "rocky",
+    "release": "9.9",
+    "openssh": "9.9p1",
+    "openssl": "3.5.9",
+    "pq_kex": [
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "curve25519-sha256",
+    "pq_kex_default_first": false,
+    "mldsa_keys": false,
+    "notes": [
+      "The compiled-in default (ssh -F /dev/null -G) starts with sntrup761x25519-sha512, but the system crypto-policy DEFAULT removes every post-quantum key exchange from the effective client and server lists."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the rockylinux:9 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/rockylinux-9/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "rocky",
+    "release": "10.3",
+    "openssh": "9.9p1",
+    "openssl": "3.5.9",
+    "pq_kex": [
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256",
+      "mlkem768nistp256-sha256",
+      "mlkem1024nistp384-sha384"
+    ],
+    "first_kex": "mlkem768x25519-sha256",
+    "pq_kex_default_first": true,
+    "mldsa_keys": false,
+    "notes": [
+      "The effective list under crypto-policy DEFAULT starts mlkem768x25519-sha256, mlkem768nistp256-sha256, mlkem1024nistp384-sha384; sntrup761 is compiled in but removed by the policy.",
+      "mlkem768nistp256-sha256 and mlkem1024nistp384-sha384 are downstream patches to 9.9p1."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the rockylinux/rockylinux:10 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/rockylinux-rockylinux-10/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "almalinux",
+    "release": "10.3",
+    "openssh": "9.9p1",
+    "openssl": "3.5.9",
+    "pq_kex": [
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256",
+      "mlkem768nistp256-sha256",
+      "mlkem1024nistp384-sha384"
+    ],
+    "first_kex": "mlkem768x25519-sha256",
+    "pq_kex_default_first": true,
+    "mldsa_keys": false,
+    "notes": [
+      "Same effective list as Rocky Linux 10.3: three ML-KEM hybrids first, no sntrup761."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the almalinux:10 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/almalinux-10/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "amazonlinux",
+    "release": "2",
+    "openssh": "7.4p1",
+    "openssl": "1.0.2k",
+    "pq_kex": [],
+    "first_kex": "curve25519-sha256",
+    "pq_kex_default_first": false,
+    "mldsa_keys": false,
+    "notes": [
+      "ssh -Q kex lists no post-quantum key exchange at all."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the amazonlinux:2 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/amazonlinux-2/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "amazonlinux",
+    "release": "2023",
+    "openssh": "9.9p1",
+    "openssl": "3.5.8",
+    "pq_kex": [
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "curve25519-sha256",
+    "pq_kex_default_first": false,
+    "mldsa_keys": false,
+    "notes": [
+      "The compiled-in default (ssh -F /dev/null -G) starts with sntrup761x25519-sha512, but the system crypto-policy DEFAULT removes every post-quantum key exchange from the effective client and server lists."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the amazonlinux:2023 container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/amazonlinux-2023/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "opensuse-tumbleweed",
+    "release": "20261203",
+    "openssh": "10.6p2",
+    "openssl": "3.5.3",
+    "pq_kex": [
+      "mlkem768nistp256-sha256",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "sntrup761x25519-sha512",
+    "pq_kex_default_first": true,
+    "mldsa_keys": true,
+    "notes": [
+      "The effective list starts sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com, mlkem768x25519-sha256 (system crypto-policy); the compiled-in default starts with mlkem768x25519-sha256."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key and ssh -G in the opensuse/tumbleweed:latest container image, 2026-12-06",
+      "class": "measured",
+      "measured": ".research/ground/opensuse-tumbleweed-latest/ (ssh-Q-kex.txt, ssh-G-example.com.txt, ssh-Q-key.txt, ssh-V.txt, openssl-version.txt)"
+    }
+  },
+  {
+    "distro": "macos",
+    "release": "27.2",
+    "openssh": "10.5p1",
+    "openssl": "LibreSSL 3.3.6",
+    "pq_kex": [
+      "mlkem768nistp256-sha256",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "first_kex": "ecdh-sha2-nistp256",
+    "pq_kex_default_first": false,
+    "mldsa_keys": false,
+    "notes": [
+      "Apple ships /etc/ssh/crypto.conf -> crypto/apple.conf with 'KexAlgorithms ^ecdh-sha2-nistp256', read by both ssh and sshd, so the stock first preference is classical P-256 although the binary supports four post-quantum hybrids.",
+      "Because KexAlgorithms is set, the client prints no 'not using a post-quantum key exchange' warning; read 'ssh -v' for the negotiated method.",
+      "ssh -Q key lists only the experimental name ssh-mldsa44-ed25519@openssh.com; the final name ssh-mldsa44-ed25519 anywhere in a config is a fatal 'Bad key types' error for this client.",
+      "The compiled-in default (ssh -F /dev/null -G) starts with mlkem768x25519-sha256."
+    ],
+    "source": {
+      "title": "ssh -V, ssh -Q kex, ssh -Q key, ssh -G and /etc/ssh/crypto/apple.conf on the macOS 27.2 host, 2026-12-06",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/OpenSSH/OpenSSH-354.120.2/conf/apple.conf",
+      "class": "measured",
+      "measured": ".research/ground/macos-host/ (ssh-V.txt, ssh-Q-kex.txt, ssh-Q-key.txt, ssh-G-example.com.system-config.txt, etc-ssh/crypto-apple.conf)"
+    }
+  }
+]

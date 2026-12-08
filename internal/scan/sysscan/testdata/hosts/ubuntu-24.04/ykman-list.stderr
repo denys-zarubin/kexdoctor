@@ -1,0 +1,4 @@
+WARNING: PC/SC not available. Smart card (CCID) protocols will not function.
+ERROR: Unable to list devices for connection
+WARNING: No OTP HID backend available. OTP protocols will not function.
+ERROR: Unable to list devices for connection

@@ -1,0 +1,25 @@
+kexdoctor collect-script: Print the read-only script that 'remote' runs.
+
+Usage:
+  kexdoctor collect-script
+
+Prints the collector: one POSIX shell script without dependencies. It is
+exactly what 'kexdoctor remote' sends to a machine. It changes nothing, writes
+no file and prints a text bundle of public facts on standard output. Read it
+before you run it.
+
+To scan a machine that this one cannot reach, run the script there and bring
+its output back for 'kexdoctor analyze'. Run as root it also reads sshd's
+effective settings, WireGuard configuration (keys replaced by "(set)") and
+every account's authorized_keys.
+
+Flags:
+  -h, --help              Show this text.
+
+Examples:
+  kexdoctor collect-script
+      Print the script.
+  kexdoctor collect-script | ssh server.example.internal sh -s > server.kxd
+      Run it over ssh yourself and keep the bundle.
+  kexdoctor analyze server.kxd
+      Scan the bundle.

@@ -1,0 +1,23 @@
+# Union of `ssh -Q cipher` over the measured images, one name per line.
+# Copied from .research/ground/<image>/ssh-Q-cipher.txt on 2026-12-08. Images:
+#   almalinux-10 alpine-3.18 alpine-edge alpine-latest amazonlinux-2
+#   amazonlinux-2023 debian-11-archive-mirror debian-12 debian-13
+#   debian-testing fedora-latest macos-host opensuse-tumbleweed-latest
+#   rockylinux-8 rockylinux-9 rockylinux-rockylinux-10 ubuntu-20.04
+#   ubuntu-22.04 ubuntu-24.04 ubuntu-25.10 ubuntu-26.04 ubuntu-26.10
+3des-cbc
+aes128-cbc
+aes128-ctr
+aes128-gcm@openssh.com
+aes192-cbc
+aes192-ctr
+aes256-cbc
+aes256-ctr
+aes256-gcm@openssh.com
+arcfour
+arcfour128
+arcfour256
+blowfish-cbc
+cast128-cbc
+chacha20-poly1305@openssh.com
+rijndael-cbc@lysator.liu.se

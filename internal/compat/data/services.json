@@ -1,0 +1,436 @@
+[
+  {
+    "service": "github.com",
+    "match_hosts": [
+      "github.com",
+      "ssh.github.com",
+      "*.github.com"
+    ],
+    "ssh_kex_pq": [
+      "mlkem768x25519-sha256",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com"
+    ],
+    "ssh_kex_classical": [
+      "curve25519-sha256",
+      "ecdh-sha2-nistp256",
+      "diffie-hellman-group-exchange-sha256"
+    ],
+    "ssh_kex_measured": true,
+    "ssh_host_key_types": [
+      "ssh-ed25519",
+      "ecdsa-sha2-nistp256",
+      "rsa-sha2-512",
+      "rsa-sha2-256",
+      "ssh-rsa"
+    ],
+    "ssh_user_key_types_accepted": [
+      "ssh-ed25519",
+      "ssh-rsa",
+      "sk-ssh-ed25519@openssh.com",
+      "sk-ecdsa-sha2-nistp256@openssh.com",
+      "ecdsa-sha2-nistp384"
+    ],
+    "ssh_user_key_types_rejected": [
+      "ssh-mldsa44-ed25519"
+    ],
+    "notes": [
+      "ML-DSA keys cannot be used for authentication or signing yet; a practitioner guide names ECDSA P-384 or RSA 4096 as the key to use here meanwhile.",
+      "New RSA keys must be at least 3072 bits.",
+      "Post-quantum key exchange is not offered in the US data-residency region of GitHub Enterprise Cloud.",
+      "The classical key exchange list is partial: only methods seen negotiated or named in the probe notes are listed.",
+      "No post-quantum and no P-384 host key is offered.",
+      "GitHub's own documentation still recommends ssh-keygen -t ed25519."
+    ],
+    "dates": [
+      {
+        "date": "2025-09-17",
+        "what": "sntrup761x25519-sha512 key exchange enabled"
+      },
+      {
+        "date": "2026-10-14",
+        "what": "mlkem768x25519-sha256 key exchange enabled; newly uploaded RSA keys must be at least 3072 bits"
+      },
+      {
+        "date": "2026-11-04",
+        "what": "brownout of the ssh-rsa signature type and diffie-hellman-group-exchange-sha256"
+      },
+      {
+        "date": "2026-12-09",
+        "what": "brownout of the ssh-rsa signature type and diffie-hellman-group-exchange-sha256"
+      },
+      {
+        "date": "2027-01-13",
+        "what": "ssh-rsa (RSA with SHA-1) signatures and diffie-hellman-group-exchange-sha256 key exchange removed"
+      }
+    ],
+    "source": {
+      "title": "GitHub changelog: Security improvements for SSH",
+      "url": "https://github.blog/changelog/2026-09-22-security-improvements-for-ssh",
+      "published": "2026-09-22",
+      "class": "official",
+      "quote": "January 13, 2027: We'll remove the ssh-rsa signature type and diffie-hellman-group-exchange-sha256 key exchange algorithm."
+    },
+    "more_sources": [
+      {
+        "title": "SSH KEXINIT read from github.com:22 and ssh.github.com:443 (banner and KEXINIT only, no authentication), 2026-12-06",
+        "class": "measured",
+        "measured": ".research/02-openssh.md section 6.1; probe script .research/ground/handshakes/kexinit_probe.py"
+      },
+      {
+        "title": "GitHub community discussion 214623, staff answer",
+        "url": "https://github.com/orgs/community/discussions/214623",
+        "published": "2026-12-04",
+        "class": "official",
+        "quote": "We're tracking support for ssh-mldsa44-ed25519 internally ... there are some technical limitations internally that prevent us from shipping it immediately."
+      },
+      {
+        "title": "GitHub blog: Post-quantum security for SSH access on GitHub",
+        "url": "https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/",
+        "published": "2025-09-15",
+        "class": "official",
+        "quote": "We'll enable the new algorithm on September 17, 2025 for GitHub.com and GitHub Enterprise Cloud with data residency (with the exception of the US region)."
+      },
+      {
+        "title": "GitHub docs: Generating a new SSH key",
+        "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent",
+        "class": "official"
+      },
+      {
+        "title": "Seth Larson: How to find and upgrade 256-bit curve keys",
+        "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys",
+        "class": "expert",
+        "quote": "GitHub doesn't support ML-DSA for SSH yet"
+      }
+    ]
+  },
+  {
+    "service": "gitlab.com",
+    "match_hosts": [
+      "gitlab.com",
+      "altssh.gitlab.com",
+      "*.gitlab.com"
+    ],
+    "ssh_kex_pq": [
+      "mlkem768x25519-sha256"
+    ],
+    "ssh_kex_classical": [
+      "diffie-hellman-group14-sha1"
+    ],
+    "ssh_kex_measured": true,
+    "ssh_host_key_types": [
+      "ssh-dss",
+      "ecdsa-sha2-nistp256",
+      "ssh-ed25519",
+      "rsa-sha2-256",
+      "rsa-sha2-512",
+      "ssh-rsa"
+    ],
+    "ssh_user_key_types_accepted": [
+      "ssh-ed25519",
+      "sk-ssh-ed25519@openssh.com",
+      "sk-ecdsa-sha2-nistp256@openssh.com",
+      "ssh-rsa",
+      "ecdsa-sha2-nistp256",
+      "ecdsa-sha2-nistp384",
+      "ecdsa-sha2-nistp521",
+      "ssh-dss"
+    ],
+    "notes": [
+      "No sntrup761 key exchange: an OpenSSH client older than 9.9 gets a classical key exchange here.",
+      "The documentation lists no ML-DSA key type; whether one is refused was not tested.",
+      "GitLab documents Ed25519 as the preferred key type and a maximum RSA size of 8192 bits.",
+      "The classical key exchange list is partial."
+    ],
+    "source": {
+      "title": "GitLab docs: Use SSH keys to communicate with GitLab",
+      "url": "https://docs.gitlab.com/user/ssh/",
+      "class": "official",
+      "quote": "ED25519 (preferred)"
+    },
+    "more_sources": [
+      {
+        "title": "SSH KEXINIT read from gitlab.com:22 and altssh.gitlab.com:443 (banner and KEXINIT only, no authentication), 2026-12-06",
+        "class": "measured",
+        "measured": ".research/02-openssh.md section 6.1; probe script .research/ground/handshakes/kexinit_probe.py"
+      }
+    ]
+  },
+  {
+    "service": "bitbucket.org",
+    "match_hosts": [
+      "bitbucket.org",
+      "altssh.bitbucket.org",
+      "*.bitbucket.org"
+    ],
+    "ssh_kex_pq": [
+      "mlkem768x25519-sha256"
+    ],
+    "ssh_kex_classical": [
+      "diffie-hellman-group1-sha1"
+    ],
+    "ssh_kex_measured": true,
+    "ssh_host_key_types": [
+      "ssh-ed25519",
+      "ecdsa-sha2-nistp256",
+      "rsa-sha2-256",
+      "rsa-sha2-512",
+      "ssh-rsa"
+    ],
+    "ssh_user_key_types_accepted": [
+      "ssh-ed25519",
+      "ecdsa-sha2-nistp256",
+      "ssh-rsa",
+      "ssh-dss"
+    ],
+    "notes": [
+      "Atlassian's table gives minimum sizes: Ed25519 256, ECDSA 256, RSA 2048, DSA 1024. It lists no FIDO (-sk) and no ML-DSA type; absence from the list is not a documented refusal.",
+      "No sntrup761 key exchange.",
+      "The classical key exchange list is partial."
+    ],
+    "source": {
+      "title": "Bitbucket Cloud: Supported SSH key formats",
+      "url": "https://support.atlassian.com/bitbucket-cloud/docs/supported-ssh-key-formats/",
+      "class": "official"
+    },
+    "more_sources": [
+      {
+        "title": "SSH KEXINIT read from bitbucket.org:22 and altssh.bitbucket.org:443 (banner and KEXINIT only, no authentication), 2026-12-06",
+        "class": "measured",
+        "measured": ".research/02-openssh.md section 6.1; probe script .research/ground/handshakes/kexinit_probe.py"
+      }
+    ]
+  },
+  {
+    "service": "codeberg.org",
+    "match_hosts": [
+      "codeberg.org",
+      "*.codeberg.org"
+    ],
+    "ssh_kex_pq": [
+      "mlkem768x25519-sha256",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com"
+    ],
+    "ssh_kex_measured": true,
+    "ssh_host_key_types": [
+      "rsa-sha2-512",
+      "rsa-sha2-256",
+      "ecdsa-sha2-nistp256",
+      "ssh-ed25519"
+    ],
+    "notes": [
+      "Banner SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4. Accepted user key types were not verified."
+    ],
+    "source": {
+      "title": "SSH KEXINIT read from codeberg.org:22 (banner and KEXINIT only, no authentication), 2026-12-06",
+      "class": "measured",
+      "measured": ".research/02-openssh.md section 6.1; probe script .research/ground/handshakes/kexinit_probe.py"
+    }
+  },
+  {
+    "service": "sourcehut",
+    "match_hosts": [
+      "git.sr.ht",
+      "hg.sr.ht",
+      "*.sr.ht"
+    ],
+    "ssh_kex_pq": [
+      "mlkem768x25519-sha256",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com"
+    ],
+    "ssh_kex_measured": true,
+    "ssh_host_key_types": [
+      "rsa-sha2-512",
+      "rsa-sha2-256",
+      "ecdsa-sha2-nistp256",
+      "ssh-ed25519"
+    ],
+    "notes": [
+      "Measured on git.sr.ht only (banner SSH-2.0-OpenSSH_10.3). Accepted user key types were not verified."
+    ],
+    "source": {
+      "title": "SSH KEXINIT read from git.sr.ht:22 (banner and KEXINIT only, no authentication), 2026-12-06",
+      "class": "measured",
+      "measured": ".research/02-openssh.md section 6.1; probe script .research/ground/handshakes/kexinit_probe.py"
+    }
+  },
+  {
+    "service": "azure-devops",
+    "match_hosts": [
+      "ssh.dev.azure.com",
+      "vs-ssh.visualstudio.com",
+      "*.visualstudio.com"
+    ],
+    "ssh_kex_pq": [],
+    "ssh_kex_classical": [
+      "diffie-hellman-group14-sha256",
+      "diffie-hellman-group16-sha512",
+      "diffie-hellman-group-exchange-sha256",
+      "diffie-hellman-group18-sha512"
+    ],
+    "ssh_kex_measured": true,
+    "ssh_host_key_types": [
+      "rsa-sha2-512",
+      "rsa-sha2-256"
+    ],
+    "ssh_user_key_types_accepted": [
+      "ssh-rsa"
+    ],
+    "ssh_user_key_types_rejected": [
+      "ssh-ed25519",
+      "ecdsa-sha2-nistp256",
+      "ecdsa-sha2-nistp384",
+      "ecdsa-sha2-nistp521",
+      "ssh-mldsa44-ed25519"
+    ],
+    "notes": [
+      "RSA keys only, with rsa-sha2-256 or rsa-sha2-512 signatures; the documented command is ssh-keygen -t rsa -b 3072.",
+      "No post-quantum key exchange and no elliptic-curve key exchange was offered; the complete measured list is in ssh_kex_classical.",
+      "An OpenSSH 10.1 or later client prints its 'not using a post-quantum key exchange' warning for this host."
+    ],
+    "source": {
+      "title": "Azure DevOps: Use SSH key authentication",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/use-ssh-keys-to-authenticate?view=azure-devops",
+      "class": "official",
+      "quote": "OpenSSH can generate several key types, but Azure DevOps supports RSA keys for SSH authentication."
+    },
+    "more_sources": [
+      {
+        "title": "SSH KEXINIT read from ssh.dev.azure.com:22 and vs-ssh.visualstudio.com:22 (banner and KEXINIT only, no authentication), 2026-12-06",
+        "class": "measured",
+        "measured": ".research/02-openssh.md section 6.1; probe script .research/ground/handshakes/kexinit_probe.py"
+      }
+    ]
+  },
+  {
+    "service": "aws-codecommit",
+    "match_hosts": [
+      "git-codecommit.us-east-1.amazonaws.com"
+    ],
+    "ssh_kex_pq": [],
+    "ssh_kex_classical": [
+      "diffie-hellman-group14-sha1",
+      "diffie-hellman-group-exchange-sha256"
+    ],
+    "ssh_kex_measured": true,
+    "ssh_host_key_types": [
+      "rsa-sha2-256",
+      "ssh-rsa"
+    ],
+    "notes": [
+      "Measured in us-east-1 only; other regions are not matched because they were not probed.",
+      "No post-quantum key exchange was offered. Accepted user key types were not verified."
+    ],
+    "source": {
+      "title": "SSH KEXINIT read from git-codecommit.us-east-1.amazonaws.com:22 (banner and KEXINIT only, no authentication), 2026-12-06",
+      "class": "measured",
+      "measured": ".research/02-openssh.md section 6.1; probe script .research/ground/handshakes/kexinit_probe.py"
+    }
+  },
+  {
+    "service": "aws-ec2",
+    "match_hosts": [],
+    "ssh_user_key_types_accepted": [
+      "ssh-rsa",
+      "ssh-ed25519"
+    ],
+    "ssh_user_key_types_rejected": [
+      "ecdsa-sha2-nistp256",
+      "ecdsa-sha2-nistp384",
+      "ecdsa-sha2-nistp521",
+      "ssh-mldsa44-ed25519"
+    ],
+    "notes": [
+      "Looked up by name (Service(\"aws-ec2\")); instance host names are not matched.",
+      "This describes EC2 key pairs and EC2 Instance Connect, which take RSA and Ed25519 public keys only; the sshd on an instance accepts whatever its own OpenSSH does once a key is placed in authorized_keys by other means.",
+      "Instance Connect: RSA lengths 2048 and 4096. Ed25519 key pairs are not supported for Windows instances.",
+      "The key exchange an instance offers depends on its operating system image and was not measured."
+    ],
+    "source": {
+      "title": "Amazon EC2: Connect using EC2 Instance Connect",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.md",
+      "class": "official",
+      "quote": "Supported types: RSA (OpenSSH and SSH2) and ED25519"
+    },
+    "more_sources": [
+      {
+        "title": "Amazon EC2: Create a key pair",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.md",
+        "class": "official",
+        "quote": "Amazon EC2 supports 2048-bit SSH-2 RSA keys for Linux and Windows instances. Amazon EC2 also supports ED25519 keys for Linux instances."
+      }
+    ]
+  },
+  {
+    "service": "google-cloud-source",
+    "match_hosts": [
+      "source.developers.google.com"
+    ],
+    "ssh_kex_pq": [],
+    "ssh_kex_classical": [
+      "curve25519-sha256@libssh.org"
+    ],
+    "ssh_kex_measured": true,
+    "ssh_host_key_types": [
+      "ecdsa-sha2-nistp256"
+    ],
+    "notes": [
+      "Measured on port 2022 (banner SSH-2.0-Go). No post-quantum key exchange was offered; an OpenSSH 10.5p1 client negotiated curve25519-sha256@libssh.org.",
+      "Accepted user key types were not verified."
+    ],
+    "source": {
+      "title": "SSH KEXINIT read from source.developers.google.com:2022 (banner and KEXINIT only, no authentication), 2026-12-06",
+      "class": "measured",
+      "measured": ".research/02-openssh.md section 6.1; probe script .research/ground/handshakes/kexinit_probe.py"
+    }
+  },
+  {
+    "service": "launchpad",
+    "match_hosts": [
+      "git.launchpad.net",
+      "*.launchpad.net"
+    ],
+    "ssh_kex_pq": [
+      "mlkem768x25519-sha256"
+    ],
+    "ssh_kex_measured": true,
+    "ssh_host_key_types": [
+      "rsa-sha2-512",
+      "rsa-sha2-256",
+      "ssh-rsa"
+    ],
+    "notes": [
+      "Measured on git.launchpad.net only (banner SSH-2.0-Twisted_20.3.0+lp11). RSA host key only. Accepted user key types were not verified."
+    ],
+    "source": {
+      "title": "SSH KEXINIT read from git.launchpad.net:22 (banner and KEXINIT only, no authentication), 2026-12-06",
+      "class": "measured",
+      "measured": ".research/02-openssh.md section 6.1; probe script .research/ground/handshakes/kexinit_probe.py"
+    }
+  },
+  {
+    "service": "gitea.com",
+    "match_hosts": [
+      "gitea.com"
+    ],
+    "ssh_kex_pq": [
+      "mlkem768x25519-sha256"
+    ],
+    "ssh_kex_measured": true,
+    "ssh_host_key_types": [
+      "rsa-sha2-256",
+      "rsa-sha2-512",
+      "ssh-rsa"
+    ],
+    "notes": [
+      "Banner SSH-2.0-Go. RSA host key only. Accepted user key types were not verified."
+    ],
+    "source": {
+      "title": "SSH KEXINIT read from gitea.com:22 (banner and KEXINIT only, no authentication), 2026-12-06",
+      "class": "measured",
+      "measured": ".research/02-openssh.md section 6.1; probe script .research/ground/handshakes/kexinit_probe.py"
+    }
+  }
+]

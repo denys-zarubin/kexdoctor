@@ -1,0 +1,554 @@
+skipped: 
+partial: `ssh -G` failed for 1 of 3 hosts; those are reported from the configuration files only; 1 lines of ~/.ssh/authorized_keys were not understood; 1 lines of ~/.ssh/known_hosts were not understood
+network: false
+assets: 29
+
+[ssh-client-config] ssh client defaults
+  id: ssh-client-config:5ebb64bfe2b4
+  usage: key-exchange
+  scanner: ssh
+  location: path="~/.ssh/config" line=0 host="" detail="default"
+  algorithm: ssh-kex effective mlkem768x25519-sha256 bits=0
+  algorithm: ssh-kex effective sntrup761x25519-sha512 bits=0
+  algorithm: ssh-kex effective sntrup761x25519-sha512@openssh.com bits=0
+  algorithm: ssh-kex effective curve25519-sha256 bits=0
+  algorithm: ssh-kex effective curve25519-sha256@libssh.org bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp256 bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp384 bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp521 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group-exchange-sha256 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group16-sha512 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group18-sha512 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group14-sha256 bits=0
+  algorithm: ssh-cipher effective chacha20-poly1305@openssh.com bits=0
+  algorithm: ssh-cipher effective aes128-gcm@openssh.com bits=0
+  algorithm: ssh-cipher effective aes256-gcm@openssh.com bits=0
+  algorithm: ssh-cipher effective aes128-ctr bits=0
+  algorithm: ssh-cipher effective aes192-ctr bits=0
+  algorithm: ssh-cipher effective aes256-ctr bits=0
+  algorithm: ssh-mac effective umac-64-etm@openssh.com bits=0
+  algorithm: ssh-mac effective umac-128-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-256-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-512-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha1-etm@openssh.com bits=0
+  algorithm: ssh-mac effective umac-64@openssh.com bits=0
+  algorithm: ssh-mac effective umac-128@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-256 bits=0
+  algorithm: ssh-mac effective hmac-sha2-512 bits=0
+  algorithm: ssh-mac effective hmac-sha1 bits=0
+  attr casignaturealgorithms = ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+  attr config_files = ~/.ssh/config
+  attr configured_names = kexalgorithms||curve25519-sha256|~/.ssh/config:5;kexalgorithms||ecdh-sha2-nistp256|~/.ssh/config:5;hostkeyalgorithms|+|ssh-rsa|~/.ssh/config:16
+  attr default_kexalgorithms = mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
+  attr default_scope = true
+  attr host_pattern = *
+  attr hostkeyalgorithms = ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+  attr identity_files = ~/.ssh/id_rsa,~/.ssh/id_ecdsa,~/.ssh/id_ecdsa_sk,~/.ssh/id_ed25519,~/.ssh/id_ed25519_sk,~/.ssh/id_mldsa44_ed25519
+  attr kexalgorithms_source_check = consistent
+  attr kexalgorithms_source_scope = default
+  attr port = 22
+  attr pubkeyacceptedalgorithms = ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+  attr requiredrsasize = 1024
+  attr scope = default
+  attr source = ssh -G
+  attr ssh_path = /fake/bin/ssh
+  attr updatehostkeys = true
+  attr warnweakcrypto = yes
+
+[ssh-client-config] ssh client: Host build-box
+  id: ssh-client-config:67416baac1bb
+  usage: key-exchange
+  scanner: ssh
+  location: path="~/.ssh/config" line=1 host="" detail="build-box"
+  algorithm: ssh-kex effective curve25519-sha256 bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp256 bits=0
+  algorithm: ssh-cipher effective chacha20-poly1305@openssh.com bits=0
+  algorithm: ssh-cipher effective aes128-gcm@openssh.com bits=0
+  algorithm: ssh-cipher effective aes256-gcm@openssh.com bits=0
+  algorithm: ssh-cipher effective aes128-ctr bits=0
+  algorithm: ssh-cipher effective aes192-ctr bits=0
+  algorithm: ssh-cipher effective aes256-ctr bits=0
+  algorithm: ssh-mac effective umac-64-etm@openssh.com bits=0
+  algorithm: ssh-mac effective umac-128-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-256-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-512-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha1-etm@openssh.com bits=0
+  algorithm: ssh-mac effective umac-64@openssh.com bits=0
+  algorithm: ssh-mac effective umac-128@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-256 bits=0
+  algorithm: ssh-mac effective hmac-sha2-512 bits=0
+  algorithm: ssh-mac effective hmac-sha1 bits=0
+  attr casignaturealgorithms = ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+  attr default_kexalgorithms = mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
+  attr host_pattern = build-box
+  attr hostkeyalgorithms = ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+  attr hostname = build.example.com
+  attr identity_files = ~/.ssh/id_ed25519
+  attr kexalgorithms_directive = curve25519-sha256,ecdh-sha2-nistp256
+  attr kexalgorithms_source = ~/.ssh/config:5
+  attr kexalgorithms_source_check = consistent
+  attr kexalgorithms_source_scope = user
+  attr port = 2202
+  attr pubkeyacceptedalgorithms = ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+  attr requiredrsasize = 1024
+  attr scope = build-box
+  attr source = ssh -G
+  attr ssh_path = /fake/bin/ssh
+  attr updatehostkeys = true
+  attr warnweakcrypto = yes
+
+[ssh-client-config] ssh client: Host bastion
+  id: ssh-client-config:eda137e1e7d2
+  usage: key-exchange
+  scanner: ssh
+  location: path="~/.ssh/config" line=7 host="" detail="bastion"
+  algorithm: ssh-kex effective mlkem768x25519-sha256 bits=0
+  algorithm: ssh-kex effective sntrup761x25519-sha512 bits=0
+  algorithm: ssh-kex effective sntrup761x25519-sha512@openssh.com bits=0
+  algorithm: ssh-kex effective curve25519-sha256 bits=0
+  algorithm: ssh-kex effective curve25519-sha256@libssh.org bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp256 bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp384 bits=0
+  algorithm: ssh-kex effective ecdh-sha2-nistp521 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group-exchange-sha256 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group16-sha512 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group18-sha512 bits=0
+  algorithm: ssh-kex effective diffie-hellman-group14-sha256 bits=0
+  algorithm: ssh-cipher effective chacha20-poly1305@openssh.com bits=0
+  algorithm: ssh-cipher effective aes128-gcm@openssh.com bits=0
+  algorithm: ssh-cipher effective aes256-gcm@openssh.com bits=0
+  algorithm: ssh-cipher effective aes128-ctr bits=0
+  algorithm: ssh-cipher effective aes192-ctr bits=0
+  algorithm: ssh-cipher effective aes256-ctr bits=0
+  algorithm: ssh-mac effective umac-64-etm@openssh.com bits=0
+  algorithm: ssh-mac effective umac-128-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-256-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-512-etm@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha1-etm@openssh.com bits=0
+  algorithm: ssh-mac effective umac-64@openssh.com bits=0
+  algorithm: ssh-mac effective umac-128@openssh.com bits=0
+  algorithm: ssh-mac effective hmac-sha2-256 bits=0
+  algorithm: ssh-mac effective hmac-sha2-512 bits=0
+  algorithm: ssh-mac effective hmac-sha1 bits=0
+  attr casignaturealgorithms = ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+  attr default_kexalgorithms = mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
+  attr host_pattern = bastion
+  attr hostkeyalgorithms = ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+  attr hostname = bastion
+  attr identity_files = ~/.ssh/id_rsa,~/.ssh/id_ecdsa,~/.ssh/id_ecdsa_sk,~/.ssh/id_ed25519,~/.ssh/id_ed25519_sk,~/.ssh/id_mldsa44_ed25519
+  attr kexalgorithms_source_check = consistent
+  attr kexalgorithms_source_scope = default
+  attr port = 22
+  attr proxy = true
+  attr pubkeyacceptedalgorithms = ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,webauthn-sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+  attr requiredrsasize = 1024
+  attr scope = bastion
+  attr source = ssh -G
+  attr ssh_path = /fake/bin/ssh
+  attr updatehostkeys = true
+  attr warnweakcrypto = yes
+
+[ssh-client-config] ssh client: Host legacy
+  id: ssh-client-config:6f7de3b000b4
+  usage: key-exchange
+  scanner: ssh
+  location: path="~/.ssh/config" line=12 host="" detail="legacy"
+  attr default_kexalgorithms = mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
+  attr host_pattern = legacy
+  attr hostkeyalgorithms_directive = +ssh-rsa
+  attr hostkeyalgorithms_source = ~/.ssh/config:16
+  attr hostkeyalgorithms_source_scope = user
+  attr hostname = legacy
+  attr identity_files = ~/keys/deploy_key,~/.ssh/missing_key,~/.ssh/key-for-%r,~/.ssh/id_rsa_1024
+  attr kexalgorithms_source_scope = default
+  attr port = 22
+  attr scope = legacy
+  attr source = parsed
+  attr ssh_path = /fake/bin/ssh
+
+[ssh-user-key] ~/.ssh/id_ed25519-cert.pub
+  id: ssh-user-key:eaf0c55db334
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/id_ed25519-cert.pub" line=0 host="" detail=""
+  algorithm: ssh-key key ssh-ed25519 bits=256
+  algorithm: ssh-key signature ecdsa-sha2-nistp384 bits=384
+  attr cert_ca_fingerprint = SHA256:2a8gorYCOx94f/B+y+MTExsRujy1Oc8PPhkfacHWohg
+  attr cert_signature_type = ecdsa-sha2-nistp384
+  attr cert_type = user
+  attr cert_valid_before = 2027-01-01T00:00:00Z
+  attr certificate = true
+  attr comment = kexdoctor-test-fixture
+  attr encrypted = false
+  attr fingerprint = SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+  attr has_private_file = true
+  attr in_agent = true
+  attr key_type = ssh-ed25519-cert-v01@openssh.com
+  attr path = ~/.ssh/id_ed25519-cert.pub
+  attr private_format = openssh-key-v1
+  attr private_path = ~/.ssh/id_ed25519
+  attr sources = pub-file,config
+  attr used_by = build-box,bastion
+
+[ssh-user-key] ~/.ssh/id_ed25519.pub
+  id: ssh-user-key:7a3297a6a416
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/id_ed25519.pub" line=0 host="" detail=""
+  algorithm: ssh-key key ssh-ed25519 bits=256
+  attr comment = kexdoctor-test-fixture
+  attr encrypted = false
+  attr fingerprint = SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+  attr has_private_file = true
+  attr in_agent = true
+  attr key_type = ssh-ed25519
+  attr path = ~/.ssh/id_ed25519.pub
+  attr private_format = openssh-key-v1
+  attr private_path = ~/.ssh/id_ed25519
+  attr sources = pub-file,private-file,config,agent
+  attr used_by = build-box,bastion
+
+[ssh-user-key] ~/.ssh/id_ed25519_enc.pub
+  id: ssh-user-key:5a82b9b961c4
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/id_ed25519_enc.pub" line=0 host="" detail=""
+  algorithm: ssh-key key ssh-ed25519 bits=256
+  attr comment = kexdoctor-test-fixture
+  attr encrypted = true
+  attr fingerprint = SHA256:VEHLwQ8aYGWXEt7BEKnCH6PmZ6BYT9aH88wMbzVt1Cc
+  attr has_private_file = true
+  attr in_agent = false
+  attr key_type = ssh-ed25519
+  attr path = ~/.ssh/id_ed25519_enc.pub
+  attr private_cipher = aes256-ctr
+  attr private_format = openssh-key-v1
+  attr private_kdf = bcrypt
+  attr private_path = ~/.ssh/id_ed25519_enc
+  attr sources = pub-file,private-file
+
+[ssh-user-key] ~/.ssh/id_mldsa44_ed25519.pub
+  id: ssh-user-key:01c6b5fc517b
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/id_mldsa44_ed25519.pub" line=0 host="" detail=""
+  algorithm: ssh-key key ssh-mldsa44-ed25519@openssh.com bits=0
+  attr comment = kexdoctor-test-fixture
+  attr encrypted = false
+  attr fingerprint = SHA256:CUIY7AjQQcSS4DfIpXi+TPxZ7T6uq37G4iU5Yw87zuo
+  attr has_private_file = true
+  attr in_agent = false
+  attr key_type = ssh-mldsa44-ed25519@openssh.com
+  attr path = ~/.ssh/id_mldsa44_ed25519.pub
+  attr private_format = openssh-key-v1
+  attr private_path = ~/.ssh/id_mldsa44_ed25519
+  attr sources = pub-file,private-file
+
+[ssh-user-key] ~/.ssh/id_rsa_1024.pub
+  id: ssh-user-key:5f5421ee57a9
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/id_rsa_1024.pub" line=0 host="" detail=""
+  algorithm: ssh-key key ssh-rsa bits=1024
+  attr comment = kexdoctor-test-fixture
+  attr encrypted = false
+  attr fingerprint = SHA256:nJ6q7/ewQuMwpuc33fIx2nIGEmO5f1SHX1Zw/IkcepY
+  attr has_private_file = true
+  attr in_agent = false
+  attr key_type = ssh-rsa
+  attr path = ~/.ssh/id_rsa_1024.pub
+  attr private_format = openssh-key-v1
+  attr private_path = ~/.ssh/id_rsa_1024
+  attr sources = pub-file,private-file,config
+  attr used_by = *,build-box,bastion,legacy
+
+[ssh-user-key] ~/.ssh/id_rsa_2048_pem_enc.pub
+  id: ssh-user-key:045f7accc5ec
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/id_rsa_2048_pem_enc.pub" line=0 host="" detail=""
+  algorithm: ssh-key key ssh-rsa bits=2048
+  attr comment = kexdoctor-test-fixture
+  attr encrypted = true
+  attr fingerprint = SHA256:Bd1bNTQph5zwwKTP3z1iCQlUHcmj3i+wZBTBxBz5jK4
+  attr has_private_file = true
+  attr in_agent = false
+  attr key_type = ssh-rsa
+  attr path = ~/.ssh/id_rsa_2048_pem_enc.pub
+  attr private_cipher = aes-128-cbc
+  attr private_format = pem-rsa
+  attr private_kdf = evp-bytestokey-md5
+  attr private_path = ~/.ssh/id_rsa_2048_pem_enc
+  attr sources = pub-file,private-file
+
+[ssh-user-key] ~/.ssh/sk_ed25519.pub
+  id: ssh-user-key:4cced74fffde
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/sk_ed25519.pub" line=0 host="" detail=""
+  algorithm: ssh-key key sk-ssh-ed25519@openssh.com bits=256
+  attr comment = kexdoctor-test-fixture
+  attr encrypted = unknown
+  attr fingerprint = SHA256:Y74pE9l97Si9CNR+WXQzUWEO2l9og8F/+hpb3tMqR5w
+  attr has_private_file = false
+  attr in_agent = false
+  attr key_type = sk-ssh-ed25519@openssh.com
+  attr path = ~/.ssh/sk_ed25519.pub
+  attr security_key = true
+  attr sources = pub-file
+
+[ssh-user-key] ~/keys/id_ecdsa_256.pub
+  id: ssh-user-key:ae3fc5eda332
+  usage: authentication
+  scanner: ssh
+  location: path="~/keys/id_ecdsa_256.pub" line=0 host="" detail=""
+  algorithm: ssh-key key ecdsa-sha2-nistp256 bits=256
+  attr comment = kexdoctor-test-fixture
+  attr encrypted = false
+  attr fingerprint = SHA256:dbwLACRJ789OI5DrOYJWuwPHz1xVK+wHRj56uhRfeAU
+  attr has_private_file = true
+  attr in_agent = false
+  attr key_type = ecdsa-sha2-nistp256
+  attr path = ~/keys/id_ecdsa_256.pub
+  attr private_format = openssh-key-v1
+  attr private_path = ~/keys/id_ecdsa_256
+  attr sources = pub-file,private-file,config
+  attr used_by = bastion
+
+[ssh-user-key] ~/.ssh/id_ecdsa_384
+  id: ssh-user-key:a76b3705f350
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/id_ecdsa_384" line=0 host="" detail=""
+  algorithm: ssh-key key ecdsa-sha2-nistp384 bits=384
+  attr encrypted = false
+  attr fingerprint = SHA256:dvD3OPEQSEDJ9187UJLcVOjlwlMBOZgwYS/hz+8okII
+  attr has_private_file = true
+  attr in_agent = false
+  attr key_type = ecdsa-sha2-nistp384
+  attr path = ~/.ssh/id_ecdsa_384
+  attr private_format = openssh-key-v1
+  attr private_path = ~/.ssh/id_ecdsa_384
+  attr sources = private-file
+
+[ssh-user-key] ~/keys/deploy_key
+  id: ssh-user-key:f4a0df19cce4
+  usage: authentication
+  scanner: ssh
+  location: path="~/keys/deploy_key" line=0 host="" detail=""
+  algorithm: ssh-key key ecdsa-sha2-nistp521 bits=521
+  attr encrypted = false
+  attr fingerprint = SHA256:Yg9oNfDrhe8Lu0Unf8i09n34gcKr/kEZhtUnOkAcKyM
+  attr has_private_file = true
+  attr in_agent = false
+  attr key_type = ecdsa-sha2-nistp521
+  attr path = ~/keys/deploy_key
+  attr private_format = pem-ec
+  attr private_path = ~/keys/deploy_key
+  attr sources = private-file,config
+  attr used_by = legacy
+
+[ssh-user-key] ssh-agent key SHA256:Mq+cAb1NeZzAZjhkn/Kh9r5VdYSZzysfs+GW1UDrK4w
+  id: ssh-user-key:6b8e84d6eed5
+  usage: authentication
+  scanner: ssh
+  location: path="" line=0 host="" detail="ssh-agent"
+  algorithm: ssh-key key ssh-rsa bits=4096
+  attr comment = kexdoctor-test-fixture
+  attr encrypted = unknown
+  attr fingerprint = SHA256:Mq+cAb1NeZzAZjhkn/Kh9r5VdYSZzysfs+GW1UDrK4w
+  attr has_private_file = false
+  attr in_agent = true
+  attr key_type = ssh-rsa
+  attr sources = agent
+
+[ssh-authorized-key] ~/.ssh/authorized_keys:2
+  id: ssh-authorized-key:970ef77869ed
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/authorized_keys" line=2 host="" detail="home"
+  algorithm: ssh-key key ssh-ed25519 bits=256
+  attr account = home
+  attr comment = kexdoctor-test-fixture
+  attr file = ~/.ssh/authorized_keys
+  attr fingerprint = SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+  attr key_type = ssh-ed25519
+  attr line = 2
+
+[ssh-authorized-key] ~/.ssh/authorized_keys:4
+  id: ssh-authorized-key:8b89b4bfeeec
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/authorized_keys" line=4 host="" detail="home"
+  algorithm: ssh-key key ssh-rsa bits=2048
+  attr account = home
+  attr comment = kexdoctor-test-fixture
+  attr file = ~/.ssh/authorized_keys
+  attr fingerprint = SHA256:ZHaUEgOO6JpMwgdZzaQnRYkU0fFFdkGxJufliKLK1Vs
+  attr key_type = ssh-rsa
+  attr line = 4
+  attr options = command,from,no-pty,restrict
+
+[ssh-authorized-key] ~/.ssh/authorized_keys:5
+  id: ssh-authorized-key:0fd193a04ceb
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/authorized_keys" line=5 host="" detail="home"
+  algorithm: ssh-key key ssh-ed25519 bits=256
+  attr account = home
+  attr cert_authority = true
+  attr comment = kexdoctor-test-fixture-ca
+  attr file = ~/.ssh/authorized_keys
+  attr fingerprint = SHA256:DKrkw+FXq/6sGFlDd4ebj/wsCJqn4tNJtlyYazvhfjQ
+  attr key_type = ssh-ed25519
+  attr line = 5
+  attr options = cert-authority,principals
+
+[ssh-authorized-key] ~/.ssh/authorized_keys:7
+  id: ssh-authorized-key:81708ef4371a
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/authorized_keys" line=7 host="" detail="home"
+  algorithm: ssh-key key ssh-ed25519 bits=256
+  attr account = home
+  attr comment = kexdoctor-test-fixture
+  attr file = ~/.ssh/authorized_keys
+  attr fingerprint = SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+  attr key_type = ssh-ed25519
+  attr line = 7
+
+[ssh-authorized-key] ~/.ssh/authorized_keys2:1
+  id: ssh-authorized-key:b3eaf83dbc54
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/authorized_keys2" line=1 host="" detail="home"
+  algorithm: ssh-key key sk-ecdsa-sha2-nistp256@openssh.com bits=256
+  attr account = home
+  attr comment = kexdoctor-test-fixture
+  attr file = ~/.ssh/authorized_keys2
+  attr fingerprint = SHA256:oegZ5X69humBs/y6NL9K1T5TfVCkwysSFpD/axubvxw
+  attr key_type = sk-ecdsa-sha2-nistp256@openssh.com
+  attr line = 1
+  attr security_key = true
+
+[ssh-authorized-key] /root/.ssh/authorized_keys:1
+  id: ssh-authorized-key:e931876b7b69
+  usage: authentication
+  scanner: ssh
+  location: path="/root/.ssh/authorized_keys" line=1 host="" detail="root"
+  algorithm: ssh-key key ssh-rsa bits=1024
+  attr account = root
+  attr comment = kexdoctor-test-fixture
+  attr file = /root/.ssh/authorized_keys
+  attr fingerprint = SHA256:nJ6q7/ewQuMwpuc33fIx2nIGEmO5f1SHX1Zw/IkcepY
+  attr key_type = ssh-rsa
+  attr line = 1
+
+[ssh-authorized-key] /home/alice/.ssh/authorized_keys:1
+  id: ssh-authorized-key:0277260c48b8
+  usage: authentication
+  scanner: ssh
+  location: path="/home/alice/.ssh/authorized_keys" line=1 host="" detail="alice"
+  algorithm: ssh-key key ecdsa-sha2-nistp384 bits=384
+  attr account = alice
+  attr comment = kexdoctor-test-fixture
+  attr file = /home/alice/.ssh/authorized_keys
+  attr fingerprint = SHA256:dvD3OPEQSEDJ9187UJLcVOjlwlMBOZgwYS/hz+8okII
+  attr key_type = ecdsa-sha2-nistp384
+  attr line = 1
+
+[ssh-known-host] ~/.ssh/known_hosts:1
+  id: ssh-known-host:027f6b01cbb1
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/known_hosts" line=1 host="" detail="github.com"
+  algorithm: ssh-key key ssh-ed25519 bits=256
+  attr file = ~/.ssh/known_hosts
+  attr fingerprint = SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+  attr hashed = false
+  attr host = github.com
+  attr host_count = 2
+  attr key_type = ssh-ed25519
+  attr line = 1
+
+[ssh-known-host] ~/.ssh/known_hosts:2
+  id: ssh-known-host:665a098e7ec4
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/known_hosts" line=2 host="" detail="[build.example.com]:2202"
+  algorithm: ssh-key key ssh-rsa bits=3072
+  attr file = ~/.ssh/known_hosts
+  attr fingerprint = SHA256:2IRZD/wzrxrkPOOmY8g3+jNZxigtvrT7thNZl3S6Uqk
+  attr hashed = false
+  attr host = [build.example.com]:2202
+  attr host_count = 1
+  attr key_type = ssh-rsa
+  attr line = 2
+
+[ssh-known-host] ~/.ssh/known_hosts:3
+  id: ssh-known-host:bbd3d88a2064
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/known_hosts" line=3 host="" detail="*.example.com"
+  algorithm: ssh-key key ecdsa-sha2-nistp384 bits=384
+  attr file = ~/.ssh/known_hosts
+  attr fingerprint = SHA256:2a8gorYCOx94f/B+y+MTExsRujy1Oc8PPhkfacHWohg
+  attr hashed = false
+  attr host = *.example.com
+  attr host_count = 1
+  attr key_type = ecdsa-sha2-nistp384
+  attr line = 3
+  attr marker = @cert-authority
+
+[ssh-known-host] ~/.ssh/known_hosts:4
+  id: ssh-known-host:c3e5bcc36607
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/known_hosts" line=4 host="" detail="old.example.com"
+  algorithm: ssh-key key ssh-rsa bits=1024
+  attr file = ~/.ssh/known_hosts
+  attr fingerprint = SHA256:nJ6q7/ewQuMwpuc33fIx2nIGEmO5f1SHX1Zw/IkcepY
+  attr hashed = false
+  attr host = old.example.com
+  attr host_count = 1
+  attr key_type = ssh-rsa
+  attr line = 4
+  attr marker = @revoked
+
+[ssh-known-host] ~/.ssh/known_hosts:6
+  id: ssh-known-host:e6bb6253e1cd
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/known_hosts" line=6 host="" detail=""
+  algorithm: ssh-key key ssh-ed25519 bits=256
+  attr file = ~/.ssh/known_hosts
+  attr fingerprint = SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+  attr hashed = true
+  attr key_type = ssh-ed25519
+  attr line = 6
+
+[ssh-known-host] ~/.ssh/known_hosts:7
+  id: ssh-known-host:c5246cf7dba4
+  usage: authentication
+  scanner: ssh
+  location: path="~/.ssh/known_hosts" line=7 host="" detail=""
+  algorithm: ssh-key key ssh-ed25519 bits=256
+  attr file = ~/.ssh/known_hosts
+  attr fingerprint = SHA256:52VU6n92/cRQYVJm8KFGZs1GGbzuDyZTyxEagv9Bz40
+  attr hashed = true
+  attr key_type = ssh-ed25519
+  attr line = 7
+
+[ssh-known-host] /etc/ssh/ssh_known_hosts:1
+  id: ssh-known-host:2354ba5b86e1
+  usage: authentication
+  scanner: ssh
+  location: path="/etc/ssh/ssh_known_hosts" line=1 host="" detail="shared.example.com"
+  algorithm: ssh-key key ecdsa-sha2-nistp256 bits=256
+  attr file = /etc/ssh/ssh_known_hosts
+  attr fingerprint = SHA256:dbwLACRJ789OI5DrOYJWuwPHz1xVK+wHRj56uhRfeAU
+  attr hashed = false
+  attr host = shared.example.com
+  attr host_count = 1
+  attr key_type = ecdsa-sha2-nistp256
+  attr line = 1

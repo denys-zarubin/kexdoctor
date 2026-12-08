@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/usr/bin/ykman", line 6, in <module>
+    from pkg_resources import load_entry_point
+ModuleNotFoundError: No module named 'pkg_resources'
