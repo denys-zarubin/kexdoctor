@@ -42,11 +42,21 @@ That leaves an administrator with practical questions. Which of my connections c
 
 ## Install
 
+macOS or Linux with Homebrew:
+
 ```sh
-go install github.com/denys-zarubin/kexdoctor/cmd/kexdoctor@latest
+brew install denys-zarubin/tap/kexdoctor
 ```
 
-Needs Go 1.27 or later. There is no tagged release or package yet.
+macOS, Linux or FreeBSD without Homebrew (checks the SHA-256 of what it downloads, installs to `~/.local/bin`, no sudo):
+
+```sh
+curl -fsSL https://kexdoctor.dev/install.sh | sh
+```
+
+Debian/Ubuntu, RHEL/Fedora, Alpine packages and Windows archives are on the [releases page](https://github.com/denys-zarubin/kexdoctor/releases/latest). With Go 1.27 or later: `go install github.com/denys-zarubin/kexdoctor/cmd/kexdoctor@latest`.
+
+To check a download before running it, see [docs/verify-download.md](docs/verify-download.md).
 
 ## What it checks
 

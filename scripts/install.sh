@@ -82,7 +82,7 @@ if have cosign; then
     fail "cosign could not verify that checksums.txt was signed by the release workflow of ${REPO}"
   say "Signature on checksums.txt verified with cosign"
 else
-  say "cosign not installed: signature on checksums.txt not checked (see https://kexdoctor.dev/docs/verify-download/)"
+  say "cosign not installed: signature on checksums.txt not checked (see https://github.com/denys-zarubin/kexdoctor/blob/main/docs/verify-download.md)"
 fi
 
 tar -xzf "${tmp}/${archive}" -C "$tmp" kexdoctor || fail "could not unpack ${archive}"
