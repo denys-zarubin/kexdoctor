@@ -261,6 +261,12 @@ func (f *fileScan) evaluate(p *compiled, r region, m []int) {
 	if p.block != nil && !f.inBlock(p, r, anchor) {
 		return
 	}
+	if p.near != nil && !f.nearby(p.near, r, p.NearLines) {
+		return
+	}
+	if p.nearNot != nil && f.nearby(p.nearNot, r, p.NearLines) {
+		return
+	}
 	if p.listGroup >= 0 {
 		f.addList(p, r, anchor, group(m, p.listGroup, r.start), f.display(shown))
 		return
@@ -456,6 +462,53 @@ func (f *fileScan) neighbourParam(p *compiled, r region, token string) (string, 
 		}
 	}
 	return "", span{}, false
+}
+
+// nearby reports whether re matches on the logical line r or on one of the n
+// non-blank lines after or before it. The search stays inside the block of
+// the matching line: it stops at a line that is indented less.
+func (f *fileScan) nearby(re *regexp.Regexp, r region, n int) bool {
+	if re.Match(f.text[r.start:r.end]) {
+		return true
+	}
+	indent := f.indent(r.first)
+	check := func(k int) (found, stop bool) {
+		li := f.lines[k]
+		if f.indent(k) < indent {
+			return false, true
+		}
+		if li.end-li.start > maxLineLen {
+			return false, false
+		}
+		return re.Match(f.text[li.start:li.end]), false
+	}
+	for k, seen := r.last+1, 0; k < len(f.lines) && seen < n; k++ {
+		if f.lines[k].flags&(lineBlank|lineComment) != 0 {
+			continue
+		}
+		seen++
+		found, stop := check(k)
+		if found {
+			return true
+		}
+		if stop {
+			break
+		}
+	}
+	for k, seen := r.first-1, 0; k >= 0 && seen < n; k-- {
+		if f.lines[k].flags&(lineBlank|lineComment) != 0 {
+			continue
+		}
+		seen++
+		found, stop := check(k)
+		if found {
+			return true
+		}
+		if stop {
+			break
+		}
+	}
+	return false
 }
 
 // resolve turns the matched token and parameter into the reported identifier

@@ -396,6 +396,19 @@
 //	terraform-aws-key-algorithm (generic, authentication, high, iac): Terraform AWS key_algorithm of an ACM certificate or private CA, such as RSA_2048 or EC_prime256v1
 //	aws-elb-ssl-policy (generic, key-exchange, high, iac): AWS load balancer TLS security policy name; the name stands for a fixed set of protocol versions, cipher suites and key exchange groups and is reported as written
 //	terraform-min-tls-version (tls-version, key-exchange, high, iac): Terraform min_tls_version or minimum_tls_version of a cloud resource, such as google_compute_ssl_policy
+//	aws-kms-key-spec-encrypt (generic, encryption, high, iac): AWS KMS asymmetric RSA key (customer_master_key_spec, KeySpec) with key_usage ENCRYPT_DECRYPT next to it: public-key encryption
+//	aws-kms-key-spec-encrypt-default (generic, encryption, medium, iac): AWS KMS asymmetric RSA key (customer_master_key_spec, KeySpec) with no key_usage next to it; the Terraform AWS provider then sets ENCRYPT_DECRYPT, public-key encryption
+//	aws-kms-key-spec-kem (generic, key-exchange, high, iac): AWS KMS ML-KEM key (customer_master_key_spec, KeySpec ML_KEM_512, ML_KEM_768 or ML_KEM_1024); its only key usage is ENCAPSULATE_DECAPSULATE
+//	aws-kms-key-spec-sign (generic, signing, high, iac): AWS KMS asymmetric key (customer_master_key_spec, KeySpec) with key_usage SIGN_VERIFY next to it
+//	aws-kms-key-spec-agreement (generic, key-exchange, high, iac): AWS KMS elliptic-curve key (customer_master_key_spec, KeySpec) with key_usage KEY_AGREEMENT next to it: ECDH
+//	gcp-kms-rsa-decrypt (generic, encryption, high, iac): Google Cloud KMS key version algorithm RSA_DECRYPT_OAEP_<size>_<hash>: public-key encryption
+//	gcp-kms-rsa-sign (generic, signing, high, iac): Google Cloud KMS key version algorithm RSA_SIGN_PSS_<size>_<hash> or RSA_SIGN_PKCS1_<size>_<hash>
+//	gcp-kms-ec-sign (generic, signing, high, iac): Google Cloud KMS key version algorithm EC_SIGN_<curve>_<hash>
+//	aws-cloudfront-min-protocol (tls-version, key-exchange, high, iac): AWS CloudFront minimum_protocol_version (MinimumProtocolVersion) of a distribution's viewer certificate, such as TLSv1.2_2021; the oldest TLS version viewers may use
+//	aws-ses-dkim-key-length (generic, signing, high, iac): AWS SES v2 next_signing_key_length of an email identity: the RSA size of the Easy DKIM signing key
+//	k8s-tls-min-version (tls-version, key-exchange, high, iac): Kubernetes component flag or config key tls-min-version (kube-apiserver, kubelet, RKE2 and K3s arguments), written as VersionTLS12
+//	k8s-cert-manager-annotation-key (generic, authentication, high, iac): cert-manager.io/private-key-algorithm annotation on an Ingress or Gateway; cert-manager.io/private-key-size is reported when set
+//	k8s-cert-manager-annotation-default-key (generic, authentication, medium, iac): cert-manager.io/cluster-issuer or cert-manager.io/issuer annotation with no private-key-algorithm annotation next to it; cert-manager then requests a certificate for an RSA key (2048 bits unless private-key-size says otherwise)
 //	terraform-azurerm-key-type (generic, signing, medium, iac): Terraform azurerm Key Vault key_type; curve or key_size is reported when set (the API default curve is P-256)
 //	vault-pki-key-type (generic, authentication, medium, iac): HashiCorp Vault PKI role key_type; key_bits is reported when set (Vault defaults to 2048 for rsa and 256 for ec)
 //	k8s-cert-manager-private-key (generic, authentication, high, iac): cert-manager Certificate spec.privateKey.algorithm; size is reported when set (cert-manager defaults to RSA 2048, ECDSA 256 and ML-DSA-44)

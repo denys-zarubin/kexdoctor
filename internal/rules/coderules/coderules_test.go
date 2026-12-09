@@ -1337,3 +1337,34 @@ func FuzzFindings(f *testing.F) {
 		}
 	})
 }
+
+// An AWS KMS RSA encryption key gets the KMS fix, not the advice for code
+// that runs a key exchange, and cites the AWS pages the fix relies on.
+func TestKMSEncryptionKeyFix(t *testing.T) {
+	for _, pat := range []string{"aws-kms-key-spec-encrypt", "aws-kms-key-spec-encrypt-default"} {
+		fs := evaluate(t, "baseline", one(t, h{pattern: pat, file: "kms.tf", line: 3, raw: "RSA", bits: 4096, lang: "terraform", match: `customer_master_key_spec = "RSA_4096"`}))
+		if len(fs) != 1 {
+			t.Fatalf("%s: want 1 finding, got %d", pat, len(fs))
+		}
+		f := fs[0]
+		if f.RuleID != RuleKex || f.Fix == nil {
+			t.Fatalf("%s: rule %s, fix %v", pat, f.RuleID, f.Fix)
+		}
+		text := findingText(f)
+		for _, want := range []string{"ML_KEM_768", "ENCAPSULATE_DECAPSULATE", "cannot be changed", "kms.tf:3"} {
+			if !strings.Contains(text, want) {
+				t.Errorf("%s: finding does not mention %q", pat, want)
+			}
+		}
+		if strings.Contains(text, "both sides of the exchange") {
+			t.Errorf("%s: finding carries the key exchange advice", pat)
+		}
+		have := map[string]bool{}
+		for _, s := range f.Sources {
+			have[s] = true
+		}
+		if !have["aws-kms-key-spec"] || !have["aws-kms-createkey"] {
+			t.Errorf("%s: sources %v lack the AWS KMS pages", pat, f.Sources)
+		}
+	}
+}

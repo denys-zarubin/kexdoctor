@@ -234,6 +234,9 @@ func kexFinding(c *rules.Context, u *unit, flagged []entry) model.Finding {
 	}
 
 	switch {
+	case kmsEncryptPatterns[pat]:
+		f.Sources = ruleSources(c, RuleKex, flagged, "aws-kms-key-spec", "aws-kms-createkey")
+		f.Fix = kmsEncryptFix(u, flagged)
 	case isProduct:
 		f.Fix = productGroupFix(c, u, prod, flagged)
 	case tlsList:
@@ -380,6 +383,34 @@ func genericGroupFix(c *rules.Context, u *unit, label string, flagged []entry) *
 		Breaks: []string{
 			"A library version that does not know the new group name rejects it: check the version the code is deployed with.",
 			"Peers without the hybrid group need a classical entry left in the list.",
+		},
+	}
+}
+
+// kmsEncryptPatterns are the scanner patterns for an AWS KMS RSA key whose
+// key usage is ENCRYPT_DECRYPT.
+var kmsEncryptPatterns = map[string]bool{
+	"aws-kms-key-spec-encrypt":         true,
+	"aws-kms-key-spec-encrypt-default": true,
+}
+
+// kmsEncryptFix covers an AWS KMS RSA encryption key. What KMS offers and
+// that a key cannot be changed in place is from the AWS KMS key spec reference
+// and the CreateKey API reference, read on 2026-12-09.
+func kmsEncryptFix(u *unit, flagged []entry) *model.Fix {
+	return &model.Fix{
+		Summary: fmt.Sprintf("Plan a new KMS key to take over from the %s encryption key at %s; a KMS key cannot be converted.", names(flagged), where(u)),
+		Steps: []model.Step{
+			{Text: "First find out what is encrypted with the public key of this KMS key and how long it has to stay secret. Data that is encrypted once and thrown away soon needs no change. Data that is stored, or sent where it can be recorded, is the case this finding is about."},
+			{Text: "AWS KMS has no post-quantum key spec for the ENCRYPT_DECRYPT key usage: its asymmetric choices there are RSA and, in China Regions, SM2. Its post-quantum keys for key establishment are ML_KEM_512, ML_KEM_768 and ML_KEM_1024 with the key usage ENCAPSULATE_DECAPSULATE. They are used through the Encapsulate and Decapsulate operations and give both sides a shared secret, with which the application then encrypts the data."},
+			{Text: "The key spec and the key usage of a KMS key cannot be changed. Create a new key, move the code that encrypts to it, re-encrypt stored data that must stay secret, and only then schedule the old key for deletion."},
+			{Text: "Where every party that encrypts can call KMS itself, a symmetric KMS key (SYMMETRIC_DEFAULT, AES-256-GCM) is an alternative that involves no public key."},
+			{Text: "If this key protects test data or data that needs no long-term secrecy, mark the line with kexdoctor:ignore."},
+		},
+		Breaks: []string{
+			"Code that calls Encrypt and Decrypt with this key, or encrypts locally with its public key, has to change: an ML-KEM key does not encrypt data itself.",
+			"Data encrypted with the old public key can only be decrypted with the old key. Deleting it early loses that data.",
+			"The ML-KEM key specs are not available in China Regions.",
 		},
 	}
 }

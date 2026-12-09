@@ -3,8 +3,9 @@ package codescan
 import "github.com/denys-zarubin/kexdoctor/internal/model"
 
 // iacPatterns reads infrastructure definitions: Terraform (hashicorp/tls,
-// AWS, Google, Azure and Vault providers), cert-manager Certificates, Ansible
-// community.crypto tasks and cfssl requests. Argument names, values and
+// AWS, Google, Azure and Vault providers), AWS KMS key specs in Terraform and
+// CloudFormation, cert-manager Certificates and annotations, Kubernetes
+// component TLS flags, Ansible community.crypto tasks and cfssl requests. Argument names, values and
 // defaults were checked against each provider's or module's documentation in
 // December 2026.
 //
@@ -14,6 +15,14 @@ func iacPatterns() []Pattern {
 	tf := langs(langTerraform)
 	yaml := langs(langYAML)
 	ec := curves(rawECDSA)
+	// AWS KMS writes an asymmetric key as "<family>_<size or curve>". What
+	// the key is for is a sibling argument, key_usage, so the three KMS rows
+	// share one expression and differ in what must stand next to it.
+	const (
+		kmsSpec   = `(?i:\b(?:customer_master_key_spec|key_?spec))["']?\s*[:=]\s*["']?`
+		kmsUsage  = `(?i:\bkey_?usage)["']?\s*[:=]\s*["']?`
+		kmsWithin = 8
+	)
 	return []Pattern{
 		{
 			ID:          "terraform-tls-private-key",
@@ -84,6 +93,175 @@ func iacPatterns() []Pattern {
 			Values:      map[string]string{"0": tls10, "1": tls11, "2": tls12, "3": tls13},
 			Usage:       model.UsageKeyExchange,
 			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "aws-kms-key-spec-encrypt",
+			Description: "AWS KMS asymmetric RSA key (customer_master_key_spec, KeySpec) with key_usage ENCRYPT_DECRYPT next to it: public-key encryption",
+			Languages:   langs(langTerraform, langYAML, langJSON),
+			Regexp:      kmsSpec + `(?P<alg>RSA)_(?P<param>\d{4})\b`,
+			Near:        kmsUsage + `ENCRYPT_DECRYPT`,
+			NearLines:   kmsWithin,
+			Scheme:      model.SchemeGeneric,
+			Values:      map[string]string{"rsa": rawRSA},
+			Usage:       model.UsageEncryption,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "aws-kms-key-spec-encrypt-default",
+			Description: "AWS KMS asymmetric RSA key (customer_master_key_spec, KeySpec) with no key_usage next to it; the Terraform AWS provider then sets ENCRYPT_DECRYPT, public-key encryption",
+			Languages:   langs(langTerraform, langYAML, langJSON),
+			Regexp:      kmsSpec + `(?P<alg>RSA)_(?P<param>\d{4})\b`,
+			NearNot:     kmsUsage,
+			NearLines:   kmsWithin,
+			Scheme:      model.SchemeGeneric,
+			Values:      map[string]string{"rsa": rawRSA},
+			Usage:       model.UsageEncryption,
+			Confidence:  ConfidenceMedium,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "aws-kms-key-spec-kem",
+			Description: "AWS KMS ML-KEM key (customer_master_key_spec, KeySpec ML_KEM_512, ML_KEM_768 or ML_KEM_1024); its only key usage is ENCAPSULATE_DECAPSULATE",
+			Languages:   langs(langTerraform, langYAML, langJSON),
+			Regexp:      kmsSpec + `ML_KEM_(?P<alg>512|768|1024)\b`,
+			Scheme:      model.SchemeGeneric,
+			Values:      map[string]string{"512": rawMLKEM512, "768": rawMLKEM768, "1024": rawMLKEM1024},
+			Usage:       model.UsageKeyExchange,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "aws-kms-key-spec-sign",
+			Description: "AWS KMS asymmetric key (customer_master_key_spec, KeySpec) with key_usage SIGN_VERIFY next to it",
+			Languages:   langs(langTerraform, langYAML, langJSON),
+			Regexp:      kmsSpec + `(?P<alg>RSA|ECC_NIST|ECC_SECG|ML_DSA)_(?P<param>P256K1|P256|P384|P521|EDWARDS25519|\d{2,4})\b`,
+			Near:        kmsUsage + `SIGN_VERIFY`,
+			NearLines:   kmsWithin,
+			Scheme:      model.SchemeGeneric,
+			Values: map[string]string{
+				"rsa":           rawRSA,
+				"ecc_nist/p256": rawECDSAP256, "ecc_nist/p384": rawECDSAP384, "ecc_nist/p521": rawECDSAP521,
+				"ecc_nist/edwards25519": rawEd25519,
+				"ecc_secg/p256k1":       rawSecp256k1,
+				"ml_dsa/44":             rawMLDSA44, "ml_dsa/65": rawMLDSA65, "ml_dsa/87": rawMLDSA87,
+				"ecc_nist": keyword, "ecc_secg": keyword, "ml_dsa": keyword,
+			},
+			Usage:      model.UsageSigning,
+			Confidence: ConfidenceHigh,
+			Category:   CategoryIaC,
+		},
+		{
+			ID:          "aws-kms-key-spec-agreement",
+			Description: "AWS KMS elliptic-curve key (customer_master_key_spec, KeySpec) with key_usage KEY_AGREEMENT next to it: ECDH",
+			Languages:   langs(langTerraform, langYAML, langJSON),
+			Regexp:      kmsSpec + `(?P<alg>ECC_NIST)_(?P<param>P256|P384|P521)\b`,
+			Near:        kmsUsage + `KEY_AGREEMENT`,
+			NearLines:   kmsWithin,
+			Scheme:      model.SchemeGeneric,
+			Values: map[string]string{
+				"ecc_nist/p256": rawECDHP256, "ecc_nist/p384": rawECDHP384, "ecc_nist/p521": rawECDHP521,
+				"ecc_nist": keyword,
+			},
+			Usage:      model.UsageKeyExchange,
+			Confidence: ConfidenceHigh,
+			Category:   CategoryIaC,
+		},
+		{
+			ID:          "gcp-kms-rsa-decrypt",
+			Description: "Google Cloud KMS key version algorithm RSA_DECRYPT_OAEP_<size>_<hash>: public-key encryption",
+			Languages:   tf,
+			Regexp:      `\balgorithm\s*=\s*"(?P<alg>RSA_DECRYPT_OAEP)_(?P<param>\d{4})_SHA\d{1,3}"`,
+			Scheme:      model.SchemeGeneric,
+			Values:      map[string]string{"rsa_decrypt_oaep": rawRSA},
+			Usage:       model.UsageEncryption,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "gcp-kms-rsa-sign",
+			Description: "Google Cloud KMS key version algorithm RSA_SIGN_PSS_<size>_<hash> or RSA_SIGN_PKCS1_<size>_<hash>",
+			Languages:   tf,
+			Regexp:      `\balgorithm\s*=\s*"(?P<alg>RSA_SIGN_PSS|RSA_SIGN_PKCS1)_(?P<param>\d{4})_SHA\d{3}"`,
+			Scheme:      model.SchemeGeneric,
+			Values:      map[string]string{"rsa_sign_pss": rawRSA, "rsa_sign_pkcs1": rawRSA},
+			Usage:       model.UsageSigning,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "gcp-kms-ec-sign",
+			Description: "Google Cloud KMS key version algorithm EC_SIGN_<curve>_<hash>",
+			Languages:   tf,
+			Regexp:      `\balgorithm\s*=\s*"EC_SIGN_(?P<alg>P256|P384|SECP256K1)_SHA\d{3}"`,
+			Scheme:      model.SchemeGeneric,
+			Values:      map[string]string{"p256": rawECDSAP256, "p384": rawECDSAP384, "secp256k1": rawSecp256k1},
+			Usage:       model.UsageSigning,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "aws-cloudfront-min-protocol",
+			Description: "AWS CloudFront minimum_protocol_version (MinimumProtocolVersion) of a distribution's viewer certificate, such as TLSv1.2_2021; the oldest TLS version viewers may use",
+			Languages:   langs(langTerraform, langYAML, langJSON),
+			Regexp:      `(?i:\bminimum_?protocol_?version)["']?\s*[:=]\s*["']?(?P<alg>SSLv3|TLSv1\.1|TLSv1\.2|TLSv1\.3|TLSv1)(?:_20\d\d)?\b`,
+			Scheme:      model.SchemeTLSVersion,
+			Values:      map[string]string{"sslv3": tlsSSL3, "tlsv1": tls10, "tlsv1.1": tls11, "tlsv1.2": tls12, "tlsv1.3": tls13},
+			Usage:       model.UsageKeyExchange,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "aws-ses-dkim-key-length",
+			Description: "AWS SES v2 next_signing_key_length of an email identity: the RSA size of the Easy DKIM signing key",
+			Languages:   tf,
+			Regexp:      `\bnext_signing_key_length\s*=\s*"RSA_(?P<param>1024|2048)_BIT"`,
+			Scheme:      model.SchemeGeneric,
+			Raw:         rawRSA,
+			Usage:       model.UsageSigning,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "k8s-tls-min-version",
+			Description: "Kubernetes component flag or config key tls-min-version (kube-apiserver, kubelet, RKE2 and K3s arguments), written as VersionTLS12",
+			Languages:   langs(langYAML, langShell),
+			Regexp:      `\btls-min-version["']?\s*[=:]\s*["']?VersionTLS1(?P<alg>[0-3])\b`,
+			Scheme:      model.SchemeTLSVersion,
+			Values:      map[string]string{"0": tls10, "1": tls11, "2": tls12, "3": tls13},
+			Usage:       model.UsageKeyExchange,
+			Confidence:  ConfidenceHigh,
+			Category:    CategoryIaC,
+		},
+		{
+			ID:          "k8s-cert-manager-annotation-key",
+			Description: "cert-manager.io/private-key-algorithm annotation on an Ingress or Gateway; cert-manager.io/private-key-size is reported when set",
+			Languages:   yaml,
+			Regexp:      `\bcert-manager\.io/private-key-algorithm["']?\s*:\s*["']?(?P<alg>RSA|ECDSA|Ed25519|MLDSA)\b`,
+			Param:       `\bcert-manager\.io/private-key-size["']?\s*:\s*["']?(\d{2,5})\b`,
+			ParamBelow:  6,
+			ParamAbove:  6,
+			Scheme:      model.SchemeGeneric,
+			Values: merge(prefixed("ecdsa/", sizes(rawECDSA)), map[string]string{
+				"rsa": rawRSA, "ecdsa": rawECDSAP256, "ed25519": rawEd25519,
+				"mldsa": rawMLDSA44, "mldsa/44": rawMLDSA44, "mldsa/65": rawMLDSA65, "mldsa/87": rawMLDSA87,
+			}),
+			Usage:      model.UsageAuthentication,
+			Confidence: ConfidenceHigh,
+			Category:   CategoryIaC,
+		},
+		{
+			ID:          "k8s-cert-manager-annotation-default-key",
+			Description: "cert-manager.io/cluster-issuer or cert-manager.io/issuer annotation with no private-key-algorithm annotation next to it; cert-manager then requests a certificate for an RSA key (2048 bits unless private-key-size says otherwise)",
+			Languages:   yaml,
+			Regexp:      `\bcert-manager\.io/(?:cluster-)?issuer["']?\s*:`,
+			NearNot:     `\bcert-manager\.io/private-key-algorithm\b`,
+			NearLines:   8,
+			Scheme:      model.SchemeGeneric,
+			Raw:         rawRSA,
+			Usage:       model.UsageAuthentication,
+			Confidence:  ConfidenceMedium,
 			Category:    CategoryIaC,
 		},
 		{
