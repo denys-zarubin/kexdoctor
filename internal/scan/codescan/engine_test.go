@@ -264,6 +264,9 @@ func TestCompileRejectsUnboundedPatterns(t *testing.T) {
 		"unbounded any":      func(p *Pattern) { p.Regexp = `foo\.Bar\([^)]+\)` },
 		"invalid regexp":     func(p *Pattern) { p.Regexp = `foo(` },
 		"empty regexp":       func(p *Pattern) { p.Regexp = `` },
+		"near without lines": func(p *Pattern) { p.Near = `\bkey_usage\b` },
+		"not without lines":  func(p *Pattern) { p.NearNot = `\bkey_usage\b` },
+		"near free text":     func(p *Pattern) { p.Near, p.NearLines = `key_usage.*`, 3 },
 		"bad id":             func(p *Pattern) { p.ID = "Not_An_ID" },
 		"unknown language":   func(p *Pattern) { p.Languages = []string{"cobol"} },
 		"unknown confidence": func(p *Pattern) { p.Confidence = "certain" },
@@ -483,4 +486,32 @@ func FuzzDetectLanguage(f *testing.F) {
 		}
 		languageFromShebang(head)
 	})
+}
+
+// Near and NearNot look at sibling lines of the block the match is in, and
+// no further than NearLines non-blank lines.
+func TestNearStaysInBlockAndWithinLines(t *testing.T) {
+	spec := `  customer_master_key_spec = "RSA_4096"` + "\n"
+	usage := `  key_usage = "ENCRYPT_DECRYPT"` + "\n"
+	filler := func(n int) string { return strings.Repeat("  tags = {}\n", n) }
+	cases := []struct {
+		name, text string
+		want       string // pattern that reports the key
+	}{
+		{"usage below", "resource \"aws_kms_key\" \"a\" {\n" + spec + usage + "}\n", "aws-kms-key-spec-encrypt"},
+		{"usage above", "resource \"aws_kms_key\" \"a\" {\n" + usage + spec + "}\n", "aws-kms-key-spec-encrypt"},
+		{"blank lines and comments do not count", "resource \"aws_kms_key\" \"a\" {\n" + spec + "\n  # why\n\n" + filler(7) + usage + "}\n", "aws-kms-key-spec-encrypt"},
+		{"too far", "resource \"aws_kms_key\" \"a\" {\n" + spec + filler(8) + usage + "}\n", "aws-kms-key-spec-encrypt-default"},
+		{"other block", "resource \"aws_kms_key\" \"a\" {\n" + spec + "}\nresource \"aws_kms_key\" \"b\" {\n" + usage + "}\n", "aws-kms-key-spec-encrypt-default"},
+	}
+	for _, c := range cases {
+		hits := scanText(t, langTerraform, c.text)
+		var got []string
+		for _, h := range hits {
+			got = append(got, h.pat.ID)
+		}
+		if len(got) != 1 || got[0] != c.want {
+			t.Errorf("%s: reported by %v, want [%s]", c.name, got, c.want)
+		}
+	}
 }

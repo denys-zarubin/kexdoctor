@@ -87,6 +87,18 @@ type Pattern struct {
 	// the following lines.
 	ParamNested bool
 
+	// Near, when set, must match on the line of the match or on one of the
+	// NearLines non-blank lines after or before it, inside the block of the
+	// matching line. It ties a value to a sibling argument that decides what
+	// the value is used for: an AWS KMS key spec to its key_usage.
+	Near string
+	// NearNot, when set, must not match in that same stretch. It expresses a
+	// default: the row applies unless a sibling argument says otherwise.
+	NearNot string
+	// NearLines is how many non-blank lines after and before the match Near
+	// and NearNot look at.
+	NearLines int
+
 	// Scheme is the namespace of the reported identifier.
 	Scheme model.Scheme
 	// Raw is the identifier a match implies when no token selects it. With
@@ -171,6 +183,8 @@ type compiled struct {
 	block   *regexp.Regexp
 	param   *regexp.Regexp
 	entry   *regexp.Regexp
+	near    *regexp.Regexp
+	nearNot *regexp.Regexp
 
 	algGroup    int   // capture index of "alg" in re, or -1
 	listGroup   int   // capture index of "list" in re, or -1
@@ -242,6 +256,15 @@ func compilePattern(p Pattern) (*compiled, error) {
 	}
 	if c.entry, err = compileBounded("Entry", p.Entry, false); err != nil {
 		return nil, err
+	}
+	if c.near, err = compileBounded("Near", p.Near, false); err != nil {
+		return nil, err
+	}
+	if c.nearNot, err = compileBounded("NearNot", p.NearNot, false); err != nil {
+		return nil, err
+	}
+	if (c.near != nil || c.nearNot != nil) && p.NearLines <= 0 {
+		return nil, fmt.Errorf("Near and NearNot need NearLines")
 	}
 	if c.param != nil && c.param.NumSubexp() == 0 {
 		return nil, fmt.Errorf("Param needs a capture group")

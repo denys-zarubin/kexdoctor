@@ -181,6 +181,20 @@ kexdoctor collect-script                     # print the read-only script that `
 
 `remote` installs nothing on the other machine. It sends a shell script over ssh that prints public facts (versions, configuration, public keys, certificates) and analyzes them locally.
 
+## Infrastructure repositories
+
+```sh
+kexdoctor code ./terraform ./helm
+```
+
+`code` reads the text of Terraform, CloudFormation, Kubernetes and Helm files and needs no cloud or cluster access. Besides TLS settings of web servers and proxies it reports:
+
+- AWS KMS asymmetric keys with what they are used for (`customer_master_key_spec` with `key_usage`), Google Cloud KMS key algorithms, Azure Key Vault key types, Vault PKI roles
+- `tls_private_key`, ACM `key_algorithm`, load balancer `ssl_policy`, CloudFront `minimum_protocol_version`, SES DKIM key length
+- cert-manager key algorithms (Certificate `privateKey` and Ingress annotations) and Kubernetes `tls-min-version`
+
+It sees what the files say, not what runs: a resource created by hand, a value that comes from a variable, and the certificate an ingress really serves are outside its view. Probe the live endpoints with `kexdoctor tls host...` and the machines with `kexdoctor remote`.
+
 ## CI
 
 ```sh
