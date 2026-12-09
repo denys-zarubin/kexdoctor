@@ -98,6 +98,13 @@ func intents() []intent {
 		{"baseline", enc, pgp, "ecdh-cv25519", 0, StatusReplace},
 		{"baseline", enc, pgp, "rsa", 4096, StatusPhaseOut},
 		{"baseline", enc, pgp, "rsa", 2048, StatusReplace},
+		// An RSA key that encrypts is rated by size in every policy, whatever
+		// the scanner that found it: a cloud KMS key is scheme generic.
+		{"baseline", enc, model.SchemeGeneric, "RSA", 2048, StatusReplace},
+		{"baseline", enc, model.SchemeGeneric, "RSA", 4096, StatusPhaseOut},
+		{"kex-only", enc, model.SchemeGeneric, "RSA", 2048, StatusReplace},
+		{"nsa-2026-12", enc, model.SchemeGeneric, "RSA", 2048, StatusReplace},
+		{"cnsa-2.0", enc, model.SchemeGeneric, "RSA", 2048, StatusReplace},
 		{"baseline", enc, pgp, "mlkem768-x25519", 0, StatusGood},
 		// baseline, protocol versions hold in any usage
 		{"baseline", kx, tlsVer, "TLS 1.3", 0, StatusGood},
@@ -183,22 +190,9 @@ func intents() []intent {
 // normalization; the case stays in the specification and is reported by
 // TestPolicyIntentMismatch until the policy is fixed.
 func knownMismatch(c intent) string {
-	if c.scheme == model.SchemePGPKey && c.raw == "rsa" && c.usage == model.UsageEncryption && c.bits < 3072 {
-		// OpenPGP algorithm 1 is "RSA (Encrypt or Sign)": the gpg scanner
-		// reports "rsa" for signing and for encryption keys alike, and
-		// package algo can give one identifier only one class. It
-		// describes "rsa" as class "signature", which is what the signing
-		// intents (sig-classical, sig-classical-interim) need. The
-		// catch-all rule kex-classical-other in kex-only.json requires
-		// class "key-agreement" or "encryption", so an RSA encryption key
-		// under 3072 bits matches no rule and comes back "unknown".
-		// Fix, either of: add "signature" to the class list of
-		// kex-classical-other (and cnsa2-kex-classical), or give those
-		// rules "family": ["RSA"] alternatives without a class; or have
-		// the gpg scanner report "rsa-e" for encryption-only RSA keys,
-		// which package algo already describes as class "encryption".
-		return `pgp-key "rsa" is class signature; kex-classical-other in kex-only.json matches class key-agreement/encryption only`
-	}
+	// Nothing today. The one earlier entry, an OpenPGP RSA encryption key
+	// under 3072 bits coming back "unknown", ended with the policy rule
+	// kex-classical-rsa-2048, which matches RSA by family instead of class.
 	return ""
 }
 

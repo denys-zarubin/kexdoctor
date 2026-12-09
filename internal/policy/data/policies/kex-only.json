@@ -234,6 +234,27 @@
       ]
     },
     {
+      "id": "kex-classical-rsa-2048",
+      "usage": [
+        "key-exchange",
+        "encryption"
+      ],
+      "match": {
+        "post_quantum": false,
+        "family": [
+          "RSA"
+        ],
+        "bits_min": 2048,
+        "bits_max": 3071
+      },
+      "status": "replace",
+      "reason": "RSA of 2048 to 3071 bits used for key establishment or public-key encryption. It is below the interim 3072 bits in the NSA advisory and does not protect recorded data against later decryption.",
+      "sources": [
+        "nsa-csa-2026-12-cnsa",
+        "openssh-pq"
+      ]
+    },
+    {
       "id": "kex-classical-other",
       "usage": [
         "key-exchange",
